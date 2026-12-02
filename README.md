@@ -7,8 +7,9 @@ HTML, CSS and vanilla JavaScript, with no framework, no build step and no
 dependencies.
 
 > **Status: prototype under client review.** The structure and design are
-> in place. Much of the content is still placeholder, and the hero video is
-> a borrowed stand-in.
+> in place. The real team, shared threading/waxing menu and a newly supplied
+> review video are in the site; work galleries and some specialist details
+> are still pending.
 
 - **Review link:** <https://pasha0808.github.io/Spa_Salon_N/>
 - **What was asked for, decisions, business facts, open items:**
@@ -93,7 +94,7 @@ assets/img/gallery/       Eight supplied photos used by Fresh from the chair
 assets/img/services/      Five generated home-service photographs, 900 × 780 WebP
 assets/img/team/          Supplied real-team portraits, optimized to 800 × 1000 WebP
 assets/img/specialists/   Legacy fictional samples; retained but no longer used
-assets/video/             hero-loop.mp4 (placeholder)
+assets/video/             hero-loop.mp4 (supplied review video)
 
 tests/static-audit.mjs    npm test
 .github/workflows/quality.yml   CI
@@ -118,7 +119,7 @@ Every page has the same skeleton:
 <main id="main"> … </main>
 <div id="neha-footer"></div>
 <script src="js/config.js?v=14"></script>
-<script src="js/specialists.js?v=5"></script>
+<script src="js/specialists.js?v=6"></script>
 <script src="js/i18n.js?v=8"></script>
 <script src="js/site.js?v=18"></script>
 <script src="js/main.js?v=6"></script>
@@ -215,11 +216,12 @@ Prices belong to specialists, not to services. Everything comes from
   slug shows a "couldn't find" message with a link to the team page.
 - **Booking links** carry the choice: `booking.html?pro=<slug>&service=<slug>`.
 - **Current team:** all 11 entries are real people from the owner-supplied
-  files; no sample profile is rendered. Destiny and Rosemary are marked
-  `incomplete: true` because only their portraits were supplied. Price
-  groups that were named without prices use `pending: true`, and the UI
-  says the details are being confirmed instead of inventing a menu. Sushma’s
-  individual source file includes and supplies her complete waxing menu.
+  files; no sample profile is rendered. Destiny is identified as a Nail
+  Technician and Rosemary as a Hair Stylist, but both remain
+  `incomplete: true` and unbookable while their services and prices are
+  pending. Kyra now has her supplied portrait. Pinal, Sandy, Sara and Sushma
+  share the threading and waxing prices in the supplied `Services.docx`, as
+  confirmed on 2026-12-02.
 - The Our Specialists grid is limited to three columns on wide screens,
   two on tablets and one on phones.
 
@@ -345,12 +347,13 @@ A price list item:
 
 ## 7. Hero video
 
-- `assets/video/hero-loop.mp4`: **placeholder.** It is the *Sharq Village &
-  Spa* promo clip supplied by the developer: first 16.9 s (the hotel's end
-  logo is cut), no sound, 1920×1080 H.264, lightly sharpened, 3 MB.
-  **It belongs to that hotel and must be replaced before launch.**
-- `assets/img/hero-poster.jpg`: a still from the clip, shown before the
-  video loads and on phones.
+- `assets/video/hero-loop.mp4`: the 17.5-second review clip supplied as
+  `IMG_7135.MOV` on 2026-12-02. It is silent, 1920×1080 H.264 with fast-start
+  metadata, and 5.17 MB. That is above the project's preferred 4 MB target,
+  but it is intentionally in place so the owner can review it. Confirm its
+  launch approval and usage rights before removing the placeholder marker.
+- `assets/img/hero-poster.jpg`: a still from the supplied clip, shown before
+  the video loads and on phones.
 - Rules (`js/main.js`, from Elite): the `<video>` has `data-src`, not
   `src`. The source is attached only on screens wider than 760 px, and only
   if the visitor has not asked to save data or reduce motion. **Phones
@@ -474,6 +477,7 @@ Desktop/Mobile view toggle, and the Supabase portal (not relevant here).
 
 | Date | Change |
 | --- | --- |
+| 2026-12-02 | **Updated specialist details and hero media.** Identified Destiny as a Nail Technician and Rosemary as a Hair Stylist while leaving both unbookable with “Services and prices to follow.” Applied the shared `Services.docx` threading and waxing menu to Pinal, Sandy, Sara and Sushma. Confirmed Neha has no bookable services for now. Replaced Destiny’s portrait, added Kyra’s portrait, and replaced the borrowed hero clip with the supplied 17.5-second review video and matching poster. |
 | 2026-11-11 | **Completed Sushma’s waxing menu.** Rechecked the individual staff documents, imported Sushma’s full waxing price list, and narrowed the unresolved specialist-price list to Pinal, Sandy and Sara. Salon-wide prices remain unassigned where no document ties them to an individual specialist. |
 | 2026-11-07 | First prototype: home page, tabbed menu page, vector logo mark, green palette, static audit, CI. |
 | 2026-11-07 | Placeholder hero video from the supplied Sharq spa clip. GitHub Pages set up. |

@@ -9,8 +9,8 @@ agents are in [AGENTS.md](AGENTS.md).
 - **Developer / repo owner:** Pasha0808
 - **Review link:** <https://pasha0808.github.io/Spa_Salon_N/>
 - **Status:** prototype under client review. The real specialist menus and
-  portraits supplied on 2026-11-11 are now in the site, along with a warmer
-  khaki direction and a new photographic home-services section.
+  portraits are in the site, including the 2026-12-02 shared threading and
+  waxing menu, updated Destiny and Kyra portraits, and supplied hero video.
 
 ## Contents
 
@@ -32,7 +32,7 @@ agents are in [AGENTS.md](AGENTS.md).
 | Name | **Neha Salon & Spa**. The logo reads NEHA / SALON & SPA. Web address, email and social accounts keep "nehathreading" |
 | Look | **Soft "botanical calm" style with crisp details** (§4). The hard-edged Craft-style version was tried and rejected |
 | Colour | **Warm khaki and olive green** inspired by the owner's 2026-11-11 reference image, with cream backgrounds and tiny orange accents |
-| Hero | Full-screen background video in HD (placeholder clip for now) |
+| Hero | Full-screen HD background video. The 2026-12-02 supplied review clip is in place; launch approval and usage rights still need confirmation |
 | Home page | Video hero with three selling points → thin facts strip → **five wide photographic service cards** → gallery → one slim row of reviews in italic serif, no boxes (gallery, reviews and products share one background) → product strip → **khaki “Give the Gift of Self Care” band** |
 | Header | **No phone number in the menu bar.** Phone is in the footer and on the Contact and Booking pages |
 | Languages | **English only.** The EN / ES switch was removed on 2026-11-11. The Spanish text is kept in the code, switched off (`languageSwitch` in `js/config.js`) |
@@ -51,6 +51,25 @@ agents are in [AGENTS.md](AGENTS.md).
 ## 2. Request log
 
 Newest first. "Dev" is the developer; "owner" is the salon owner.
+
+### 2026-12-02 (latest): shared hair-removal menus, roles, portraits and video
+
+- The dev confirmed **Destiny is a Nail Technician** and **Rosemary is a
+  Hair Stylist**. Their service lists and prices are intentionally omitted;
+  both profiles say “Services and prices to follow” and remain unbookable.
+- The dev confirmed **Pinal, Sandy, Sara and Sushma use the same threading
+  and waxing prices**. The shared menu was taken from the supplied
+  `Services.docx`: seven threading prices and twenty-two waxing prices.
+  The file was present and its rendered pages were checked before import.
+- **Neha has no services for now.** She remains on the About page as the
+  founder and is not listed as a bookable specialist.
+- Replaced Destiny’s portrait and added Kyra’s supplied portrait, both
+  cropped and optimized to the existing 800 × 1000 WebP format.
+- Replaced the borrowed hotel hero with the supplied `IMG_7135.MOV`. The
+  17.5-second source was converted from 1920 × 1050 HEVC to the site’s
+  silent 1920 × 1080 H.264 MP4 format, with a matching poster. The web file
+  is 5.17 MB, above the preferred 4 MB target, but is intentionally included
+  for visual review. Launch approval and usage rights still need confirmation.
 
 ### 2026-11-11 (latest): reviews fill the screen width
 
@@ -585,9 +604,11 @@ future appointments require non-refundable full prepayment plus 20% gratuity.
 - **Moroccanoil** (hair care): argan-oil-infused
 
 **Specialist menus captured:** Alinah, Charles, Kyra, Mariquita, Olga,
-Sandy and Sushma have detailed supplied menus; Sushma’s supplied menu includes
-threading, waxing, Vichy and lash prices. The remaining missing price groups
-are listed in §7. Prices live only in `js/specialists.js`.
+Sandy and Sushma have detailed supplied menus. On 2026-12-02 the dev
+confirmed that Pinal, Sandy, Sara and Sushma share the salon threading and
+waxing prices in `Services.docx`. Destiny and Rosemary have confirmed roles,
+but their services and prices are still pending. Prices live only in
+`js/specialists.js`.
 
 **Reviews on the site** (from the old site): Erin L., Nancy S., Kabir B.
 (who praises a threader named Sara), Cynthia B.
@@ -606,12 +627,12 @@ Waiting on the dev or the owner:
 | **Confirm "Walk-ins Welcome"** (from the owner's layout picture) and that the salon is open 7 days a week (the hours on file say yes) | The facts strip under the hero |
 | **Confirm the updated service descriptions and category names** derived from the owner-supplied menus | All 12 service pages now have substantive copy; prices remain on specialist profiles only |
 | ~~Product pictures~~ | ✅ Supplied by the dev on 2026-11-10 and in the strip |
-| **The salon's own video** (10–20 s, calm) | The hero uses a hotel's promo clip, which **must not go live** |
-| **Kyra's portrait** and work/portfolio photos for every specialist | Ten specialist portraits and Neha's founder portrait were supplied. Kyra currently has a clearly marked photo placeholder; work galleries remain placeholders |
+| **Approve the supplied hero video and confirm usage rights** | The 17.5-second 2026-12-02 review clip is now in the hero. Its 5.17 MB web file is above the preferred 4 MB target but kept for visual review |
+| Work/portfolio photos for every specialist | All specialist portraits are now supplied; work galleries remain placeholders |
 | **Confirm rights and attribution for the eight supplied gallery images**, and confirm any pictured interiors are actually appropriate for the salon | Required before public launch; source-to-output mapping is in `assets/img/gallery/README.md` |
-| **Destiny and Rosemary:** roles, services and price lists | Only their portraits were supplied, so their cards are real but explicitly marked “Profile details coming soon” and cannot be booked yet |
-| **Missing individual price groups:** Pinal — threading and waxing; Sara — threading and waxing; Sandy — threading and waxing | Their individual documents name these services but do not include the prices. The generic salon-wide menu cannot establish each person’s prices, so their profiles mark these groups pending instead of inventing prices |
-| **Confirm whether Neha takes clients** and whether all supplied portraits are approved for public use | Neha appears only in The Founder section for now |
+| **Destiny and Rosemary:** services and price lists | Their roles are confirmed, but their cards say “Services and prices to follow” and remain unbookable |
+| ~~Pinal, Sandy and Sara threading/waxing prices~~ | ✅ The dev confirmed on 2026-12-02 that Pinal, Sandy, Sara and Sushma share the menu in `Services.docx` |
+| **Confirm all supplied portraits are approved for public use** | Neha has no services for now and remains only in The Founder section |
 | Optional short biographies and Instagram links for the real team | Current bios are concise factual summaries of each supplied menu; no social handles were invented |
 | **Careers wording**: which roles, how to apply | `careers.html` |
 | **How many years** Neha has been in Baltimore (the old site's "over 18" is out of date; a client review says 19 as a customer) | `about.html` |

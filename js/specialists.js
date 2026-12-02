@@ -4,9 +4,10 @@
    feeds the Our Specialists page, specialist profile template, service-page
    specialist lists, and the booking form.
 
-   Source: the owner-supplied Salon.zip received 2026-11-11. Missing roles,
-   prices, bios and work photos stay explicitly pending; they are never
-   invented. Prices appear only on a specialist's own profile.
+   Source: the owner-supplied Salon.zip received 2026-11-11, plus the roles,
+   portraits and shared Services.docx prices confirmed on 2026-12-02.
+   Missing prices, bios and work photos stay explicitly pending; they are
+   never invented. Prices appear only on a specialist's own profile.
    ========================================================================== */
 
 const item = (name, price, time = "", note = "", nameEs = "", noteEs = "") => ({
@@ -16,6 +17,43 @@ const item = (name, price, time = "", note = "", nameEs = "", noteEs = "") => ({
 const group = (service, items, title = "", titleEs = "", pending = false) => ({
   service, items, title, titleEs, pending
 });
+
+// The owner confirmed on 2026-12-02 that Pinal, Sandy, Sara and Sushma
+// share the salon threading and waxing prices in the supplied Services.docx.
+const SHARED_THREADING_PRICES = [
+  item("Eyebrows", "$15", "", "", "Cejas"),
+  item("Upper Lip", "$8", "", "", "Labio superior"),
+  item("Chin", "$10 & up", "", "", "Mentón"),
+  item("Eyebrow, Lip & Chin", "$32", "", "", "Cejas, labio y mentón"),
+  item("Sideburns", "$15 & up", "", "", "Patillas"),
+  item("Neck", "$10 & up", "", "", "Cuello"),
+  item("Full Face", "$45", "", "", "Rostro completo")
+];
+
+const SHARED_WAXING_PRICES = [
+  item("Brows", "$15", "", "", "Cejas"),
+  item("Upper Lip", "$8", "", "", "Labio superior"),
+  item("Chin", "$10 & up", "", "", "Mentón"),
+  item("Neck", "$10 & up", "", "", "Cuello"),
+  item("Sideburns", "$15 & up", "", "", "Patillas"),
+  item("Underarms", "$18", "", "", "Axilas"),
+  item("Forearms", "$25", "", "", "Antebrazos"),
+  item("Full Arms", "$45", "", "", "Brazos completos"),
+  item("Woman's Back", "$50", "", "", "Espalda para mujer"),
+  item("Stomach", "$25", "", "", "Abdomen"),
+  item("Chest", "$25", "", "", "Pecho"),
+  item("Full Face", "$37", "", "", "Rostro completo"),
+  item("Forehead", "$7", "", "", "Frente"),
+  item("Woman's Lower Back", "$20", "", "", "Zona lumbar para mujer"),
+  item("Bikini Line", "$30 & up", "", "", "Línea del bikini"),
+  item("French Bikini", "$45 & up", "", "", "Bikini francés"),
+  item("Brazilian", "$65 & up", "", "", "Brasileña"),
+  item("Upper Legs", "$35 & up", "", "", "Muslos"),
+  item("Lower Legs", "$35 & up", "", "", "Parte inferior de las piernas"),
+  item("Full Legs", "$70 & up", "", "", "Piernas completas"),
+  item("Man's Chest", "$45 & up", "", "", "Pecho para hombre"),
+  item("Man's Back", "$65 & up", "", "", "Espalda para hombre")
+];
 
 const REAL_SPECIALISTS = [
   {
@@ -99,11 +137,11 @@ const REAL_SPECIALISTS = [
   {
     slug: "destiny",
     name: "Destiny",
-    title: "Profile details coming soon",
-    titleEs: "Detalles del perfil próximamente",
+    title: "Nail Technician",
+    titleEs: "Técnica de uñas",
     photo: "assets/img/team/destiny.webp",
-    bio: "Role, services and pricing are being confirmed with the salon.",
-    bioEs: "El salón está confirmando su función, servicios y precios.",
+    bio: "Services and prices to follow.",
+    bioEs: "Servicios y precios próximamente.",
     incomplete: true,
     services: [],
     work: []
@@ -113,7 +151,7 @@ const REAL_SPECIALISTS = [
     name: "Kyra",
     title: "Hair Stylist",
     titleEs: "Estilista",
-    photo: "",
+    photo: "assets/img/team/kyra.webp",
     bio: "Kyra offers colour, natural hair services, precision cuts, extensions and braiding.",
     bioEs: "Kyra ofrece color, servicios para cabello natural, cortes de precisión, extensiones y trenzas.",
     services: [
@@ -303,22 +341,22 @@ const REAL_SPECIALISTS = [
     title: "Salon Technician",
     titleEs: "Técnica de salón",
     photo: "assets/img/team/pinal.webp",
-    bio: "Pinal offers threading and waxing. Her individual prices are being confirmed.",
-    bioEs: "Pinal ofrece depilación con hilo y con cera. Se están confirmando sus precios individuales.",
+    bio: "Pinal offers threading and waxing.",
+    bioEs: "Pinal ofrece depilación con hilo y con cera.",
     services: [
-      group("threading", [], "", "", true),
-      group("waxing", [], "", "", true)
+      group("threading", SHARED_THREADING_PRICES),
+      group("waxing", SHARED_WAXING_PRICES)
     ],
     work: []
   },
   {
     slug: "rosemary",
     name: "Rosemary",
-    title: "Profile details coming soon",
-    titleEs: "Detalles del perfil próximamente",
+    title: "Hair Stylist",
+    titleEs: "Estilista",
     photo: "assets/img/team/rosemary.webp",
-    bio: "Role, services and pricing are being confirmed with the salon.",
-    bioEs: "El salón está confirmando su función, servicios y precios.",
+    bio: "Services and prices to follow.",
+    bioEs: "Servicios y precios próximamente.",
     incomplete: true,
     services: [],
     work: []
@@ -364,8 +402,8 @@ const REAL_SPECIALISTS = [
         item("Combination Brows: Microblading + Microshading", "$450", "", "Hair-like strokes with soft shading.", "Cejas combinadas: microblading + microshading", "Trazos similares al cabello con sombreado suave."),
         item("Combination Brows Touch-Up", "$350", "", "", "Retoque de cejas combinadas")
       ]),
-      group("threading", [], "", "", true),
-      group("waxing", [], "", "", true)
+      group("threading", SHARED_THREADING_PRICES),
+      group("waxing", SHARED_WAXING_PRICES)
     ],
     work: []
   },
@@ -375,11 +413,11 @@ const REAL_SPECIALISTS = [
     title: "Salon Technician",
     titleEs: "Técnica de salón",
     photo: "assets/img/team/sara.webp",
-    bio: "Sara offers threading and waxing. Her individual prices are being confirmed.",
-    bioEs: "Sara ofrece depilación con hilo y con cera. Se están confirmando sus precios individuales.",
+    bio: "Sara offers threading and waxing.",
+    bioEs: "Sara ofrece depilación con hilo y con cera.",
     services: [
-      group("threading", [], "", "", true),
-      group("waxing", [], "", "", true)
+      group("threading", SHARED_THREADING_PRICES),
+      group("waxing", SHARED_WAXING_PRICES)
     ],
     work: []
   },
@@ -392,39 +430,8 @@ const REAL_SPECIALISTS = [
     bio: "Sushma offers threading, waxing, Vichy hydrotherapy and lash services.",
     bioEs: "Sushma ofrece depilación con hilo y cera, hidroterapia Vichy y servicios de pestañas.",
     services: [
-      group("threading", [
-        item("Eyebrows", "$15", "", "", "Cejas"),
-        item("Upper Lip", "$8", "", "", "Labio superior"),
-        item("Chin", "$10 & up", "", "", "Mentón"),
-        item("Eyebrow, Lip & Chin", "$32", "", "", "Cejas, labio y mentón"),
-        item("Sideburns", "$15 & up", "", "", "Patillas"),
-        item("Neck", "$10 & up", "", "", "Cuello"),
-        item("Full Face", "$45", "", "", "Rostro completo")
-      ]),
-      group("waxing", [
-        item("Brows", "$15", "", "", "Cejas"),
-        item("Upper Lip", "$8", "", "", "Labio superior"),
-        item("Chin", "$10 & up", "", "", "Mentón"),
-        item("Neck", "$10 & up", "", "", "Cuello"),
-        item("Sideburns", "$15 & up", "", "", "Patillas"),
-        item("Underarms", "$18", "", "", "Axilas"),
-        item("Forearms", "$25", "", "", "Antebrazos"),
-        item("Full Arms", "$45", "", "", "Brazos completos"),
-        item("Woman's Back", "$50", "", "", "Espalda para mujer"),
-        item("Stomach", "$25", "", "", "Abdomen"),
-        item("Chest", "$25", "", "", "Pecho"),
-        item("Full Face", "$37", "", "", "Rostro completo"),
-        item("Forehead", "$7", "", "", "Frente"),
-        item("Woman's Lower Back", "$20", "", "", "Zona lumbar para mujer"),
-        item("Bikini Line", "$30 & up", "", "", "Línea del bikini"),
-        item("French Bikini", "$45 & up", "", "", "Bikini francés"),
-        item("Brazilian", "$65 & up", "", "", "Brasileña"),
-        item("Upper Legs", "$35 & up", "", "", "Muslos"),
-        item("Lower Legs", "$35 & up", "", "", "Parte inferior de las piernas"),
-        item("Full Legs", "$70 & up", "", "", "Piernas completas"),
-        item("Man's Chest", "$45 & up", "", "", "Pecho para hombre"),
-        item("Man's Back", "$65 & up", "", "", "Espalda para hombre")
-      ]),
+      group("threading", SHARED_THREADING_PRICES),
+      group("waxing", SHARED_WAXING_PRICES),
       group("vichy-shower", [
         item("Vichy Shower Hydrotherapy Treatment", "$110 · $140", "60 min · 80 min", "Full-body exfoliation with a custom organic scrub and a seaweed, clay or mud mask rinsed by eight warm shower heads.", "Tratamiento de hidroterapia con ducha Vichy", "Exfoliación corporal con exfoliante orgánico y mascarilla de algas, arcilla o barro, enjuagada por ocho duchas tibias.")
       ]),
