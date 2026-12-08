@@ -347,11 +347,10 @@ A price list item:
 
 ## 7. Hero video
 
-- `assets/video/hero-loop.mp4`: the 17.5-second review clip supplied as
-  `IMG_7135.MOV` on 2026-12-02. It is silent, 1920×1080 H.264 with fast-start
-  metadata, and 5.17 MB. That is above the project's preferred 4 MB target,
-  but it is intentionally in place so the owner can review it. Confirm its
-  launch approval and usage rights before removing the placeholder marker.
+- `assets/video/hero-loop.mp4` uses `IMG_7287.MOV`, supplied on 2026-12-07
+  for review. The silent 14.8-second loop is 1920×1080 H.264 with fast start
+  and weighs 3.76 MB. Confirm launch approval and usage rights before removing
+  the placeholder marker.
 - `assets/img/hero-poster.jpg`: a still from the supplied clip, shown before
   the video loads and on phones.
 - Rules (`js/main.js`, from Elite): the `<video>` has `data-src`, not
@@ -477,6 +476,7 @@ Desktop/Mobile view toggle, and the Supabase portal (not relevant here).
 
 | Date | Change |
 | --- | --- |
+| 2026-12-07 | **New hero video for review.** Replaced the previous clip with `IMG_7287.MOV`, encoded as a silent 14.8-second 1080p loop with a matching facial-treatment poster. |
 | 2026-12-02 | **Updated specialist details and hero media.** Identified Destiny as a Nail Technician and Rosemary as a Hair Stylist while leaving both unbookable with “Services and prices to follow.” Applied the shared `Services.docx` threading and waxing menu to Pinal, Sandy, Sara and Sushma. Confirmed Neha has no bookable services for now. Replaced Destiny’s portrait, added Kyra’s portrait, and replaced the borrowed hero clip with the supplied 17.5-second review video and matching poster. |
 | 2026-11-11 | **Completed Sushma’s waxing menu.** Rechecked the individual staff documents, imported Sushma’s full waxing price list, and narrowed the unresolved specialist-price list to Pinal, Sandy and Sara. Salon-wide prices remain unassigned where no document ties them to an individual specialist. |
 | 2026-11-07 | First prototype: home page, tabbed menu page, vector logo mark, green palette, static audit, CI. |

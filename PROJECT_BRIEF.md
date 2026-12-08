@@ -10,7 +10,8 @@ agents are in [AGENTS.md](AGENTS.md).
 - **Review link:** <https://pasha0808.github.io/Spa_Salon_N/>
 - **Status:** prototype under client review. The real specialist menus and
   portraits are in the site, including the 2026-12-02 shared threading and
-  waxing menu, updated Destiny and Kyra portraits, and supplied hero video.
+  waxing menu and updated Destiny and Kyra portraits. The hero plays the
+  review clip supplied on 2026-12-07.
 
 ## Contents
 
@@ -32,7 +33,7 @@ agents are in [AGENTS.md](AGENTS.md).
 | Name | **Neha Salon & Spa**. The logo reads NEHA / SALON & SPA. Web address, email and social accounts keep "nehathreading" |
 | Look | **Soft "botanical calm" style with crisp details** (§4). The hard-edged Craft-style version was tried and rejected |
 | Colour | **Warm khaki and olive green** inspired by the owner's 2026-11-11 reference image, with cream backgrounds and tiny orange accents |
-| Hero | Full-screen HD background video. The 2026-12-02 supplied review clip is in place; launch approval and usage rights still need confirmation |
+| Hero | Full-screen HD background video using the 2026-12-07 review clip. Launch approval and usage rights are pending |
 | Home page | Video hero with three selling points → thin facts strip → **five wide photographic service cards** → gallery → one slim row of reviews in italic serif, no boxes (gallery, reviews and products share one background) → product strip → **khaki “Give the Gift of Self Care” band** |
 | Header | **No phone number in the menu bar.** Phone is in the footer and on the Contact and Booking pages |
 | Languages | **English only.** The EN / ES switch was removed on 2026-11-11. The Spanish text is kept in the code, switched off (`languageSwitch` in `js/config.js`) |
@@ -52,7 +53,13 @@ agents are in [AGENTS.md](AGENTS.md).
 
 Newest first. "Dev" is the developer; "owner" is the salon owner.
 
-### 2026-12-02 (latest): shared hair-removal menus, roles, portraits and video
+### 2026-12-07: try a new hero video
+
+- The dev requested `IMG_7287.MOV` as the home-page background. The clip
+  was encoded as a silent 14.8-second 1080p loop (3.76 MB), with a still from
+  the opening facial treatment for the poster.
+
+### 2026-12-02: shared hair-removal menus, roles, portraits and video
 
 - The dev confirmed **Destiny is a Nail Technician** and **Rosemary is a
   Hair Stylist**. Their service lists and prices are intentionally omitted;
@@ -627,7 +634,7 @@ Waiting on the dev or the owner:
 | **Confirm "Walk-ins Welcome"** (from the owner's layout picture) and that the salon is open 7 days a week (the hours on file say yes) | The facts strip under the hero |
 | **Confirm the updated service descriptions and category names** derived from the owner-supplied menus | All 12 service pages now have substantive copy; prices remain on specialist profiles only |
 | ~~Product pictures~~ | ✅ Supplied by the dev on 2026-11-10 and in the strip |
-| **Approve the supplied hero video and confirm usage rights** | The 17.5-second 2026-12-02 review clip is now in the hero. Its 5.17 MB web file is above the preferred 4 MB target but kept for visual review |
+| **Approve the supplied hero video and confirm usage rights** | The 14.8-second 2026-12-07 review clip is in the hero and weighs 3.76 MB |
 | Work/portfolio photos for every specialist | All specialist portraits are now supplied; work galleries remain placeholders |
 | **Confirm rights and attribution for the eight supplied gallery images**, and confirm any pictured interiors are actually appropriate for the salon | Required before public launch; source-to-output mapping is in `assets/img/gallery/README.md` |
 | **Destiny and Rosemary:** services and price lists | Their roles are confirmed, but their cards say “Services and prices to follow” and remain unbookable |
