@@ -53,6 +53,12 @@ agents are in [AGENTS.md](AGENTS.md).
 
 Newest first. "Dev" is the developer; "owner" is the salon owner.
 
+### 2026-12-07: improve the hero video quality
+
+- The dev asked for a higher-quality version around 5 MB. A two-pass
+  encode from the original clip produces a 4.98 MB silent 1080p loop.
+  The phone poster was regenerated directly from the source clip.
+
 ### 2026-12-07: try the revised hero clip
 
 - The dev requested `copy_5EFAB52A-6007-4691-9FED-C6D3C50555D6.MOV` as the
@@ -646,7 +652,7 @@ Waiting on the dev or the owner:
 | **Confirm "Walk-ins Welcome"** (from the owner's layout picture) and that the salon is open 7 days a week (the hours on file say yes) | The facts strip under the hero |
 | **Confirm the updated service descriptions and category names** derived from the owner-supplied menus | All 12 service pages now have substantive copy; prices remain on specialist profiles only |
 | ~~Product pictures~~ | ✅ Supplied by the dev on 2026-11-10 and in the strip |
-| **Approve the supplied hero video and confirm usage rights** | The latest 2026-12-07 review clip runs 15.3 seconds and weighs 3.27 MB |
+| **Approve the supplied hero video and confirm usage rights** | The latest 2026-12-07 review clip runs 15.3 seconds and weighs 4.98 MB |
 | Work/portfolio photos for every specialist | All specialist portraits are now supplied; work galleries remain placeholders |
 | **Confirm rights and attribution for the eight supplied gallery images**, and confirm any pictured interiors are actually appropriate for the salon | Required before public launch; source-to-output mapping is in `assets/img/gallery/README.md` |
 | **Destiny and Rosemary:** services and price lists | Their roles are confirmed, but their cards say “Services and prices to follow” and remain unbookable |

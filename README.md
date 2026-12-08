@@ -349,8 +349,9 @@ A price list item:
 
 - `assets/video/hero-loop.mp4` uses `copy_5EFAB52A-6007-4691-9FED-C6D3C50555D6.MOV`,
   the latest clip supplied for review on 2026-12-07. The silent 15.3-second
-  loop is 1920×1080 H.264 with fast start and weighs 3.27 MB. Confirm launch
-  approval and usage rights before removing the placeholder marker.
+  loop is 1920×1080 H.264 with fast start. The dev requested a higher-quality
+  encode around 5 MB. A two-pass encode at 2,600 kbps weighs 4.98 MB.
+  Confirm launch approval and usage rights before removing the placeholder marker.
 - `assets/img/hero-poster.jpg`: a still from the supplied clip, shown before
   the video loads and on phones.
 - Rules (`js/main.js`, from Elite): the `<video>` has `data-src`, not
@@ -476,6 +477,7 @@ Desktop/Mobile view toggle, and the Supabase portal (not relevant here).
 
 | Date | Change |
 | --- | --- |
+| 2026-12-07 | **Increased hero video quality.** Re-encoded the original clip at a higher bitrate to reach 4.98 MB and regenerated the poster directly from the source. |
 | 2026-12-07 | **Updated the hero clip for review.** Replaced the loop and phone poster with the latest supplied cut. |
 | 2026-12-07 | **Tried the next hero clip.** Used the new 15.3-second clip with a facial mask application as the opening and poster. |
 | 2026-12-07 | **New hero video for review.** Replaced the previous clip with `IMG_7287.MOV`, encoded as a silent 14.8-second 1080p loop with a matching facial-treatment poster. |
