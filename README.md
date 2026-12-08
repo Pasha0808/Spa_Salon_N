@@ -347,9 +347,9 @@ A price list item:
 
 ## 7. Hero video
 
-- `assets/video/hero-loop.mp4` uses `copy_408398B1-DB2C-4FC7-AB02-5EC36BAB9111.MOV`,
-  the second clip supplied for review on 2026-12-07. The silent 15.3-second
-  loop is 1920×1080 H.264 with fast start and weighs 3.59 MB. Confirm launch
+- `assets/video/hero-loop.mp4` uses `copy_5EFAB52A-6007-4691-9FED-C6D3C50555D6.MOV`,
+  the latest clip supplied for review on 2026-12-07. The silent 15.3-second
+  loop is 1920×1080 H.264 with fast start and weighs 3.27 MB. Confirm launch
   approval and usage rights before removing the placeholder marker.
 - `assets/img/hero-poster.jpg`: a still from the supplied clip, shown before
   the video loads and on phones.
@@ -476,6 +476,7 @@ Desktop/Mobile view toggle, and the Supabase portal (not relevant here).
 
 | Date | Change |
 | --- | --- |
+| 2026-12-07 | **Updated the hero clip for review.** Replaced the loop and phone poster with the latest supplied cut. |
 | 2026-12-07 | **Tried the next hero clip.** Used the new 15.3-second clip with a facial mask application as the opening and poster. |
 | 2026-12-07 | **New hero video for review.** Replaced the previous clip with `IMG_7287.MOV`, encoded as a silent 14.8-second 1080p loop with a matching facial-treatment poster. |
 | 2026-12-02 | **Updated specialist details and hero media.** Identified Destiny as a Nail Technician and Rosemary as a Hair Stylist while leaving both unbookable with “Services and prices to follow.” Applied the shared `Services.docx` threading and waxing menu to Pinal, Sandy, Sara and Sushma. Confirmed Neha has no bookable services for now. Replaced Destiny’s portrait, added Kyra’s portrait, and replaced the borrowed hero clip with the supplied 17.5-second review video and matching poster. |
