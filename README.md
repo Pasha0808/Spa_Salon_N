@@ -350,10 +350,13 @@ A price list item:
 - `assets/video/hero-loop.mp4` uses `copy_5EFAB52A-6007-4691-9FED-C6D3C50555D6.MOV`,
   the latest clip supplied for review on 2026-12-07. The silent 15.3-second
   loop is 1920×1080 H.264 with fast start. The dev requested a higher-quality
-  encode around 5 MB. A two-pass encode at 2,600 kbps weighs 4.98 MB.
+  encode around 5 MB. A two-pass encode at 2,600 kbps weighs 5.00 MB and
+  applies modest contrast, saturation and sharpening to the source.
   Confirm launch approval and usage rights before removing the placeholder marker.
-- `assets/img/hero-poster.jpg`: a still from the supplied clip, shown before
-  the video loads and on phones.
+- `assets/img/hero-poster.jpg`: a still from the supplied clip with matching
+  color and sharpening, shown before the video loads and on phones.
+- The hero uses neutral black gradients behind the text and navigation to
+  preserve the footage's color.
 - Rules (`js/main.js`, from Elite): the `<video>` has `data-src`, not
   `src`. The source is attached only on screens wider than 760 px, and only
   if the visitor has not asked to save data or reduce motion. **Phones
@@ -477,6 +480,7 @@ Desktop/Mobile view toggle, and the Supabase portal (not relevant here).
 
 | Date | Change |
 | --- | --- |
+| 2026-12-07 | **Restored contrast and detail to the hero.** Applied a light color and sharpening pass to the video and poster. Replaced the olive overlay with neutral gradients behind the text. The loop weighs 5.00 MB. |
 | 2026-12-07 | **Increased hero video quality.** Re-encoded the original clip at a higher bitrate to reach 4.98 MB and regenerated the poster directly from the source. |
 | 2026-12-07 | **Updated the hero clip for review.** Replaced the loop and phone poster with the latest supplied cut. |
 | 2026-12-07 | **Tried the next hero clip.** Used the new 15.3-second clip with a facial mask application as the opening and poster. |

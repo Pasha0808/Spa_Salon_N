@@ -237,17 +237,19 @@ h1 em, h2 em { font-style: italic; color: inherit; }
   align-items: center;
   color: #fff;
   overflow: hidden;
-  background: var(--forest-ink) url("../assets/img/hero-poster.jpg") center / cover no-repeat;
+  background: var(--forest-ink) url("../assets/img/hero-poster.jpg?v=9") center / cover no-repeat;
 }
 .hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-/* A light overlay: dark only behind the text, so the HD footage stays clear */
+/* Neutral shadows under the navigation and copy preserve the footage's colors. */
 .hero-overlay {
   position: absolute; inset: 0;
   background:
-    linear-gradient(90deg, rgba(47, 52, 39, 0.84) 0%, rgba(47, 52, 39, 0.58) 38%, rgba(47, 52, 39, 0) 72%),
-    linear-gradient(180deg, rgba(47, 52, 39, 0.5) 0%, rgba(47, 52, 39, 0) 22%);
+    linear-gradient(90deg, rgb(0 0 0 / 68%) 0%, rgb(0 0 0 / 48%) 37%, rgb(0 0 0 / 19%) 60%, transparent 78%),
+    linear-gradient(180deg, rgb(0 0 0 / 62%) 0%, rgb(0 0 0 / 40%) 12%, transparent 24%);
 }
 .hero .hero-content { position: relative; z-index: 1; padding-top: calc(var(--header-h) + 40px); padding-bottom: 90px; width: 100%; }
+.hero-content { text-shadow: 0 1px 5px rgb(0 0 0 / 70%); }
+.hero-ctas .btn-lime { text-shadow: none; }
 .hero-content > * { max-width: 640px; }
 .hero .eyebrow { color: var(--lime); }
 .hero h1 em { color: #dbe9b2; }
@@ -817,7 +819,7 @@ fieldset.service-field { border: 0; min-width: 0; }
   .policy-grid { grid-template-columns: 1fr; gap: 24px; margin-top: 30px; }
   .hero { min-height: max(540px, 88svh); }
   .hero .hero-content { padding-top: calc(var(--header-h) + 28px); padding-bottom: 60px; }
-  .hero-overlay { background: rgba(47, 52, 39, 0.66); } /* phones show a still photo: darken it evenly so the text stays readable */
+  .hero-overlay { background: linear-gradient(180deg, rgb(0 0 0 / 36%), rgb(0 0 0 / 52%) 30%, rgb(0 0 0 / 55%) 80%, rgb(0 0 0 / 42%)); }
   .hero-features { flex-direction: column; gap: 14px; margin-top: 34px; }
   .hero-features svg { width: 32px; height: 32px; }
   .hero-features span { max-width: none; }

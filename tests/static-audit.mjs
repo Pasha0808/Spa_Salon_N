@@ -34,7 +34,8 @@ for (const page of pages) {
 const css = await readFile(join(root, "css/styles.css"), "utf8");
 for (const [, ref] of css.matchAll(/url\("?([^")]+)"?\)/g)) {
   if (/^(?:https?:|data:)/.test(ref)) continue;
-  if (!(await exists(join(root, "css", ref)))) fail(`css/styles.css: broken url(${ref})`);
+  const file = ref.split(/[?#]/)[0];
+  if (file && !(await exists(join(root, "css", file)))) fail(`css/styles.css: broken url(${ref})`);
 }
 
 for (const file of (await readdir(join(root, "js"))).filter(f => f.endsWith(".js"))) {
