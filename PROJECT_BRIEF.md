@@ -34,7 +34,7 @@ agents are in [AGENTS.md](AGENTS.md).
 | Look | **Soft "botanical calm" style with crisp details** (§4). The hard-edged Craft-style version was tried and rejected |
 | Colour | **Warm khaki and olive green** inspired by the owner's 2026-11-11 reference image, with cream backgrounds and tiny orange accents |
 | Hero | Full-screen HD background video using the latest 2026-12-07 review clip. Launch approval and usage rights are pending |
-| Home page | Video hero with three selling points → thin facts strip → **five wide photographic service cards** → gallery → one slim row of reviews in italic serif, no boxes (gallery, reviews and products share one background) → product strip → **khaki “Give the Gift of Self Care” band** |
+| Home page | Video hero → thin facts strip → **five wide photographic service cards** → gallery → one slim row of reviews in italic serif, no boxes (gallery, reviews and products share one background) → product strip → **khaki “Give the Gift of Self Care” band** |
 | Header | **No phone number in the menu bar.** Phone is in the footer and on the Contact and Booking pages |
 | Languages | **English only.** The EN / ES switch was removed on 2026-11-11. The Spanish text is kept in the code, switched off (`languageSwitch` in `js/config.js`) |
 | Locations | **One: Pikesville.** Canton is closed. No "two locations" wording anywhere |
@@ -52,6 +52,15 @@ agents are in [AGENTS.md](AGENTS.md).
 ## 2. Request log
 
 Newest first. "Dev" is the developer; "owner" is the salon owner.
+
+### 2026-12-08: simplify the hero and animate homepage navigation
+
+- Removed Expert Care, Quality Products and Relaxing Environment from the
+  homepage hero.
+- Removed the persistent underline from Home. On the homepage desktop
+  navigation, top-level links draw their underline from left to right on
+  hover or keyboard focus. The dev cited [Narcissus Salon](https://narcissussalon.com/)
+  for the underline motion.
 
 ### 2026-12-07: restore contrast and sharpness to the hero
 
@@ -490,7 +499,7 @@ the old site's addresses where possible, which helps with redirects at launch.
 
 | Page | File | Notes |
 | --- | --- | --- |
-| Home | `index.html` | Video hero + three selling points · facts strip · five photographic service cards · gallery · slim reviews · product strip · khaki gift band |
+| Home | `index.html` | Video hero · facts strip · five photographic service cards · gallery · slim reviews · product strip · khaki gift band |
 | Services | `services.html` | The 12 services with a one-line description each, followed by the cancellation and appointment policy |
 | 12 service pages | `threading.html`, `hair-styling.html`, `facials.html`, `massages.html`, `nail-care.html`, `vichy-shower.html`, `spa-treatments.html`, `spa-parties.html`, `waxing.html`, `other-services.html`, `microblading.html`, `slimming-treatments.html` | A description, then **"Choose your specialist"**: everyone who offers the service, with their role, a link to their page and a booking link. **No prices here.** Spa Parties has no specialists and invites a request instead |
 | About Us | `about.html` | The spa's story, then **The Founder** (`about.html#founder`) |

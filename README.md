@@ -150,7 +150,7 @@ The Spanish layer is still in the code, dormant:
   `js/specialists.js`.
 
 Setting `languageSwitch: true` brings the switch back. Text added after
-2026-11-11 (Home, the hero selling points, the facts strip, the "Our
+2026-11-11 (Home, the facts strip, the "Our
 services" cards, the gift band) is not complete in Spanish and would need
 review before the switch is re-enabled.
 
@@ -190,6 +190,10 @@ Put these attributes in a page and `js/site.js` fills them:
   0.98 rem, header 104 px tall), and its container is wider (1400 px).
 - Desktop: "Services" and "About Us" are normal links. Their submenus open
   on hover and on keyboard focus.
+- On the homepage, desktop navigation links draw an underline from left to
+  right on hover or keyboard focus. The Home underline appears during those
+  interactions.
+  Reduced-motion preferences make the underline appear immediately.
 - Below 1340 px the menu becomes a panel behind the ☰ button, and each
   submenu opens with its small arrow button.
 - The service submenu, footer service list and booking checkboxes come from
@@ -227,8 +231,7 @@ Prices belong to specialists, not to services. Everything comes from
 
 ### Home page sections
 
-In order: video hero with three selling points (`.hero-features`), the
-facts strip (`.info-strip`), "Our services" photo cards
+The video hero is followed by the facts strip (`.info-strip`), "Our services" photo cards
 (`.services-showcase`), the gallery, one slim row of reviews
 (`.reviews-slim`: full screen width, no boxes, set in the italic serif),
 the product strip.
@@ -480,6 +483,7 @@ Desktop/Mobile view toggle, and the Supabase portal (not relevant here).
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | **Simplified the homepage hero and navigation.** Removed the three callouts under the hero buttons and the persistent Home underline. Desktop homepage navigation underlines draw from left to right on hover and keyboard focus. |
 | 2026-12-07 | **Restored contrast and detail to the hero.** Applied a light color and sharpening pass to the video and poster. Replaced the olive overlay with neutral gradients behind the text. The loop weighs 5.00 MB. |
 | 2026-12-07 | **Increased hero video quality.** Re-encoded the original clip at a higher bitrate to reach 4.98 MB and regenerated the poster directly from the source. |
 | 2026-12-07 | **Updated the hero clip for review.** Replaced the loop and phone poster with the latest supplied cut. |
