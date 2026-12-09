@@ -243,6 +243,8 @@ The bottom footer links to the policy on `services.html#cancellation-policy`.
 
 The five "Our services" cards come from `homeServiceHighlights` in
 `js/config.js`. To change a card's photo, update its `img` and `alt` fields.
+On wider screens, the heading and "View All Services" share a row. On
+phones, the button sits below the heading, which can wrap on narrow screens.
 
 **Backup:** the earlier "What brings you in today?" icon row is saved in
 `backups/what-brings-you-in.html`, with restore instructions at the top.
@@ -483,6 +485,7 @@ Desktop/Mobile view toggle, and the Supabase portal (not relevant here).
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | **Tightened the homepage services section.** Aligned the single-line heading with "View All Services" on wider screens and shortened the section by about 20% with tighter spacing and shallower card photos. |
 | 2026-12-08 | **Simplified the homepage hero and navigation.** Removed the three callouts under the hero buttons and the persistent Home underline. Desktop homepage navigation underlines draw from left to right on hover and keyboard focus. |
 | 2026-12-07 | **Restored contrast and detail to the hero.** Applied a light color and sharpening pass to the video and poster. Replaced the olive overlay with neutral gradients behind the text. The loop weighs 5.00 MB. |
 | 2026-12-07 | **Increased hero video quality.** Re-encoded the original clip at a higher bitrate to reach 4.98 MB and regenerated the poster directly from the source. |

@@ -350,15 +350,14 @@ h1 em, h2 em { font-style: italic; color: inherit; }
 .center-cta { text-align: center; margin-top: 48px; }
 
 /* Home page: wide, photo-led service row from the owner's khaki reference. */
-.services-showcase { padding: 58px 0 52px; background: var(--cream); }
+.services-showcase { padding: 28px 0 30px; background: var(--cream); }
 .services-showcase-head {
-  display: flex; align-items: end; justify-content: space-between; gap: 32px;
-  margin-bottom: 28px;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center;
+  gap: 4px 20px; margin-bottom: 18px;
 }
-.services-showcase-head > div { max-width: 720px; }
-.services-showcase-head .eyebrow { margin-bottom: 7px; }
-.services-showcase-head h2 { font-size: clamp(2.15rem, 3.5vw, 3.3rem); }
-.services-showcase-head .btn { flex: 0 0 auto; margin-bottom: 6px; }
+.services-showcase-head .eyebrow { grid-column: 1 / -1; margin-bottom: 0; }
+.services-showcase-head h2 { font-size: clamp(1.9rem, 3.5vw, 3.3rem); text-wrap: balance; }
+.services-showcase-head .btn { justify-self: start; min-height: 44px; padding: 10px 20px; }
 .home-services-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(12px, 1.4vw, 22px); }
 .home-service-card {
   display: flex; min-width: 0; flex-direction: column; overflow: hidden;
@@ -367,11 +366,11 @@ h1 em, h2 em { font-style: italic; color: inherit; }
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 .home-service-card:hover { color: var(--ink); transform: translateY(-3px); box-shadow: var(--shadow); }
-.home-service-card img { width: 100%; height: auto; aspect-ratio: 15 / 13; object-fit: cover; }
-.home-service-card-body { display: flex; flex: 1; flex-direction: column; padding: 15px 16px 16px; }
+.home-service-card img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.home-service-card-body { display: flex; flex: 1; flex-direction: column; padding: 11px 16px 12px; }
 .home-service-card strong { font-family: var(--serif); font-size: 1.48rem; font-weight: 600; line-height: 1.08; }
 .home-service-card small { margin-top: 4px; color: var(--ink-soft); font-size: 0.76rem; }
-.home-service-card .text-link { align-self: flex-start; margin-top: 12px; font-size: 0.66rem; color: var(--forest-deep); }
+.home-service-card .text-link { align-self: flex-start; margin-top: 9px; font-size: 0.66rem; color: var(--forest-deep); }
 
 /* Gift certificate banner: a warm, editorial echo of the approved reference. */
 .gift-banner-wrap { padding: 0 0 70px; background: var(--cream); }
@@ -793,6 +792,7 @@ fieldset.service-field { border: 0; min-width: 0; }
 }
 
 @media (max-width: 860px) {
+  .services-showcase-head h2 { font-size: clamp(1.4rem, 3.7vw, 1.9rem); }
   .section { padding: 76px 0; }
   .products-section { padding: 36px 0 32px; }
   .products-section .section-head { margin-bottom: 18px; }
@@ -842,14 +842,15 @@ fieldset.service-field { border: 0; min-width: 0; }
   .reviews-slim .review { flex: 0 0 82%; scroll-snap-align: center; padding: 4px 20px; }
   .reviews-slim .review:nth-child(odd) { border-left: 1px solid var(--line); }
   .reviews-slim .review:first-child { border-left: 0; }
-  .services-showcase { padding: 44px 0 42px; }
-  .services-showcase-head { align-items: flex-start; flex-direction: column; gap: 18px; margin-bottom: 22px; }
-  .services-showcase-head .btn { margin-bottom: 0; }
-  .home-services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-  .home-service-card-body { padding: 12px; }
+  .services-showcase { padding: 24px 0 26px; }
+  .services-showcase-head { grid-template-columns: minmax(0, 1fr); margin-bottom: 16px; }
+  .services-showcase-head h2 { font-size: clamp(1.4rem, 5.8vw, 1.9rem); }
+  .services-showcase-head .btn { margin-top: 6px; }
+  .home-services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .home-service-card-body { padding: 9px 12px 10px; }
   .home-service-card strong { font-size: 1.25rem; }
   .home-service-card small { font-size: 0.7rem; }
-  .home-service-card .text-link { margin-top: 9px; font-size: 0.59rem; letter-spacing: 0.13em; }
+  .home-service-card .text-link { margin-top: 7px; font-size: 0.59rem; letter-spacing: 0.13em; }
   .gift-band { padding: 48px 0; }
   .gift-banner { grid-template-columns: 1fr; gap: 28px; padding: 38px 26px; }
   .gift-banner-title { grid-column: auto; }

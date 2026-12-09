@@ -53,6 +53,14 @@ agents are in [AGENTS.md](AGENTS.md).
 
 Newest first. "Dev" is the developer; "owner" is the salon owner.
 
+### 2026-12-08: tighten the homepage services section
+
+- The dev asked for "Everything you need, all in one place." on one line,
+  with "View All Services" at the same level, and a 10–20% shorter section.
+- The heading and button align on wider screens. On phones, the button
+  sits below the heading, which can wrap as needed. Tighter spacing and
+  shallower card photos shorten the section by about 20%.
+
 ### 2026-12-08: simplify the hero and animate homepage navigation
 
 - Removed Expert Care, Quality Products and Relaxing Environment from the
