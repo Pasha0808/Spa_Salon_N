@@ -263,9 +263,9 @@ The separate promotional flyer can include special prices.
   array affects all four. Keep specialist-specific items in their own groups.
 - [Alinah’s profile](https://pasha0808.github.io/Spa_Salon_N/specialist.html?p=alinah) is the reference for
   `instagram` and `work`. A specialist with `instagram` gets an Instagram
-  button (coloured glyph, label and handle taken from the address) on their
-  card, in their profile card, above their work and again between the work
-  and the booking button. Her six photos appear three across on desktop
+  button (coloured glyph, label and handle taken from the address) in their
+  profile card and between their work photos and the booking button, and
+  nowhere else (not on the Our Specialists cards). Her six photos appear three across on desktop
   and two across on phones. [Olga](https://pasha0808.github.io/Spa_Salon_N/specialist.html?p=olga)
   also has six work photos. The shared `data-enlarge` dialog also opens
   the public specials flyer.
@@ -618,6 +618,7 @@ Earlier entries describe the site at the time. See the [current decisions](PROJE
 
 | Date | Change |
 | --- | --- |
+| 2026-12-17 | **Fewer Instagram buttons.** Removed from the Our Specialists card and from above the work photos; kept in the profile card and between the work and "Book with". |
 | 2026-12-17 | **Olga's portfolio.** Six supplied massage photos added to her profile (`assets/img/team/work/olga-1…6.webp`). |
 | 2026-12-17 | **"See the offers" without the arrow.** The arrow is gone on every screen; phones now show the words "See the offers" instead of an arrow. |
 | 2026-12-17 | **"See the offers" without the pill.** Bold white capitals (Jost 700, now loaded on every page) with a thin khaki underline; khaki on hover. Phones show a bold arrow. |

@@ -392,7 +392,6 @@
         <p class="pro-title">${esc(proText(p, "title"))}</p>
         ${statusNote(p)}
         <p class="pro-bio">${esc(proText(p, "bio"))}</p>
-        ${p.instagram ? `<p class="pro-ig">${igLink(p)}</p>` : ""}
         ${hasServices ? `<p class="pro-tags">${p.services.map(entry => serviceBySlug(entry.service)).filter((service, index, list) => service && list.indexOf(service) === index).map(service => esc(serviceText(service, "name"))).join(" · ")}</p>` : ""}
         <div class="pro-actions">
           ${hasServices ? `<a class="btn btn-outline" href="${proHref(p)}">${esc(t("Prices & Work"))}</a>
@@ -452,9 +451,8 @@
     ${hasServices ? `<section class="section section-mist" id="work" aria-labelledby="work-title">
       <div class="container">
         <div class="section-head"><h2 id="work-title">${esc(I.language === "es" ? `Trabajo de ${firstName(p)}` : `${firstName(p)}'s work`)}</h2></div>
-        ${p.instagram ? `<p class="work-ig">${igLink(p, I.language === "es" ? "Más en Instagram" : "See more on Instagram")}</p>` : ""}
         <div class="work-grid"${p.work && p.work.length ? "" : ' data-placeholder="Work photos"'}>${work}</div>
-        ${p.instagram ? `<p class="work-ig work-ig-after">${igLink(p, I.language === "es" ? `Sigue a ${firstName(p)} en Instagram` : `Follow ${firstName(p)} on Instagram`)}</p>` : ""}
+        ${p.instagram ? `<p class="work-ig">${igLink(p, I.language === "es" ? `Sigue a ${firstName(p)} en Instagram` : `Follow ${firstName(p)} on Instagram`)}</p>` : ""}
         <div class="center-cta"><a class="btn btn-ink" href="${bookHref(p, wanted)}">${esc(I.language === "es" ? `Reservar con ${firstName(p)}` : `Book with ${firstName(p)}`)}</a></div>
       </div>
     </section>` : ""}`;

@@ -697,10 +697,9 @@ h1 em, h2 em { font-style: italic; color: inherit; }
 .ig-label { font-size: 0.66rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-soft); }
 .ig-handle { font-size: 1rem; font-weight: 500; }
 .pro-aside .pro-ig { margin-top: 16px; }
-.pro-card .pro-ig { margin-top: 12px; }
-.work-ig { text-align: center; margin: -28px 0 30px; }
-.work-ig-after { margin: 30px 0 0; }
-#work .work-ig-after + .center-cta { margin-top: 22px; }
+/* Instagram sits between the work photos and "Book with" only (dev, 2026-12-17) */
+.work-ig { text-align: center; margin: 30px 0 0; }
+#work .work-ig + .center-cta { margin-top: 22px; }
 .work-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
 .work-grid a { display: block; min-width: 0; }
 .work-grid img { aspect-ratio: 4 / 5; }

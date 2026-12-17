@@ -59,13 +59,17 @@ agents are in [AGENTS.md](AGENTS.md).
 
 “Dev” means the developer and “owner” means the salon owner.
 
-### 2026-12-17 (newest): Olga's portfolio
+### 2026-12-17 (newest): Olga's portfolio, fewer Instagram buttons
 
 - The dev sent six massage photos: "add to olga portfolio". Done: they are
   the work section on [Olga's profile](https://pasha0808.github.io/Spa_Salon_N/specialist.html?p=olga),
   in an order that keeps similar shots apart on desktop and phones (see
   `assets/img/team/README.md`). As with the gallery photos, the client
   shown should have agreed to appear.
+- Then: **"too many instagram links for alina"**: remove the one on the
+  general Our Specialists page and the one right under "Alinah's work".
+  Done. Two remain: in her profile card and between her work photos and
+  "Book with Alinah". This replaces the four placements in the entry below.
 
 ### 2026-12-17 (evening): "See the offers" without the pill
 
