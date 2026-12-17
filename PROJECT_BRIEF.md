@@ -37,14 +37,14 @@ agents are in [AGENTS.md](AGENTS.md).
 | Look | **Soft "botanical calm" style with crisp details** (§4). The hard-edged Craft-style version was tried and rejected |
 | Colour | **Warm khaki and olive green** inspired by the owner's 2026-11-11 reference image, with cream backgrounds and tiny orange accents |
 | Hero | Full-screen HD background video using the latest 2026-12-07 review clip. Launch approval and usage rights are pending |
-| Home page | Video hero → thin facts strip → **five wide photographic service cards** → gallery → one slim row of reviews in italic serif, no boxes (gallery, reviews and products share one background) → product strip → **khaki “Give the Gift of Self Care” band** |
+| Home page | Video hero → thin facts strip → **five wide photographic service cards** (Hair, Nail Care and Brows & Lashes use salon photos; Skin Care and Massage are still generated) → gallery of **eight salon photos** ("Fresh from the chair") → one slim row of reviews in italic serif, no boxes (gallery, reviews and products share one background) → product strip → **khaki “Give the Gift of Self Care” band** |
 | Header | **No phone number in the menu bar.** Phone is in the footer and on the Contact and Booking pages |
 | Languages | **English only.** The EN / ES switch was removed on 2026-11-11. The Spanish text is kept in the code, switched off (`languageSwitch` in `js/config.js`) |
 | Locations | **One: Pikesville.** Canton is closed. No "two locations" wording anywhere |
 | Menu | **Home** · Services ▾ · **Our Specialists** · About Us ▾ (The Founder, Careers) · Contact Us · Buy Gift Card · **Book Now**. The gift link opens the existing shop. |
 | Services | 12 services, each with **its own page**. A service page describes the service and lists **the specialists who offer it** |
 | Prices | Regular menus appear on specialist profiles only, above the work gallery. Service pages show no prices. The specials flyer may show promotional prices. |
-| Team | 11 real profiles. Destiny and Rosemary have no bookable menus yet. Neha appears first on About as founder, followed by Our story without a photo. |
+| Team | 11 real profiles. Destiny and Rosemary have no bookable menus yet. **Six work photos each** for Alinah, Charles, Destiny, Mariquita and Olga; Destiny's show with "Contact Us" instead of "Book with". An Instagram button (only Alinah has an address) sits in the profile card and between the work photos and "Book with", not on Our Specialists. Neha appears first on About as founder, followed by Our story (aligned with her text) without a photo. |
 | Booking | **Email request form** on its own page, with service tick boxes and a **specialist dropdown**. The salon does not want an integrated booking service |
 | Cancellation policy | Free two or more calendar days before, 50% the previous calendar day, 100% same day or no-show. See Services and Booking. |
 | Old website | nehathreading.com is for **facts and prices only. No design inspiration**: the owner dislikes it |
@@ -57,9 +57,12 @@ agents are in [AGENTS.md](AGENTS.md).
 
 ## 2. Request log
 
+Newest first. Several rounds on one day are numbered "update 1, 2, …" in
+the order they happened.
+
 “Dev” means the developer and “owner” means the salon owner.
 
-### 2026-12-17 (newest): About page alignment
+### 2026-12-17 (update 9, newest): About page alignment
 
 - "Align all that section under the founder; at the moment it's a bit to
   the right." Done: "Our story" (heading, three paragraphs and Explore Our
@@ -67,7 +70,7 @@ agents are in [AGENTS.md](AGENTS.md).
   cards below, at the same reading width as before. Tablets and phones
   were already aligned.
 
-### 2026-12-17 (later): salon photos on the home service cards
+### 2026-12-17 (update 8): salon photos on the home service cards
 
 - In "Everything you need, all in one place", replace Hair Services with
   "Alina2", Nail Care with "Marq2" and Brows with the supplied brow photo,
@@ -77,7 +80,7 @@ agents are in [AGENTS.md](AGENTS.md).
   half because a split picture reads poorly at card size. The nail photo
   is the pink almond set flagged below for a source check.
 
-### 2026-12-17 (latest): Destiny, Mariquita and Charles portfolios
+### 2026-12-17 (update 7): Destiny, Mariquita and Charles portfolios
 
 - The dev sent 18 photos ("all images are labeled, add them to
   corresponding specialist portfolio"). The labels did not survive the
@@ -92,7 +95,7 @@ agents are in [AGENTS.md](AGENTS.md).
 - Two of Charles's photos (blow-dry, honey-blonde bob) are also in the
   home page's Fresh from the chair gallery.
 
-### 2026-12-17 (late evening): Olga’s portfolio, fewer Instagram buttons
+### 2026-12-17 (update 6): Olga’s portfolio, fewer Instagram buttons
 
 - The dev sent six massage photos: "add to olga portfolio". Done: they are
   the work section on [Olga's profile](https://pasha0808.github.io/Spa_Salon_N/specialist.html?p=olga),
@@ -104,7 +107,7 @@ agents are in [AGENTS.md](AGENTS.md).
   Done. Two remain: in her profile card and between her work photos and
   "Book with Alinah". This replaces the four placements in the entry below.
 
-### 2026-12-17 (evening): "See the offers" without the pill
+### 2026-12-17 (update 5): "See the offers" without the pill or arrow
 
 - The dev asked to remove the bubble around "See the offers" and make the
   words much bolder and white. Done: bold white capitals (Jost 700, added
@@ -116,7 +119,7 @@ agents are in [AGENTS.md](AGENTS.md).
   the arrow, now show "Spa specials are here" and a smaller bold "See the
   offers" with the same underline; it fits on one line down to 320 px.
 
-### 2026-12-17 (later still): larger specials bar, the salon's own gallery photos, Instagram buttons
+### 2026-12-17 (update 4): larger specials bar, the salon's own gallery photos, Instagram buttons
 
 - **"See the offers": khaki at rest, white on hover** (the reverse of the
   first version). Done.
@@ -139,7 +142,7 @@ agents are in [AGENTS.md](AGENTS.md).
   ("Follow Alinah on Instagram"). The share-tracking parameter (`?avpt=`)
   was dropped from the address; the link opens the same profile.
 
-### 2026-12-17 (later): a more noticeable specials link, and a site review
+### 2026-12-17 (update 3): a more noticeable specials link, and a site review
 
 - The dev disliked the plain "Check out our current specials →" link in
   the top bar and asked for more interesting, larger, easier-to-notice
@@ -155,14 +158,14 @@ agents are in [AGENTS.md](AGENTS.md).
   including visual and stylistic opinions. The suggestions were given in
   the conversation; none of them is built until the dev chooses.
 
-### 2026-12-17: documentation for Claude
+### 2026-12-17 (update 2): documentation for Claude
 
 The developer asked where to find the login link and requested a complete
 handoff for future edits. Document the existing footer location, staff
 workflow, live Supabase setup, current decisions and launch dependencies.
 Keep the account email, user ID, passwords and keys out of the repository.
 
-### 2026-12-17: specials, staff access and salon updates
+### 2026-12-17 (update 1): specials, staff access and salon updates
 
 - Move the 15% first-visit offer below the booking and services buttons.
   Use the announcement for a dedicated specials page with the supplied
