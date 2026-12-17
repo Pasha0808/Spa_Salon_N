@@ -53,7 +53,7 @@ window.NEHA_CONFIG = {
   giftCardUrl: "https://www.nehathreading.com/gift-cards", // TODO: this address changes when the new site replaces the old one
 
   // Supabase project origin for specials. The public key is loaded at runtime.
-  specialsUrl: "",
+  specialsUrl: "https://gysbbwvhwmvbunimumij.supabase.co",
   initialSpecial: {
     heading: "Our current specials and offers",
     message: "Have a question? We’d love to hear from you.",

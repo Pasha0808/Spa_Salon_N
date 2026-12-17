@@ -59,7 +59,10 @@ Newest first. "Dev" is the developer; "owner" is the salon owner.
   Use the announcement for a dedicated specials page with the supplied
   holiday flyer, editable heading and message, and a contact link.
 - Add a staff login using Supabase, with image upload, automatic fitting
-  and preview. The public page uses the supplied flyer during setup.
+  and preview. The salon's dedicated Supabase project is connected.
+  Public signups are disabled. Grant the designated salon account access
+  by user ID after the owner sets its password. Keep the staff email out
+  of the public repository. The supplied flyer is the initial special.
 - Add Buy Gift Card to desktop and mobile navigation using the salon’s
   existing shop. The old site will close at launch, so confirm a new
   checkout destination before switching domains.

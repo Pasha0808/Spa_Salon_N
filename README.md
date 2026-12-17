@@ -418,13 +418,18 @@ LocalBusiness data (as Elite has), and redirect the old site's addresses
 
 ### Staff specials editor
 
+The review site uses the Neha Salon & Spa Supabase project in Northern
+Virginia. The tables, policies, configuration file and project URL are
+already in place. For a new staff member, follow step 3 only.
+
 1. Run [supabase/specials.sql](supabase/specials.sql) once in the salon
    project's SQL editor. It enables row-level security on the public
    special and editor list and creates the flyer and configuration buckets.
 2. Place only the browser publishable key (prefix `sb_publishable_`) in
    `site-config/publishable.txt` in Supabase Storage. This file is public.
    Keep all private credentials out of Storage, the site and version control.
-3. Create the staff account in Supabase Authentication. Copy its user UUID
+3. Keep public signup disabled in Authentication → Sign In / Providers.
+   Create the staff account in Authentication → Users. Copy its user UUID
    into `public.specials_editors.user_id` in the Table Editor. Removing the
    row revokes publishing rights. The site provides no public signup.
 4. Set `specialsUrl` in `js/config.js` to the HTTPS project origin without
@@ -510,6 +515,7 @@ Desktop/Mobile view toggle, and the dental portal.
 
 | Date | Change |
 | --- | --- |
+| 2026-12-17 | Connected the review site to the salon's Supabase project, limited the Content Security Policy to that project and disabled public signup. |
 | 2026-12-17 | Added the specials page, holiday flyer and Supabase staff editor with preview. Moved the 15% offer under the hero buttons, linked the shop from navigation, updated the cancellation policy, added Alinah’s portfolio and Instagram, and moved the founder above the text-only story. |
 | 2026-12-08 | **Tightened the homepage services section.** Aligned the single-line heading with "View All Services" on wider screens and shortened the section by about 20% with tighter spacing and shallower card photos. |
 | 2026-12-08 | **Simplified the homepage hero and navigation.** Removed the three callouts under the hero buttons and the persistent Home underline. Desktop homepage navigation underlines draw from left to right on hover and keyboard focus. |
