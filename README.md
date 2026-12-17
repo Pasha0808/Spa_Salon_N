@@ -3,18 +3,27 @@
 A website for **Neha Salon & Spa** in Pikesville, Maryland. It is
 built the same way as the earlier
 [Elite Dental Lab](https://github.com/Pasha0808/EliteDentalLab) site: static
-HTML, CSS and vanilla JavaScript, with no framework, no build step and no
-dependencies.
+HTML, CSS and vanilla JavaScript with no build step or npm dependencies.
+Supabase provides authentication, database and image storage for specials.
 
-> **Status: prototype under client review.** The structure and design are
-> in place. The real team, shared threading/waxing menu and a newly supplied
-> review video are in the site; work galleries and some specialist details
-> are still pending.
+> **Under client review.** The site has 23 pages, 12 service categories
+> and 11 real specialist profiles. The specials editor is live.
+> **Local previews use the same Supabase data as the review site.**
+
+## For salon staff
+
+Scroll to the bottom of any page. Choose **Staff login** beside **Cancellation
+Policy**, or [open Staff login directly](https://pasha0808.github.io/Spa_Salon_N/login.html).
+Sign in with the website staff email and password. Edit the heading and
+message, replace the flyer if needed, and describe the new image. Check the
+preview, click **Publish changes**, then [check the public Specials page](https://pasha0808.github.io/Spa_Salon_N/specials.html).
+Sign out on shared devices. See [editor help](#staff-specials-editor) for
+file limits, access and troubleshooting.
 
 - **Review link:** <https://pasha0808.github.io/Spa_Salon_N/>
 - **What was asked for, decisions, business facts, open items:**
   **[PROJECT_BRIEF.md](PROJECT_BRIEF.md)** (read this first)
-- **Rules for AI coding agents:** [AGENTS.md](AGENTS.md)
+- **Rules for AI coding agents:** [AGENTS.md](AGENTS.md) and [Claude Code handoff](CLAUDE.md)
 
 This README covers how the code works.
 
@@ -60,8 +69,11 @@ npm test
 - every specialist service has prices or is explicitly marked pending
 - all JavaScript parses
 
-It also prints how many placeholders remain. GitHub Actions runs the same
-checks on pushes to `main` and on pull requests.
+It also counts static placeholder markers and configuration TODOs. GitHub
+Actions runs the same checks on pushes to `main` and on pull requests.
+These checks do not sign in, call Supabase or verify email delivery.
+Check changed pages in a browser at desktop and 390 px. Test menu
+open/close, keyboard navigation, form validation and horizontal overflow.
 
 ---
 
@@ -72,8 +84,8 @@ index.html                Home
 services.html             The 12 services + cancellation policy
 threading.html … slimming-treatments.html   One page per service (12)
 about.html                About Us (The Founder at #founder, then the story)
-specialists.html        Our Specialists (everyone, with links to book)
-specialist.html         One template for every specialist: ?p=<slug>
+specialists.html          Our Specialists (booking for those with a menu)
+specialist.html           One template for every specialist: ?p=<slug>
 careers.html              Careers (with enquiry form)
 gift-certificates.html    Gift Certificates (linked by the facts strip and footer)
 specials.html             Current offer and contact link
@@ -97,6 +109,8 @@ assets/img/products/      The four brand pictures in the home page strip
 assets/img/gallery/       Eight supplied photos used by Fresh from the chair
 assets/img/services/      Five generated home-service photographs, 900 × 780 WebP
 assets/img/team/          Supplied real-team portraits, optimized to 800 × 1000 WebP
+assets/img/team/work/     Specialist portfolio photos
+assets/img/holiday-specials.webp    Initial flyer from Special.PNG
 assets/img/specialists/   Legacy fictional samples; retained but no longer used
 assets/video/             hero-loop.mp4 (supplied review video)
 
@@ -115,14 +129,15 @@ mapping and generation notes where applicable.
 
 ## 3. How the pages fit together
 
-Every page has the same skeleton:
+Every page shares these mount points and script order. Check the actual
+HTML for the latest version numbers.
 
 ```html
 <body class="header-over-hero">
 <div id="neha-header"></div>
 <main id="main"> … </main>
 <div id="neha-footer"></div>
-<script src="js/config.js?v=15"></script>
+<script src="js/config.js?v=16"></script>
 <script src="js/specialists.js?v=7"></script>
 <script src="js/i18n.js?v=8"></script>
 <script src="js/site.js?v=19"></script>
@@ -135,8 +150,10 @@ one place**, `js/site.js`.
 
 - `class="header-over-hero"` makes the header start transparent over the
   dark page heading and turn solid white on scroll. Specials and Login use a solid header.
-- `data-no-cta` on `<body>` leaves out the "Give the Gift of Self Care"
-  band above the footer (used on `booking.html` and `gift-certificates.html`).
+- `data-no-cta` on `<body>` omits the gift band on Booking, Gift Certificates,
+  Specials and Staff login. All four keep the bottom footer links.
+- Only `specials.html` and `login.html` load `js/specials.js` after `js/main.js`.
+  The editor and public flyer share rendering logic.
 - The `?v=N` on CSS and JS addresses is a cache-buster. **Raise it on every
   page when that file changes**, or returning visitors see the old version.
 
@@ -174,6 +191,7 @@ Put these attributes in a page and `js/site.js` fills them:
 | `data-socials` | All social links |
 | `data-social="instagram"` (on a link) | That one network's address |
 | `data-gift-shop` (on a link) | The online gift card shop |
+| `data-new-client-offer` | The home hero discount below Book an Appointment and Explore Services |
 | `data-service-tiles="featured"` / `="detailed"` | Five photographic home highlights / all 12 Services-page cards |
 | `data-other-services` | Links to every service except the current page |
 | `data-service-options` | The booking form's service checkboxes with "About this service" links |
@@ -189,7 +207,11 @@ Put these attributes in a page and `js/site.js` fills them:
 
 - Items: Home, Services (submenu of the 12 services), Our Specialists,
   About Us (submenu: The Founder, Careers), Contact Us, Buy Gift Card and the Book Now
-  button. Buy Gift Card opens the configured shop.
+  button. Buy Gift Card and the gift band open the external shop in a new
+  tab. The home facts strip and footer go to `gift-certificates.html`,
+  where Choose a Design opens the same shop.
+- The top announcement links to `specials.html`. The last footer row in
+  `footerHTML` contains **Staff login** and **Cancellation Policy**.
 - The header was enlarged by 25% on 2026-11-11 (logo 62 px, menu text
   0.98 rem, header 104 px tall), and its container is wider (1400 px).
 - Desktop: "Services" and "About Us" are normal links. Their submenus open
@@ -198,7 +220,7 @@ Put these attributes in a page and `js/site.js` fills them:
   right on hover or keyboard focus. The Home underline appears during those
   interactions.
   Reduced-motion preferences make the underline appear immediately.
-- Below 1340 px the menu becomes a panel behind the ☰ button, and each
+- At 1340 px and below the menu becomes a panel behind the ☰ button, and each
   submenu opens with its small arrow button.
 - The service submenu, footer service list and booking checkboxes come from
   `services` in `js/config.js`; the five home photographs come from
@@ -208,8 +230,8 @@ Put these attributes in a page and `js/site.js` fills them:
 
 ### Specialists and prices
 
-Prices belong to specialists, not to services. Everything comes from
-`js/specialists.js` (the fields are explained at the top of that file).
+Regular prices come from each specialist’s groups in `js/specialists.js`.
+The separate promotional flyer can include special prices.
 
 - **Service page:** `data-service-pros` lists who offers the service, with
   their role, **Prices & Work** and **Book with …**. It shows **no prices**
@@ -227,9 +249,15 @@ Prices belong to specialists, not to services. Everything comes from
   files; no sample profile is rendered. Destiny is identified as a Nail
   Technician and Rosemary as a Hair Stylist, but both remain
   `incomplete: true` and unbookable while their services and prices are
-  pending. Kyra now has her supplied portrait. Pinal, Sandy, Sara and Sushma
-  share the threading and waxing prices in the supplied `Services.docx`, as
-  confirmed on 2026-12-02.
+  pending. The empty `services` array excludes them from booking. Neha
+  Gupta appears in `about.html#founder` above the text-only story.
+- Pinal, Sandy, Sara and Sushma use `SHARED_THREADING_PRICES` and
+  `SHARED_WAXING_PRICES` from the supplied `Services.docx`. Changing either
+  array affects all four. Keep specialist-specific items in their own groups.
+- [Alinah’s profile](https://pasha0808.github.io/Spa_Salon_N/specialist.html?p=alinah) is the reference for
+  `instagram` and `work`. Her six photos appear three across on desktop
+  and two across on phones. The shared `data-enlarge` dialog also opens
+  the public specials flyer.
 - The Our Specialists grid is limited to three columns on wide screens,
   two on tablets and one on phones.
 
@@ -276,6 +304,8 @@ an `img` shows the picture; without one it shows the brand name.
 | `formEndpoint` | Where forms are sent. Empty = open the visitor's email app (see §5) |
 | `giftCardUrl` | Gift banner, menu and gift certificates shop links |
 | `cancellationPolicy` | Shared policy headings and terms rendered on Services and Booking |
+| `specialsUrl` | Supabase project origin for both specials pages. See [editor setup](#staff-specials-editor). |
+| `initialSpecial` | Initial heading, message, image description and flyer used at revision zero. A saved text-only edit can still use that image. |
 | `socials` | Footer and Contact page links. An empty `url` hides that network |
 | `announcement` | Specials link in the top bar. `newClientOffer` controls the home hero discount |
 | `services` | **The complete service list.** `slug` is the page's file name without `.html`; `tag` and `blurb` feed the Services page and shared UI |
@@ -287,7 +317,8 @@ an `img` shows the picture; without one it shows the brand name.
 
 ## 5. Forms
 
-Three forms share one handler in `js/main.js`: booking (`booking.html`),
+The staff sign-in and publishing forms use `js/specials.js`. Three
+customer forms share one handler in `js/main.js`: booking (`booking.html`),
 contact (`contact.html`) and careers (`careers.html`). Any
 `<form data-request-form="Subject">` is picked up.
 
@@ -364,21 +395,25 @@ A price list item:
   Confirm launch approval and usage rights before removing the placeholder marker.
 - `assets/img/hero-poster.jpg`: a still from the supplied clip with matching
   color and sharpening, shown before the video loads and on phones.
-- The hero uses neutral black gradients behind the text and navigation to
-  preserve the footage's color.
+- The hero uses neutral black gradients behind the text and navigation.
+  `.hero-bg` fills the viewport with `object-fit: cover`, which crops
+  edges when the screen proportions differ from the footage.
 - Rules (`js/main.js`, from Elite): the `<video>` has `data-src`, not
   `src`. The source is attached only on screens wider than 760 px, and only
-  if the visitor has not asked to save data or reduce motion. **Phones
-  never download the video.**
+  if the visitor has not asked to save data or reduce motion. At 760 px or narrower,
+  the page keeps the poster instead of loading video.
 
 ---
 
 ## 8. Security and search engines
 
-- Every page has a Content-Security-Policy `<meta>`: scripts only from this
-  site, styles from this site and Google Fonts, frames only from Google
-  Maps. **No inline `<script>` and no `style="…"`.** `npm test` fails on
-  either. A new outside service needs its origin added on every page.
+- Each page has a Content-Security-Policy `<meta>`. It allows local scripts,
+  Cloudflare Insights, Google Fonts, map frames and the salon's specific
+  Supabase origin in `connect-src` and `img-src`. Login also uses `blob:`
+  for local image previews. Keep origins specific on every page.
+  **Avoid inline scripts and style attributes.** The static audit rejects both.
+- The repository and browser assets are public. Keep passwords, staff
+  account details, privileged keys and session tokens out of them.
 - Every page has `<meta name="robots" content="noindex, nofollow">` while
   the site is a prototype. **Remove it at launch.**
 
@@ -404,7 +439,13 @@ are relative, so the site works under that sub-path.
 
 **Cloudflare Workers (optional, untested):** `wrangler.jsonc` publishes the
 repository root as static assets, without the files in `.assetsignore`.
-This is the likely production host, because the form server can live there.
+This is a hosting option. The current configuration serves static files only.
+
+**Before switching the domain**, verify the destination in `giftCardUrl`.
+The shop at `https://www.nehathreading.com/gift-cards` depends on the old
+site. The new frontend does not process payments, issue codes or email
+certificates. Confirm the replacement or continued hosting of checkout,
+then test all gift links. Confirm form delivery separately.
 
 At launch: remove `noindex`, add canonical addresses, a sitemap and
 LocalBusiness data (as Elite has), and redirect the old site's addresses
@@ -418,79 +459,128 @@ LocalBusiness data (as Elite has), and redirect the old site's addresses
 
 ### Staff specials editor
 
-The review site uses the Neha Salon & Spa Supabase project in Northern
-Virginia. The tables, policies, configuration file and project URL are
-already in place. For a new staff member, follow step 3 only.
+**Already configured.** The review site uses the Neha Salon & Spa
+Supabase project in Northern Virginia. One designated editor was enabled on
+December 17. Staff can change the heading, flyer, image description and
+message. The announcement, first-visit offer, Contact us link and layout
+remain in the website files. Publishing a special needs no Git push.
 
-1. Run [supabase/specials.sql](supabase/specials.sql) once in the salon
-   project's SQL editor. It enables row-level security on the public
-   special and editor list and creates the flyer and configuration buckets.
-2. Place only the browser publishable key (prefix `sb_publishable_`) in
-   `site-config/publishable.txt` in Supabase Storage. This file is public.
-   Keep all private credentials out of Storage, the site and version control.
-3. Keep public signup disabled in Authentication → Sign In / Providers.
-   Create the staff account in Authentication → Users. Copy its user UUID
-   into `public.specials_editors.user_id` in the Table Editor. Removing the
-   row revokes publishing rights. The site provides no public signup.
-4. Set `specialsUrl` in `js/config.js` to the HTTPS project origin without
-   a trailing slash, restrict the Supabase CSP host to that origin on every
-   page, and bump the config version. With an empty URL the public page
-   shows `initialSpecial` and the login page offers a local preview only.
-5. Staff use the footer login to edit both text areas, choose an optional
-   replacement image, describe it and publish. Changes take effect on the
-   next public page load. Each upload uses a new filename. The record changes
-   only after upload succeeds and the old revision still matches. Older
-   files remain in Storage for manual cleanup by the project owner.
+#### Editing an offer
 
-**Add a specialist:** add a block to `REAL_SPECIALISTS` in
-`js/specialists.js`, following the example in that file's header: `slug`,
+- Follow the [staff instructions](#for-salon-staff). Use JPG, PNG or WebP
+  up to 6 MB. The full flyer scales to fit. Visitors can open it larger.
+- Replacing a flyer clears its description. Describe the services, times and
+  prices for people using screen readers. The limits are 120 characters for
+  the heading, 1,500 for the description and 500 for the message.
+- For a text change, leave the file field alone. The preview stays in the
+  browser until **Publish changes**. Wait for confirmation and reload the
+  public page. There is no autosave, scheduled expiry or version history.
+- If another editor published first, save your draft text separately,
+  reload, sign in again and check the current offer before reapplying it.
+
+#### Access and configuration
+
+- Use a website staff account. Staff do not need Supabase dashboard access
+  or the database password. Keep public signup disabled in Authentication →
+  Sign In / Providers. To add an approved editor, create a confirmed user
+  in Authentication → Users and insert that user’s UUID into
+  `public.specials_editors.user_id` in Table Editor. Removing that row
+  revokes the ability to publish. The user may still have a login.
+- `js/specials.js` makes REST requests using `specialsUrl` in
+  `js/config.js`. It reads the public browser key from the `site-config`
+  Storage bucket at `publishable.txt`. Only a publishable key belongs in
+  that file. Only the project owner should maintain it. Keep keys out of Git.
+- The staff form uses Supabase email/password authentication. The access
+  token stays in page memory. Refreshing requires a fresh login. Row-level
+  security lets each signed-in user see only their own editor membership.
+  Visitors may read the offer. Only editors can update it or add flyers.
+- [supabase/specials.sql](supabase/specials.sql) is the initial schema for a
+  **new, empty project only**. It has already run on the salon project.
+  For a new environment, run it once, configure the public key file and
+  staff access as above, then set the HTTPS origin without a trailing slash.
+  Match the origin in every page's image and connection policies and
+  bump the config version. Use a separate migration for later schema changes.
+
+#### How publishing works
+
+1. Both pages load the single row `public.salon_special` with `id = 1`.
+   Revision zero uses `initialSpecial` from `js/config.js` and the supplied
+   `assets/img/holiday-specials.webp`. Once published, the database row
+   controls the text. A null image path keeps the initial flyer.
+2. A replacement uploads to the public `specials` bucket with a unique
+   filename. Only upload images intended for visitors. The editor updates
+   the heading, message, description and image path together when the
+   previous revision still matches. Each successful publish increments it.
+3. Old and unreferenced uploads remain in Storage. Check the current row
+   before considering cleanup. Reverting a Git commit will not restore a
+   previous database revision. To restore a prior offer, republish its
+   saved text and artwork through the editor.
+
+#### Troubleshooting and testing
+
+| Symptom | What to check |
+| --- | --- |
+| “Try the editor preview” appears | An empty `specialsUrl` enables local preview only. Check the loaded config version and deployment. |
+| Sign-in unavailable or the public page asks visitors to contact the salon | Check the project status, CSP origin and the public configuration file. For the flyer, check the row and its image path. |
+| Signed in without editing permission | Match the authenticated user ID to the editor row. A recreated account has a new UUID. |
+| Publish failed or timed out | Check the public page before retrying. If the session expired, sign in again. Check the image type, size, description and Storage policy. |
+
+For a safe browser check, verify the footer link, enabled sign-in form,
+public flyer, enlarged view and Contact us link. Use an isolated project
+for test publications. The December 17 database check exercised editor and
+non-editor roles in a rolled-back transaction, including the Storage upload
+permission check. A complete staff sign-in and publish with the real
+password remains a separate check.
+
+### Site content and assets
+
+**Add a specialist** by following Alinah’s entry in `REAL_SPECIALISTS`
+in `js/specialists.js`. Supply a unique `slug`,
 `name`, `title`, `bio`, `photo` (about 800 × 1000 px, in `assets/img/team/`),
 their `services` with their own `items` (name, price, time, note) and their
 `work` photos (4:5 thumbnails with full-size links, in `assets/img/team/work/`). No new page is needed.
 Then raise `specialists.js?v=` in every page.
 
-**Change someone's prices, or remove them:** edit or delete their block in
-`js/specialists.js`.
+**Update prices** in the appropriate `group` and `item` entries. Check who
+shares the list before changing a shared price. To remove a specialist,
+remove their roster entry and check any direct links to that profile.
 
-**Fill in a service page** (e.g. `facials.html`): replace the
-`<p data-placeholder="Service details">` text and remove that attribute.
-Prices do not go here; they come from the specialists who list the service.
+**Update a service page** (e.g. `facials.html`) by editing its description
+and retaining `data-service-pros="<slug>"`. Regular prices belong on profiles.
+For cancellation changes, edit `cancellationPolicy` once and verify both
+Services and Booking. The current policy uses calendar days, with the
+scheduled service price as the fee basis.
 
-**Add a service:** add `{ slug, name, tag, blurb }` to `services` in
+**Add a service** by adding `{ slug, name, tag, blurb }` to `services` in
 `js/config.js`, copy an existing service page to `<slug>.html` and edit its
-title, description, heading and the `booking.html?service=<slug>` link.
+title, description, heading, `data-service-pros` value and any booking links.
 Optionally draw an icon for it in `ICONS` in `js/site.js`. Menus, icons,
 footer and booking form update on their own.
 
-**Rename or remove a service:** edit or delete its entry in `services` and
-rename or delete its page.
+**When changing a service slug**, update its entry in `services` and
+rename its page. For removal, remove both the entry and page. Update matching specialist groups, highlights,
+icons, page links and booking parameters. Check incoming links before changing a slug.
 
-**Add a product picture:** save a square image (about 600 × 600 px) in
-`assets/img/products/` and set `img: "assets/img/products/davines.jpg"` on
+**Add a product picture** by saving a square image (about 600 × 600 px) in
+`assets/img/products/` and setting `img: "assets/img/products/davines.jpg"` on
 that product in `js/config.js`.
 
-**Replace a photo placeholder:** swap
+**Replace a photo placeholder** by swapping
 `<div class="ph-photo …" data-label="…">` for
 `<img class="…" src="assets/img/….jpg" alt="…" loading="lazy">`, keeping
 the sizing class (`split-photo`, or a gallery class). Add
 `object-fit: cover` for that class if needed. Keep photos around 200 KB.
 
-**Change the menu or footer:** edit `headerHTML` / `footerHTML` in `js/site.js`.
+**Change the menu or footer** by editing `headerHTML` / `footerHTML` in `js/site.js`.
 
-**Replace the hero video:**
+**Replace the hero video** using the original supplied source, with the
+[review encoding target](#7-hero-video) of about 5 MB. Match the still
+to the video grade. Update `assets/video/hero-loop.mp4` and
+`assets/img/hero-poster.jpg` together. Bump both versions in `index.html`,
+the poster version in `css/styles.css` and the stylesheet version on every
+page. Check contrast, crop, pause and poster-only behaviour.
 
-```bash
-ffmpeg -i source.mp4 -t 17 -an -vf "fps=25,scale=1920:-2,fade=t=in:st=0:d=0.5,fade=t=out:st=16.4:d=0.6,format=yuv420p" -c:v libx264 -crf 24 -preset slow -movflags +faststart assets/video/hero-loop.mp4
-```
-
-```bash
-ffmpeg -ss 1.2 -i assets/video/hero-loop.mp4 -frames:v 1 -vf scale=1600:-2 -q:v 4 assets/img/hero-poster.jpg
-```
-
-Then raise `hero-loop.mp4?v=` in `index.html`. Aim for under 4 MB. Use
-H.264; AV1 does not play everywhere in Safari.
-
-**Mark new unconfirmed content:** add `data-placeholder="What it is"`.
+**Mark new unconfirmed content** with `data-placeholder="What it is"`.
 
 ---
 
@@ -513,8 +603,11 @@ Desktop/Mobile view toggle, and the dental portal.
 
 ## 13. History
 
+Earlier entries describe the site at the time. See the [current decisions](PROJECT_BRIEF.md#1-current-decisions-at-a-glance) before restoring an old feature.
+
 | Date | Change |
 | --- | --- |
+| 2026-12-17 | Updated the Claude handoff, staff login directions, publishing and access guide, current decisions and team asset notes. |
 | 2026-12-17 | Enabled the first specials editor. Verified edit and upload permissions for editor and non-editor roles in a rolled-back transaction. |
 | 2026-12-17 | Connected the review site to the salon's Supabase project, limited the Content Security Policy to that project and disabled public signup. |
 | 2026-12-17 | Added the specials page, holiday flyer and Supabase staff editor with preview. Moved the 15% offer under the hero buttons, linked the shop from navigation, updated the cancellation policy, added Alinah’s portfolio and Instagram, and moved the founder above the text-only story. |

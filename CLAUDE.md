@@ -1,3 +1,28 @@
-# Claude Code instructions
+# Claude Code handoff for Neha Salon & Spa
 
-Follow [AGENTS.md](AGENTS.md); the full project brief is in [README.md](README.md).
+Follow [AGENTS.md](AGENTS.md). Before editing, read [PROJECT_BRIEF.md](PROJECT_BRIEF.md)
+for decisions and open items, then [README.md](README.md) for implementation.
+The brief’s §1 and §7 describe the current site. The dated log records earlier
+versions too. Keep later decisions when an older entry differs.
+
+## Finding the right place to edit
+
+| Request | Start here |
+| --- | --- |
+| Change the current special | [Staff login](https://pasha0808.github.io/Spa_Salon_N/login.html) in the bottom footer beside Cancellation Policy. Check the [public result](https://pasha0808.github.io/Spa_Salon_N/specials.html). |
+| Change how specials or login work | [README §11](README.md#staff-specials-editor), `login.html`, `specials.html`, `js/specials.js`, `css/styles.css` |
+| Change navigation, footer, announcement or shared markup | `js/site.js` uses settings from `js/config.js`. The 15% offer is below the hero buttons in `index.html`. |
+| Update a service or policy | `js/config.js` and the matching service HTML. Services and Booking share `cancellationPolicy`. |
+| Update prices, portraits, Instagram or portfolios | `js/specialists.js` feeds `specialist.html?p=<slug>`. Follow the `alinah` example and [team asset notes](assets/img/team/README.md). |
+| Change booking, contact or careers requests | `js/main.js` and `formEndpoint` in `js/config.js`. These open the visitor’s email app today. |
+| Change gift checkout | `giftCardUrl` in `js/config.js`. The existing shop must be replaced or kept reachable before the old site closes. No payment processing is installed here. |
+
+## Working safely
+
+- The static review site and local preview share the **live Supabase project**.
+  Publish changes only when requested. A test publish would reach visitors.
+  The schema in `supabase/specials.sql` is already installed. Leave existing
+  content and accounts intact. Keep credentials and staff identifiers out of Git.
+- Use `npm start` to preview, `npm test` to check. Verify changed pages at
+  desktop and 390 px, then follow the documentation, cache version and delivery
+  rules in [AGENTS.md](AGENTS.md). Check the diff and preserve unrelated work.

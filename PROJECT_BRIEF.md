@@ -8,10 +8,13 @@ agents are in [AGENTS.md](AGENTS.md).
 - **Client:** Neha Salon & Spa, Pikesville, Maryland (called "Neha Threading Salon & Spa" until 2026-11-11)
 - **Developer / repo owner:** Pasha0808
 - **Review link:** <https://pasha0808.github.io/Spa_Salon_N/>
-- **Status:** prototype under client review. The real specialist menus and
-  portraits are in the site, including the 2026-12-02 shared threading and
-  waxing menu and updated Destiny and Kyra portraits. The hero plays the
-  latest review clip supplied on 2026-12-07.
+- **Status:** prototype under client review with a live specials editor.
+  See [Staff login](https://pasha0808.github.io/Spa_Salon_N/login.html),
+  [public specials](https://pasha0808.github.io/Spa_Salon_N/specials.html)
+  and [staff instructions](README.md#for-salon-staff).
+- **For future changes**, start with §1 and §7. The request log preserves
+  earlier decisions, including ones that were later replaced.
+  [CLAUDE.md](CLAUDE.md) maps common requests to the relevant files.
 
 ## Contents
 
@@ -40,18 +43,28 @@ agents are in [AGENTS.md](AGENTS.md).
 | Locations | **One: Pikesville.** Canton is closed. No "two locations" wording anywhere |
 | Menu | **Home** · Services ▾ · **Our Specialists** · About Us ▾ (The Founder, Careers) · Contact Us · Buy Gift Card · **Book Now**. The gift link opens the existing shop. |
 | Services | 12 services, each with **its own page**. A service page describes the service and lists **the specialists who offer it** |
-| Prices | **Per specialist, not one salon price list.** Prices appear **only on a specialist's own page** (prices at the top, work photos below). **Service pages show no prices**, so nobody is picked for being cheapest |
+| Prices | Regular menus appear on specialist profiles only, above the work gallery. Service pages show no prices. The specials flyer may show promotional prices. |
+| Team | 11 real profiles. Destiny and Rosemary have no bookable menus yet. Neha appears first on About as founder, followed by Our story without a photo. |
 | Booking | **Email request form** on its own page, with service tick boxes and a **specialist dropdown**. The salon does not want an integrated booking service |
 | Cancellation policy | Free two or more calendar days before, 50% the previous calendar day, 100% same day or no-show. See Services and Booking. |
 | Old website | nehathreading.com is for **facts and prices only. No design inspiration**: the owner dislikes it |
-| New-client offer | First-visit offer below the home hero buttons. The announcement opens Specials. |
+| New-client offer | The 15% first-visit offer and Book today appear below the home hero buttons. The announcement opens Specials. |
+| Specials | Staff login is beside Cancellation Policy in the bottom footer on every page. A designated editor can publish the heading, flyer, description and message. Contact us links to Contact. |
+| Gift cards | The navigation and gift band open the old checkout. The facts strip and footer open Gift Certificates. The launch checkout destination remains open. |
 | Tech | Static HTML/CSS/JS on GitHub Pages with Supabase for specials |
 
 ---
 
 ## 2. Request log
 
-Newest first. "Dev" is the developer; "owner" is the salon owner.
+“Dev” means the developer and “owner” means the salon owner.
+
+### 2026-12-17: documentation for Claude
+
+The developer asked where to find the login link and requested a complete
+handoff for future edits. Document the existing footer location, staff
+workflow, live Supabase setup, current decisions and launch dependencies.
+Keep the account email, user ID, passwords and keys out of the repository.
 
 ### 2026-12-17: specials, staff access and salon updates
 
@@ -61,14 +74,25 @@ Newest first. "Dev" is the developer; "owner" is the salon owner.
 - Add a staff login using Supabase, with image upload, automatic fitting
   and preview. The salon's dedicated Supabase project is connected.
   Public signups are disabled. The designated salon account has editing
-  access by user ID. Keep the staff email out
-  of the public repository. The supplied flyer is the initial special.
+  access by user ID. The supplied `Special.PNG` is the initial special.
+  The editor and non-editor database checks passed without publishing
+  test content. See [README §11](README.md#staff-specials-editor).
 - Add Buy Gift Card to desktop and mobile navigation using the salon’s
   existing shop. The old site will close at launch, so confirm a new
   checkout destination before switching domains.
 - Replace the old policy with the calendar-day terms supplied in the photo.
 - Add the six supplied photos and @alinahnusrat to Alinah’s profile.
   Show Neha Gupta first on About, followed by the story without a spa photo.
+
+### 2026-12-09: gift certificate checkout options
+
+The developer explored letting a buyer choose an amount, add a personal
+message, pay via PayPal or card and have the recipient and salon notified
+after payment. The old checkout screenshots are for workflow reference.
+Options discussed included a hosted checkout and keeping the old checkout
+on a subdomain if its hosting continues. No replacement has been selected.
+The old site's tracking method and any spreadsheet use are unconfirmed.
+The December 17 request added a link to the existing shop only.
 
 ### 2026-12-08: tighten the homepage services section
 
@@ -137,7 +161,7 @@ Newest first. "Dev" is the developer; "owner" is the salon owner.
   is 5.17 MB, above the preferred 4 MB target, but is intentionally included
   for visual review. Launch approval and usage rights still need confirmation.
 
-### 2026-11-11 (latest): reviews fill the screen width
+### 2026-11-11: reviews fill the screen width
 
 - **Fill the screen horizontally with the reviews.** Done: the row of four
   reviews now runs the full width of the screen, like the gallery above it,
@@ -145,7 +169,7 @@ Newest first. "Dev" is the developer; "owner" is the salon owner.
   little shorter as a result (about 310 px on a laptop). Phones keep the
   sideways-swipe row.
 
-### 2026-11-11 (latest): reviews without boxes, one background for three sections
+### 2026-11-11: reviews without boxes, one background for three sections
 
 - **Home-page reviews should not sit in boxes; write them in the nice
   calligraphy already used on the site.** Done: the four reviews are set in
@@ -160,7 +184,7 @@ Newest first. "Dev" is the developer; "owner" is the salon owner.
   session (real team, khaki palette, service photos, slower product strip,
   cancellation policy, Sushma's waxing prices) and kept them all.
 
-### 2026-11-11 (latest): reconcile the remaining specialist-price gaps
+### 2026-11-11: earlier specialist-price gaps (updated December 2)
 
 - Rechecked the combined Services PDF and each person’s source file from
   `Salon.zip`. Sushma’s individual document does contain a complete waxing
@@ -173,7 +197,7 @@ Newest first. "Dev" is the developer; "owner" is the salon owner.
   threading and waxing prices; Sandy’s threading and waxing prices; and
   Sara’s threading and waxing prices.
 
-### 2026-11-11 (latest): publish a consistent cancellation policy
+### 2026-11-11: earlier cancellation policy (replaced December 17)
 
 - The supplied policy contradicted itself: it credited deposits with more
   than 24 hours’ notice, required 48 hours to avoid a fee, specified a 50%
@@ -192,13 +216,13 @@ Newest first. "Dev" is the developer; "owner" is the salon owner.
 - The full policy now appears on Services and Booking. A Cancellation
   Policy link sits in the site’s bottom footer, including on the home page.
 
-### 2026-11-11 (latest): slower handpicked-products strip
+### 2026-11-11: slower handpicked-products strip
 
 - **Make “Our handpicked products” move 50% slower.** Done: the CSS
   animation duration is now 67.5 seconds instead of 45 seconds. Hover,
   pause-button and reduced-motion behaviour are unchanged.
 
-### 2026-11-11 (latest): real team, khaki reference and home-page refresh
+### 2026-11-11: real team, khaki reference and home-page refresh
 
 - The dev supplied the owner's current service menus, specialist menus,
   staff portraits, salon/spa hours and cancellation policy in `Salon.zip`.
@@ -283,7 +307,7 @@ and borrow these parts. All **done** unless marked.
     wider grids, the commit-and-push rule) were read and kept, apart from
     the language switch now being off.
 
-### 2026-11-10 (latest): language dropdown and reliable English return
+### 2026-11-10: language dropdown and reliable English return
 
 - **Replace the hover language interaction with a dropdown and fix switching
   back to English.** Done: the compact translucent circle opens a frosted
@@ -291,7 +315,7 @@ and borrow these parts. All **done** unless marked.
   navigation now writes `?lang=en` or `?lang=es` so either direction is
   deterministic while other URL parameters remain intact.
 
-### 2026-11-10 (latest): quieter language control
+### 2026-11-10: quieter language control
 
 - **Make the language switch smaller and less prominent.** Done: the header
   now shows one compact translucent-white language pill. It displays the
@@ -299,7 +323,7 @@ and borrow these parts. All **done** unless marked.
   keyboard focus, and switches on click or tap. On the solid header it uses
   a subtle light treatment so it remains readable without drawing attention.
 
-### 2026-11-10 (latest): full-width services and gallery spacing
+### 2026-11-10: full-width services and gallery spacing
 
 - **Keep all 12 “What brings you in today?” services on one desktop line
   and use the screen width.** Done: the section breaks out of the normal
@@ -322,7 +346,7 @@ and borrow these parts. All **done** unless marked.
   `AGENTS.md` and `.cursor/rules/commit-and-push.mdc` so Codex and Claude
   follow it in later sessions.
 
-### 2026-11-10 (latest): larger service choices, English/Spanish and photography
+### 2026-11-10: larger service choices, English/Spanish and photography
 
 - **Make every home-page service icon and service name 50% larger.** Done.
   The heading now uses the same stronger 600 weight as “Fresh from the
@@ -424,7 +448,7 @@ existing online shop.
   screen readers, and one hard-coded phone number. Remaining launch and
   follow-up items are recorded in §7.
 
-### 2026-11-10 (latest): dev feedback on home-page height
+### 2026-11-10: dev feedback on home-page height
 
 - **Make the “What brings you in today?” section about half as tall.** Done:
   the 12 services now use one compact row on wide desktop screens, with
@@ -468,7 +492,7 @@ The owner likes the prototype. Requests, all **done** unless marked:
     like "Elevate Your Wellness with Our Handpicked Products!" on
     <https://salonnordine.com/>, using the products on
     nehathreading.com/products. Done with the four real brands as name
-    tiles. ⏳ **Pictures still needed** (§7).
+    tiles. The supplied product pictures have since replaced the tiles (§7).
 11. **Booking gets its own page with a message form.** The salon prefers to
     receive an **email** with the request and not use a booking service.
     Fields: name, email, phone, short message, and a choice of service from
@@ -483,7 +507,7 @@ The owner likes the prototype. Requests, all **done** unless marked:
     Spa Parties (`/spa-parties`), Waxing (`/waxing`), Other Services
     (`/other-services`), Microblading (`/microblading-pikes`), Slimming
     Treatments (`/slimming-treatments`).
-    Done: 12 pages exist. ⏳ Only Massages has real content so far.
+    Done: 12 pages exist. All 12 now have descriptions pending review (§7).
 13. **Document all requests and ideas in a dedicated project file** that
     ChatGPT Codex can read quickly. This file.
 14. The dev supplied the saved **Products** page from the old site (brands
@@ -528,12 +552,12 @@ the old site's addresses where possible, which helps with redirects at launch.
 | Services | `services.html` | The 12 services with a one-line description each, followed by the cancellation policy |
 | 12 service pages | `threading.html`, `hair-styling.html`, `facials.html`, `massages.html`, `nail-care.html`, `vichy-shower.html`, `spa-treatments.html`, `spa-parties.html`, `waxing.html`, `other-services.html`, `microblading.html`, `slimming-treatments.html` | A description, then **"Choose your specialist"**: everyone who offers the service, with their role, a link to their page and a booking link. **No prices here.** Spa Parties has no specialists and invites a request instead |
 | About Us | `about.html` | The Founder, then the text-only spa story |
-| Our Specialists | `specialists.html` | Every specialist: portrait, role, short description, their services, **Prices & Work** and **Book with …** |
+| Our Specialists | `specialists.html` | Portrait, role and bio. Specialists with menus have Prices & Work and booking links. Those awaiting menus have Contact Us. |
 | A specialist's page | `specialist.html?p=<slug>` | One template for everyone. **Top: their services and prices. Bottom: photos of their work.** Arriving from a service page (`&service=<slug>`) lists that service first |
 | Careers | `careers.html` | Short text and an enquiry form |
 | Gift Certificates | `gift-certificates.html` | Linked from the facts strip and footer. The menu opens the shop directly. |
 | Specials | `specials.html` | Current flyer, introduction and contact link |
-| Staff login | `login.html` | Supabase editor reached via the footer |
+| Staff login | `login.html` | Link beside Cancellation Policy in the last footer row. Sign-in and editor share one page. |
 | Contact Us | `contact.html` | Address, phone, email, hours, social links, message form, map, FAQ |
 | Book a Visit | `booking.html` | The booking request form plus the cancellation policy. `booking.html?service=massages&pro=<slug>` ticks the service and selects the specialist |
 
@@ -553,8 +577,8 @@ selected, and the service ticked when the visitor came through a service.
 
 ### How the forms deliver
 
-The booking, contact and careers forms all work the same way. With no server
-configured (the prototype), pressing Send opens the visitor's own email app
+The booking, contact and careers forms all work the same way. With no email
+endpoint configured, pressing Send opens the visitor's own email app
 with the request already written and addressed to neha@nehathreading.com;
 the visitor presses Send there. Before launch, set `formEndpoint` in
 `js/config.js` to a small server (the Elite Dental Lab Cloudflare Worker can
@@ -698,7 +722,8 @@ Waiting on the dev or the owner:
 | Optional short biographies and Instagram links for the real team | Current bios are concise factual summaries of each supplied menu; no social handles were invented |
 | **Careers wording**: which roles, how to apply | `careers.html` |
 | **How many years** Neha has been in Baltimore (the old site's "over 18" is out of date; a client review says 19 as a customer) | `about.html` |
-| **Gift certificates:** confirm whether the old online shop remains the long-term destination when the new site replaces the old domain | Buy Gift Card links to the existing checkout during review. |
+| **Gift certificates** | Confirm a working checkout before switching domains or disabling the old site. Test the navigation, gift band and Gift Certificates page. |
+| **Staff publishing check** | Have the editor sign in and verify the next approved offer on the public page. Local and review pages use the same live Supabase data. |
 | **Where form emails should go** and a server to send them (`formEndpoint`). The prototype opens the visitor's email app, which is unreliable for visitors without one configured | Booking, contact and careers forms |
 | **Confirm the threading FAQ claims** about discomfort and how long results last. They are not identified as owner-supplied or old-site facts | `contact.html` |
 | ~~Strengthen the keyboard focus indicator~~ | ✅ Replaced with a dual light/dark focus ring on 2026-11-11 |
@@ -720,5 +745,3 @@ Suggestions to raise with the owner; none are built.
 - A **newsletter signup** (the old site has one).
 - Re-enable Spanish after the new English-only sections and specialist menus
   receive a complete translation review.
-- **Online gift certificate sales** built into the new site.
-- Redirects from the old site's addresses to the new pages at launch.

@@ -8,13 +8,15 @@ Read these two files before changing anything:
 2. **[README.md](README.md)**: how the code works, with how-to recipes.
 
 ## Project in one paragraph
-Static website (HTML + CSS + vanilla JS, no framework, no build step) for
+Static frontend (HTML + CSS + vanilla JS, no framework, no build step) for
 Neha Salon & Spa, one location in Pikesville, Maryland. The owner
 wants shades of green, a full-screen background video, and a soft, calm
 look with crisp details (HD video, clear text). The code follows the
 developer's earlier Elite Dental Lab site (github.com/Pasha0808/EliteDentalLab).
 It is a prototype under client review at
-https://pasha0808.github.io/Spa_Salon_N/
+https://pasha0808.github.io/Spa_Salon_N/ with a live Supabase project for
+specials. See [README §11](README.md#staff-specials-editor) before changing
+login, permissions, storage or the public offer.
 
 ## Rules
 - **Keep the brief current.** When the developer gives a new request,
@@ -29,16 +31,23 @@ https://pasha0808.github.io/Spa_Salon_N/
   mention Canton or "two locations".
 - **Booking is an email request form**, not a booking service. Do not add
   one unless the developer asks.
-- **Prices are per specialist.** They live in `js/specialists.js`, not
-  on service pages. One template, `specialist.html?p=<slug>`, shows any
-  specialist; do not create a page per person. Profiles marked
-  `sample: true` are placeholders: never present them as real staff.
-- **Service pages show no prices**, not even "from $…". The developer does
-  not want visitors choosing a specialist because they are cheaper. Prices
-  appear only on a specialist's own page.
+- **Regular prices are per specialist.** Edit `js/specialists.js` and keep
+  the single `specialist.html?p=<slug>` template. Pinal, Sandy, Sara and
+  Sushma share both hair-removal price arrays. Keep Destiny and Rosemary's
+  service arrays empty until the salon supplies their menus. Neha is the
+  founder on About only. Use real staff photos from `assets/img/team/`.
+- **Service pages show no prices**, including starting prices. Keep regular
+  prices on specialist profiles. The Specials flyer has separate promotional
+  pricing. Services and Booking share a calendar-day cancellation policy.
 - **Gallery is not a menu item.** The gallery section stays on the home page.
-- **Gift Certificates is not a menu item**, but it is linked from the "Give
-  the Gift of Self Care" band, the facts strip and the footer.
+- **Buy Gift Card** in navigation and the gift band open `giftCardUrl`.
+  The facts strip and footer open `gift-certificates.html`.
+- **Specials** open from the announcement. The home hero has the separate
+  first-visit discount. **Staff login** is in the footer beside Cancellation
+  Policy. Staff publish the flyer and text through `login.html`.
+  Local previews also use the live database. Avoid publishing test data.
+  Keep public signup off, require editor membership for writes and preserve
+  row-level security. The setup SQL is for a fresh project only.
 - **English only.** The language switch is off (`languageSwitch: false` in
   `js/config.js`). Do not turn it back on or add a language control unless
   the developer asks. New text does not need Spanish.
@@ -62,9 +71,10 @@ https://pasha0808.github.io/Spa_Salon_N/
   `?v=N` in every page that loads it.
 - **Placeholders:** mark unconfirmed content with `data-placeholder="…"`.
   Never present invented reviews, prices, team members or claims as real.
-- **Hero video:** `assets/video/hero-loop.mp4` is a third-party clip used
-  only as a stand-in. Keep the note about it until it is replaced, and keep
-  the phone / save-data / reduced-motion rules in `js/main.js`.
+- **Hero video** uses the supplied December 7 review clip, about 5 MB.
+  Keep the placeholder marker until launch approval and usage rights are
+  confirmed. Preserve the matching poster, pause button and phone,
+  save-data and reduced-motion rules in `js/main.js`.
 - **Logo:** the leaf mark exists in `assets/img/neha-mark.svg` and inline in
   `js/site.js` (`markSVG`). Keep both in sync.
 - **Design: soft, not hard-edged.** Use the tokens at the top of
@@ -77,7 +87,7 @@ https://pasha0808.github.io/Spa_Salon_N/
 - **No phone number in the header menu bar.**
 - **Accessibility:** keep alt text, labels, keyboard support, visible focus,
   the product strip's pause button and reduced-motion handling.
-- Never commit secrets or API keys.
+- Never commit secrets, API keys, staff login emails or account UUIDs.
 - **Commit and push by default.** A request to change this project includes
   authorization to commit the completed, tested work and push it to the
   current tracked remote branch. Pause before committing or pushing only

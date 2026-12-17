@@ -1,13 +1,12 @@
 # Sample specialist portraits
 
-These 24 portraits are **AI-generated fictional people** for the 24 sample
-profiles in `js/specialists.js`. They are not Neha Salon & Spa staff and must
-not be presented as real employees. The live cards keep the visible
-**Sample profile** label for that reason.
+These 24 portraits depict **AI-generated fictional people** from an early
+prototype. They are archived and must never be used as real staff photos.
+The current roster in [js/specialists.js](../../../js/specialists.js) uses
+the [supplied team portraits](../team/README.md).
 
 Generated on 2026-11-10, then center-cropped and optimized to 800 × 1000
-WebP at quality 82. Replace them one-for-one when the salon supplies its
-real team portraits.
+WebP at quality 82. The supplied team replaced the samples on 2026-11-11.
 
 ## Prompt pattern
 
