@@ -48,8 +48,8 @@ agents are in [AGENTS.md](AGENTS.md).
 | Booking | **Email request form** on its own page, with service tick boxes and a **specialist dropdown**. The salon does not want an integrated booking service |
 | Cancellation policy | Free two or more calendar days before, 50% the previous calendar day, 100% same day or no-show. See Services and Booking. |
 | Old website | nehathreading.com is for **facts and prices only. No design inspiration**: the owner dislikes it |
-| New-client offer | The 15% first-visit offer and Book today appear below the home hero buttons. The announcement opens Specials. |
-| Specials | Staff login is beside Cancellation Policy in the bottom footer on every page. A designated editor can publish the heading, flyer, description and message. Contact us links to Contact. |
+| New-client offer | The 15% first-visit offer and Book today appear below the home hero buttons. The specials bar at the top of every page opens Specials. |
+| Specials | The top specials bar ("Limited time" tag, "This season’s spa specials are here", "See the offers") links here on every page. Its wording stays evergreen. Staff login is beside Cancellation Policy in the bottom footer on every page. A designated editor can publish the heading, flyer, description and message. Contact us links to Contact. |
 | Gift cards | The navigation and gift band open the old checkout. The facts strip and footer open Gift Certificates. The launch checkout destination remains open. |
 | Tech | Static HTML/CSS/JS on GitHub Pages with Supabase for specials |
 
@@ -58,6 +58,21 @@ agents are in [AGENTS.md](AGENTS.md).
 ## 2. Request log
 
 “Dev” means the developer and “owner” means the salon owner.
+
+### 2026-12-17 (later): a more noticeable specials link, and a site review
+
+- The dev disliked the plain "Check out our current specials →" link in
+  the top bar and asked for more interesting, larger, easier-to-notice
+  text. Done: the bar is taller and the whole bar is one link to Specials.
+  It shows a **"Limited time"** tag with a sparkle and a soft gleam, the
+  line **"This season’s spa specials are here"** in the italic serif, and a
+  white **"See the offers"** pill. Phones show "Spa specials are here" with
+  an arrow chip. The wording is deliberately evergreen (no holiday, date
+  or price) because staff change the offer through the Staff login, while
+  this text lives in `js/config.js`.
+- The dev also asked Claude to review the whole site and suggest changes,
+  including visual and stylistic opinions. The suggestions were given in
+  the conversation; none of them is built until the dev chooses.
 
 ### 2026-12-17: documentation for Claude
 

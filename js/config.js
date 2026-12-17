@@ -95,7 +95,14 @@ window.NEHA_CONFIG = {
   specialistsLabel: "Our Specialists",
   specialistsLabelEs: "Nuestros especialistas",
 
-  announcement: "Check out our current specials",
+  // The specials bar at the top of every page; the whole bar links to
+  // specials.html. Staff change the offer itself through the Staff login,
+  // so keep this wording evergreen: no dates, holidays or prices that could
+  // outlive the current flyer. "" for announcement hides the bar.
+  announcementTag: "Limited time",
+  announcement: "This season’s spa specials are here",
+  announcementShort: "Spa specials are here",   // phones
+  announcementCta: "See the offers",
   newClientOffer: "New clients enjoy 15% off their first visit",
 
   // The complete service list. Each service has its own page, <slug>.html.

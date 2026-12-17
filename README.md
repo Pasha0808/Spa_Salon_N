@@ -210,7 +210,11 @@ Put these attributes in a page and `js/site.js` fills them:
   button. Buy Gift Card and the gift band open the external shop in a new
   tab. The home facts strip and footer go to `gift-certificates.html`,
   where Choose a Design opens the same shop.
-- The top announcement links to `specials.html`. The last footer row in
+- The top **specials bar** (`.announce`, built in `js/site.js`) is one
+  link to `specials.html`: a "Limited time" tag with a sparkle, the line in
+  the italic serif and a white "See the offers" pill. Phones show the
+  shorter line and an arrow chip; below 350 px the tag shows only its
+  sparkle. The tag's gleam stops for reduced-motion visitors. The last footer row in
   `footerHTML` contains **Staff login** and **Cancellation Policy**.
 - The header was enlarged by 25% on 2026-11-11 (logo 62 px, menu text
   0.98 rem, header 104 px tall), and its container is wider (1400 px).
@@ -307,7 +311,7 @@ an `img` shows the picture; without one it shows the brand name.
 | `specialsUrl` | Supabase project origin for both specials pages. See [editor setup](#staff-specials-editor). |
 | `initialSpecial` | Initial heading, message, image description and flyer used at revision zero. A saved text-only edit can still use that image. |
 | `socials` | Footer and Contact page links. An empty `url` hides that network |
-| `announcement` | Specials link in the top bar. `newClientOffer` controls the home hero discount |
+| `announcement`, `announcementShort`, `announcementTag`, `announcementCta` | The specials bar: main line, the shorter phone line, the small tag and the button text. Keep them evergreen (no dates or prices): staff change the offer itself. `newClientOffer` controls the home hero discount |
 | `services` | **The complete service list.** `slug` is the page's file name without `.html`; `tag` and `blurb` feed the Services page and shared UI |
 | `homeServiceHighlights` | The five photo-led home cards: destination service, image, alt text, name and short description in both languages |
 | `products` | Brands in the home page strip: `name`, `kind`, optional `img` |
@@ -607,6 +611,7 @@ Earlier entries describe the site at the time. See the [current decisions](PROJE
 
 | Date | Change |
 | --- | --- |
+| 2026-12-17 | **Redesigned the specials bar.** The plain "Check out our current specials →" line became a larger, single-link bar: a "Limited time" tag with a gleam, "This season’s spa specials are here" in the italic serif and a white "See the offers" pill. Shorter wording on phones; fits on one line down to 320 px. |
 | 2026-12-17 | Updated the Claude handoff, staff login directions, publishing and access guide, current decisions and team asset notes. |
 | 2026-12-17 | Enabled the first specials editor. Verified edit and upload permissions for editor and non-editor roles in a rolled-back transaction. |
 | 2026-12-17 | Connected the review site to the salon's Supabase project, limited the Content Security Policy to that project and disabled public signup. |

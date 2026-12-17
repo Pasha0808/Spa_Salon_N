@@ -110,20 +110,62 @@ h1 em, h2 em { font-style: italic; color: inherit; }
   border-bottom: 1px solid currentColor; padding-bottom: 2px;
 }
 
-/* ---------- Announcement bar ---------- */
+/* ---------- Specials bar (announcement) ----------
+   Redesigned 2026-12-17 to be larger and easier to notice: a "Limited
+   time" tag, the line in the italic serif, and a "See the offers" pill.
+   The whole bar is one link to specials.html. */
+:root { --announce-h: 52px; }
 .announce {
-  background: var(--forest-ink);
-  color: #eef3e6;
-  text-align: center;
-  font-size: 0.82rem;
-  letter-spacing: 0.08em;
-  padding: 9px 20px;
   position: relative;
   z-index: 60;
+  background: linear-gradient(90deg, var(--forest-ink) 0%, #3b402f 50%, var(--forest-ink) 100%);
+  color: #fff;
+  border-bottom: 1px solid rgba(210, 205, 168, 0.25);
 }
-.announce a { color: #fff; }
-.announce a:hover, .first-visit a { text-decoration: underline; text-underline-offset: 4px; }
-.announce a span { margin-left: 6px; color: var(--lime); }
+.announce-link {
+  display: flex; align-items: center; justify-content: center; gap: 14px 18px;
+  min-height: var(--announce-h); padding: 8px 20px;
+  color: #fff; text-decoration: none;
+}
+.announce-link:hover, .announce-link:focus-visible { color: #fff; }
+.announce-link:focus-visible { outline-offset: -5px; } /* keep the focus ring inside the bar */
+.announce-tag {
+  position: relative; overflow: hidden;
+  display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0;
+  padding: 4px 11px 4px 9px; border-radius: 999px;
+  background: var(--lime); color: var(--forest-ink);
+  font-size: 0.68rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+}
+.announce-tag svg { width: 13px; height: 13px; fill: currentColor; }
+/* A soft gleam crosses the tag now and then to catch the eye */
+.announce-tag::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.75) 50%, transparent 70%);
+  transform: translateX(-120%);
+  animation: announce-gleam 6s ease-in-out 1.5s infinite;
+}
+@keyframes announce-gleam {
+  0%, 70% { transform: translateX(-120%); }
+  100% { transform: translateX(120%); }
+}
+.announce-text {
+  font-family: var(--serif); font-style: italic; font-weight: 500;
+  font-size: clamp(1.12rem, 1.5vw, 1.32rem); line-height: 1.2; letter-spacing: 0.01em;
+}
+.announce-cta {
+  display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0;
+  padding: 7px 15px; border-radius: 999px;
+  background: #fff; color: var(--forest-ink); border: 1px solid #fff;
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+.announce-short { display: none; }
+.announce-arrow { display: inline-block; transition: transform 0.25s ease; }
+.announce-link:hover .announce-cta, .announce-link:focus-visible .announce-cta {
+  background: var(--lime); border-color: var(--lime);
+}
+.announce-link:hover .announce-arrow, .announce-link:focus-visible .announce-arrow { transform: translateX(4px); }
+.first-visit a { text-decoration: underline; text-underline-offset: 4px; }
 .first-visit { margin-top: 18px; font-size: clamp(0.94rem, 1.15vw, 1.06rem); text-wrap: pretty; }
 .first-visit a { color: #fff; white-space: nowrap; font-weight: 500; }
 
@@ -256,7 +298,7 @@ h1 em, h2 em { font-style: italic; color: inherit; }
 .hero {
   position: relative;
   margin-top: calc(-1 * var(--header-h));
-  min-height: max(640px, calc(100svh - 38px)); /* leave room for the announcement bar */
+  min-height: max(640px, calc(100svh - var(--announce-h))); /* leave room for the specials bar */
   display: flex;
   align-items: center;
   color: #fff;
@@ -817,6 +859,14 @@ body:has(.image-viewer[open]) { overflow: hidden; }
   .specials-sheet { margin-inline: auto; }
 }
 @media (max-width: 640px) {
+  :root { --announce-h: 48px; }
+  .announce-link { gap: 10px; padding: 7px 14px; }
+  .announce-tag { padding: 3px 9px 3px 7px; font-size: 0.6rem; letter-spacing: 0.12em; }
+  .announce-text { font-size: 1.08rem; }
+  .announce-cta { padding: 6px 10px; }
+  .announce-cta-label { display: none; }
+  .announce-long { display: none; }
+  .announce-short { display: inline; }
   .specials-page { padding: 26px 15px 32px; }
   .specials-sheet { gap: 22px; }
   .specials-sheet img { max-height: 70svh; }
@@ -855,7 +905,7 @@ body:has(.image-viewer[open]) { overflow: hidden; }
     padding: 0 28px; max-height: 0; overflow: hidden; visibility: hidden;
     transition: max-height 0.3s ease, visibility 0.3s;
   }
-  .main-nav.open { max-height: calc(100vh - var(--header-h) - 38px); overflow-y: auto; visibility: visible; padding-bottom: 26px; }
+  .main-nav.open { max-height: calc(100vh - var(--header-h) - var(--announce-h)); overflow-y: auto; visibility: visible; padding-bottom: 26px; }
   .main-nav > a, .has-sub > a { padding: 17px 0; border-bottom: 1px solid var(--line); font-size: 1.04rem; }
   .main-nav > a:hover, .main-nav > a.current,
   .has-sub > a:hover, .has-sub > a.current { border-bottom-color: var(--line); color: var(--forest); }
@@ -994,7 +1044,14 @@ body:has(.image-viewer[open]) { overflow: hidden; }
   .lang-switch { width: 30px; height: 30px; }
 }
 
+/* Very narrow phones: the tag keeps only its sparkle so the line fits */
+@media (max-width: 350px) {
+  .announce-tag { padding: 5px; }
+  .announce-tag-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .announce-tag::after { animation: none; display: none; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
   /* No auto-scroll: the product strip becomes a row you can swipe */

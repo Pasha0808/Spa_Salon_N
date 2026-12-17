@@ -98,8 +98,21 @@
   }
 
   const announcementText = I.language === "es" ? (C.announcementEs || t(C.announcement)) : C.announcement;
+  // The specials bar: a small tag, the line in the italic serif and a
+  // "See the offers" pill. The whole bar is one link (dev request,
+  // 2026-12-17: larger, more inviting and easier to notice).
+  const announcementTag = C.announcementTag ? t(C.announcementTag) : "";
+  const announcementCta = t(C.announcementCta || "See the offers");
   const announcement = announcementText
-    ? `<div class="announce"><p><a href="specials.html">${esc(announcementText)} <span aria-hidden="true">→</span></a></p></div>`
+    ? `<div class="announce">
+    <a class="announce-link" href="specials.html">
+      ${announcementTag ? `<span class="announce-tag"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.5l1.9 6.1 6.1 1.9-6.1 1.9L12 18.5l-1.9-6.1-6.1-1.9 6.1-1.9z"/><path d="M19 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg><span class="announce-tag-label">${esc(announcementTag)}</span></span>` : ""}
+      <span class="announce-text">${C.announcementShort
+        ? `<span class="announce-long">${esc(announcementText)}</span><span class="announce-short">${esc(t(C.announcementShort))}</span>`
+        : esc(announcementText)}</span>
+      <span class="announce-cta"><span class="announce-cta-label">${esc(announcementCta)}</span><span class="announce-arrow" aria-hidden="true">→</span></span>
+    </a>
+  </div>`
     : "";
 
   /* A menu item with a submenu. The label is a normal link. On wide screens
