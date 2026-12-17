@@ -515,6 +515,7 @@ Desktop/Mobile view toggle, and the dental portal.
 
 | Date | Change |
 | --- | --- |
+| 2026-12-17 | Enabled the first specials editor. Verified edit and upload permissions for editor and non-editor roles in a rolled-back transaction. |
 | 2026-12-17 | Connected the review site to the salon's Supabase project, limited the Content Security Policy to that project and disabled public signup. |
 | 2026-12-17 | Added the specials page, holiday flyer and Supabase staff editor with preview. Moved the 15% offer under the hero buttons, linked the shop from navigation, updated the cancellation policy, added Alinah’s portfolio and Instagram, and moved the founder above the text-only story. |
 | 2026-12-08 | **Tightened the homepage services section.** Aligned the single-line heading with "View All Services" on wider screens and shortened the section by about 20% with tighter spacing and shallower card photos. |
