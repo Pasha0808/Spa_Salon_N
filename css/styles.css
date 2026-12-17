@@ -165,9 +165,7 @@ h1 em, h2 em { font-style: italic; color: inherit; }
   text-decoration-thickness: 2px; text-underline-offset: 8px;
 }
 .announce-short { display: none; }
-.announce-arrow { display: inline-block; font-size: 1.15em; transition: transform 0.25s ease; }
 .announce-link:hover .announce-cta, .announce-link:focus-visible .announce-cta { color: var(--lime); }
-.announce-link:hover .announce-arrow, .announce-link:focus-visible .announce-arrow { transform: translateX(5px); }
 .first-visit a { text-decoration: underline; text-underline-offset: 4px; }
 .first-visit { margin-top: 18px; font-size: clamp(0.94rem, 1.15vw, 1.06rem); text-wrap: pretty; }
 .first-visit a { color: #fff; white-space: nowrap; font-weight: 500; }
@@ -897,9 +895,8 @@ body:has(.image-viewer[open]) { overflow: hidden; }
   .announce-link { gap: 10px; padding: 8px 14px; }
   .announce-tag { padding: 4px 10px 4px 8px; font-size: 0.66rem; letter-spacing: 0.12em; }
   .announce-tag svg { width: 13px; height: 13px; }
-  .announce-text { font-size: 1.28rem; }
-  .announce-cta { font-size: 1.25rem; }
-  .announce-cta-label { display: none; }
+  .announce-text { font-size: 1.2rem; }
+  .announce-cta { font-size: 0.8rem; letter-spacing: 0.12em; }
   .announce-long { display: none; }
   .announce-short { display: inline; }
   .specials-page { padding: 26px 15px 32px; }

@@ -49,7 +49,7 @@ agents are in [AGENTS.md](AGENTS.md).
 | Cancellation policy | Free two or more calendar days before, 50% the previous calendar day, 100% same day or no-show. See Services and Booking. |
 | Old website | nehathreading.com is for **facts and prices only. No design inspiration**: the owner dislikes it |
 | New-client offer | The 15% first-visit offer and Book today appear below the home hero buttons. The specials bar at the top of every page opens Specials. |
-| Specials | The top specials bar ("This season’s spa specials are here" and a bold white "See the offers →" link) links here on every page. Its wording stays evergreen. Staff login is beside Cancellation Policy in the bottom footer on every page. A designated editor can publish the heading, flyer, description and message. Contact us links to Contact. |
+| Specials | The top specials bar ("This season’s spa specials are here" and a bold white, khaki-underlined "See the offers") links here on every page. Its wording stays evergreen. Staff login is beside Cancellation Policy in the bottom footer on every page. A designated editor can publish the heading, flyer, description and message. Contact us links to Contact. |
 | Gift cards | The navigation and gift band open the old checkout. The facts strip and footer open Gift Certificates. The launch checkout destination remains open. |
 | Tech | Static HTML/CSS/JS on GitHub Pages with Supabase for specials |
 
@@ -67,6 +67,9 @@ agents are in [AGENTS.md](AGENTS.md).
   reads as a link; it turns khaki on hover or focus and the arrow slides
   right. Phones show a bold white arrow after "Spa specials are here".
   This replaces the khaki pill in the entry below.
+- Then: **"remove arrow".** Done on every screen. Phones, which showed only
+  the arrow, now show "Spa specials are here" and a smaller bold "See the
+  offers" with the same underline; it fits on one line down to 320 px.
 
 ### 2026-12-17 (later still): larger specials bar, the salon's own gallery photos, Instagram buttons
 

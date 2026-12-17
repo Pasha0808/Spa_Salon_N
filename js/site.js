@@ -110,7 +110,7 @@
       <span class="announce-text">${C.announcementShort
         ? `<span class="announce-long">${esc(announcementText)}</span><span class="announce-short">${esc(t(C.announcementShort))}</span>`
         : esc(announcementText)}</span>
-      <span class="announce-cta"><span class="announce-cta-label">${esc(announcementCta)}</span><span class="announce-arrow" aria-hidden="true">→</span></span>
+      <span class="announce-cta"><span class="announce-cta-label">${esc(announcementCta)}</span></span>
     </a>
   </div>`
     : "";
