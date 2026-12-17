@@ -266,7 +266,8 @@ The separate promotional flyer can include special prices.
   button (coloured glyph, label and handle taken from the address) on their
   card, in their profile card, above their work and again between the work
   and the booking button. Her six photos appear three across on desktop
-  and two across on phones. The shared `data-enlarge` dialog also opens
+  and two across on phones. [Olga](https://pasha0808.github.io/Spa_Salon_N/specialist.html?p=olga)
+  also has six work photos. The shared `data-enlarge` dialog also opens
   the public specials flyer.
 - The Our Specialists grid is limited to three columns on wide screens,
   two on tablets and one on phones.
@@ -617,6 +618,7 @@ Earlier entries describe the site at the time. See the [current decisions](PROJE
 
 | Date | Change |
 | --- | --- |
+| 2026-12-17 | **Olga's portfolio.** Six supplied massage photos added to her profile (`assets/img/team/work/olga-1…6.webp`). |
 | 2026-12-17 | **"See the offers" without the arrow.** The arrow is gone on every screen; phones now show the words "See the offers" instead of an arrow. |
 | 2026-12-17 | **"See the offers" without the pill.** Bold white capitals (Jost 700, now loaded on every page) with a thin khaki underline; khaki on hover. Phones show a bold arrow. |
 | 2026-12-17 | **Bigger specials bar, salon gallery, Instagram buttons.** Specials bar about 25% larger and wider; "Limited time" tag removed; "See the offers" is khaki and turns white on hover. Fresh from the chair now uses the salon's eight supplied photos (old stock images deleted). Specialists with `instagram` get a pill button with the Instagram-coloured glyph and their handle: on their card, in their profile card, above their work and between the work and the booking button. |

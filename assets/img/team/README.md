@@ -41,6 +41,22 @@ sets the display order and alt text. Her `instagram` field links to
 | `Alina1.jpg` | `work/alinah-1.webp` | Floral henna |
 | `Alina5.jpg` | `work/alinah-5.webp` | Cherry red hair |
 
+## Olga’s portfolio
+
+Six square massage photos (1440 × 1440) supplied in chat on 2026-12-17,
+saved as 1200 × 1200 WebP at quality 82. The order alternates face-up and
+face-down shots and keeps the two near-identical neck close-ups apart on
+both the three-across desktop grid and the two-across phone grid.
+
+| Supplied (chat order) | Web asset | Subject |
+| --- | --- | --- |
+| 1st | `work/olga-1.webp` | Head and neck cradle, face up |
+| 5th | `work/olga-2.webp` | Close-up of fingers along the neck |
+| 3rd | `work/olga-3.webp` | Stacked palms on the upper back |
+| 6th | `work/olga-4.webp` | Knuckles at the neck and shoulder |
+| 2nd | `work/olga-5.webp` | Neck and shoulder, face down |
+| 4th | `work/olga-6.webp` | Neck release, face up |
+
 For another portfolio, use the same `{ img, label }` entries. Check the 4:5
 thumbnail crop and full image, then bump the specialist script version
 on all pages. The eight homepage gallery images have a [separate manifest](../gallery/README.md).

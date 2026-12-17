@@ -341,7 +341,14 @@ const REAL_SPECIALISTS = [
         item("Detox Body Wrap", "$185", "", "Micro-Buff polish and detox seaweed body wrap.", "Envoltura corporal detox", "Pulido Micro-Buff y envoltura de algas detox.")
       ], "Body wraps", "Envolturas corporales")
     ],
-    work: []
+    work: [
+      { img: "assets/img/team/work/olga-1.webp", label: "Hands cradling the head and neck of a client lying face up" },
+      { img: "assets/img/team/work/olga-2.webp", label: "Close-up of oiled fingers easing tension along the side of the neck" },
+      { img: "assets/img/team/work/olga-3.webp", label: "Stacked palms pressing slowly along the upper back" },
+      { img: "assets/img/team/work/olga-4.webp", label: "Knuckles working where the neck meets the shoulder" },
+      { img: "assets/img/team/work/olga-5.webp", label: "Neck and shoulder massage with the client lying face down" },
+      { img: "assets/img/team/work/olga-6.webp", label: "Gentle neck release with the client resting face up" }
+    ]
   },
   {
     slug: "pinal",

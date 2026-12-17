@@ -59,7 +59,15 @@ agents are in [AGENTS.md](AGENTS.md).
 
 “Dev” means the developer and “owner” means the salon owner.
 
-### 2026-12-17 (newest): "See the offers" without the pill
+### 2026-12-17 (newest): Olga's portfolio
+
+- The dev sent six massage photos: "add to olga portfolio". Done: they are
+  the work section on [Olga's profile](https://pasha0808.github.io/Spa_Salon_N/specialist.html?p=olga),
+  in an order that keeps similar shots apart on desktop and phones (see
+  `assets/img/team/README.md`). As with the gallery photos, the client
+  shown should have agreed to appear.
+
+### 2026-12-17 (evening): "See the offers" without the pill
 
 - The dev asked to remove the bubble around "See the offers" and make the
   words much bolder and white. Done: bold white capitals (Jost 700, added
@@ -765,7 +773,7 @@ Waiting on the dev or the owner:
 | **Confirm the updated service descriptions and category names** derived from the owner-supplied menus | All 12 service pages now have substantive copy; prices remain on specialist profiles only |
 | ~~Product pictures~~ | ✅ Supplied by the dev on 2026-11-10 and in the strip |
 | **Approve the supplied hero video and confirm usage rights** | The latest 2026-12-07 review clip runs 15.3 seconds and weighs 5.00 MB |
-| Remaining portfolio photos | Alinah has six photos. Other work galleries await material. |
+| Remaining portfolio photos | Alinah and Olga have six photos each. Other work galleries await material. |
 | **Confirm the eight "Fresh from the chair" photos (replaced 2026-12-17) are the salon's own, and that the clients shown agreed to appear** | Required before public launch; see `assets/img/gallery/README.md` |
 | **Destiny and Rosemary:** services and price lists | Their roles are confirmed, but their cards say “Services and prices to follow” and remain unbookable |
 | ~~Pinal, Sandy and Sara threading/waxing prices~~ | ✅ The dev confirmed on 2026-12-02 that Pinal, Sandy, Sara and Sushma share the menu in `Services.docx` |
