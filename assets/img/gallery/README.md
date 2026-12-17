@@ -13,7 +13,7 @@ They appear to be the salon's own work (several match its Instagram).
 | `lash-extensions.webp` | Lash extensions | 1022 × 954 |
 | `event-makeup.webp` | Makeup for an evening look | 1200 × 1200 |
 | `highlighted-bob.webp` | Honey-blonde highlights on a bob | 960 × 1200 |
-| `neck-and-shoulder-massage.webp` | Neck and shoulder massage | 1200 × 1200 |
+| `head-and-neck-massage.webp` | A therapist cradling a client's head and neck (Olga's first work photo; replaced the knuckle massage on 2026-12-17, which is now the Massage card) | 1200 × 1200 |
 
 Converted from the supplied JPEGs to WebP at quality 82, longest side at
 most 1200 px. The grid crops every photo to the same cell shape.

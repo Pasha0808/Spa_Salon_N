@@ -62,7 +62,15 @@ the order they happened.
 
 “Dev” means the developer and “owner” means the salon owner.
 
-### 2026-12-17 (update 12, newest): less space above the gallery
+### 2026-12-17 (update 13, newest): no repeated home photos
+
+- The gallery's pink almond nails and knuckle massage repeated the Nail
+  Care and Massage cards. The dev chose a lilac and pink nail set (Destiny's)
+  for the Nail Care card. Done, cropped to 900 × 780 showing the upper
+  hand. As offered, the gallery's knuckle massage was swapped for Olga's
+  head and neck cradle, so no photo appears twice on the home page.
+
+### 2026-12-17 (update 12): less space above the gallery
 
 - "Above @nehathreading and below Our services is a bit of unnecessary
   empty space; reduce it by 50%." Done: the gap from the service cards to
@@ -79,6 +87,7 @@ the order they happened.
   slightly taller rows), so the section keeps its height.
 - Noted, not changed: the gallery's pink almond nails and knuckle massage
   are the same photos as the Nail Care and Massage cards just above.
+  (Resolved in update 13.)
 
 ### 2026-12-17 (update 10): Skin Care and Massage card photos
 

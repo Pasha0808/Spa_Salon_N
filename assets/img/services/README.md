@@ -7,7 +7,7 @@ cropped to the same 900 × 780 WebP (the card shows the middle 4:3 of it):
 | --- | --- |
 | `skin-ultrasonic-facial.webp` | Facial with an ultrasonic skin scrubber, gloved esthetician |
 | `hair-layered-auburn.webp` | “Alina2”: Alinah’s layered auburn hair with copper highlights (also her first work photo) |
-| `nails-pink-almond.webp` | “Marq2”: Mariquita’s pink almond nails with a flower accent (also in her work photos; confirm it is her own work, see `../team/README.md`) |
+| `nails-lilac-pink.webp` | Destiny’s lilac and hot-pink set (also her third work photo), upper hand only. Replaced Mariquita’s pink almond set, which repeated the gallery photo below |
 | `brows-shaped.webp` | The supplied brow before-and-after; only the “after” half is used, as a split picture reads poorly at card size |
 | `massage-neck-shoulder.webp` | Knuckles at the neck and shoulder (also Olga’s fourth work photo) |
 
