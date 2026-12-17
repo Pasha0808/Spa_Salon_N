@@ -114,7 +114,7 @@ h1 em, h2 em { font-style: italic; color: inherit; }
    Redesigned 2026-12-17 to be larger and easier to notice: a "Limited
    time" tag, the line in the italic serif, and a "See the offers" pill.
    The whole bar is one link to specials.html. */
-:root { --announce-h: 52px; }
+:root { --announce-h: 64px; } /* enlarged about 25% on 2026-12-17 */
 .announce {
   position: relative;
   z-index: 60;
@@ -123,8 +123,8 @@ h1 em, h2 em { font-style: italic; color: inherit; }
   border-bottom: 1px solid rgba(210, 205, 168, 0.25);
 }
 .announce-link {
-  display: flex; align-items: center; justify-content: center; gap: 14px 18px;
-  min-height: var(--announce-h); padding: 8px 20px;
+  display: flex; align-items: center; justify-content: center; gap: 14px 30px;
+  min-height: var(--announce-h); padding: 10px 24px;
   color: #fff; text-decoration: none;
 }
 .announce-link:hover, .announce-link:focus-visible { color: #fff; }
@@ -132,11 +132,11 @@ h1 em, h2 em { font-style: italic; color: inherit; }
 .announce-tag {
   position: relative; overflow: hidden;
   display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0;
-  padding: 4px 11px 4px 9px; border-radius: 999px;
+  padding: 6px 14px 6px 11px; border-radius: 999px;
   background: var(--lime); color: var(--forest-ink);
-  font-size: 0.68rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+  font-size: 0.82rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
 }
-.announce-tag svg { width: 13px; height: 13px; fill: currentColor; }
+.announce-tag svg { width: 16px; height: 16px; fill: currentColor; }
 /* A soft gleam crosses the tag now and then to catch the eye */
 .announce-tag::after {
   content: ""; position: absolute; inset: 0;
@@ -150,19 +150,20 @@ h1 em, h2 em { font-style: italic; color: inherit; }
 }
 .announce-text {
   font-family: var(--serif); font-style: italic; font-weight: 500;
-  font-size: clamp(1.12rem, 1.5vw, 1.32rem); line-height: 1.2; letter-spacing: 0.01em;
+  font-size: clamp(1.4rem, 1.95vw, 1.7rem); line-height: 1.2; letter-spacing: 0.01em;
 }
 .announce-cta {
-  display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0;
-  padding: 7px 15px; border-radius: 999px;
-  background: #fff; color: var(--forest-ink); border: 1px solid #fff;
-  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+  display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0;
+  padding: 9px 20px; border-radius: 999px;
+  background: var(--lime); color: var(--forest-ink); border: 1px solid var(--lime);
+  font-size: 0.86rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
   transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
 }
 .announce-short { display: none; }
 .announce-arrow { display: inline-block; transition: transform 0.25s ease; }
+/* Khaki at rest, white on hover or keyboard focus (dev request, 2026-12-17) */
 .announce-link:hover .announce-cta, .announce-link:focus-visible .announce-cta {
-  background: var(--lime); border-color: var(--lime);
+  background: #fff; border-color: #fff;
 }
 .announce-link:hover .announce-arrow, .announce-link:focus-visible .announce-arrow { transform: translateX(4px); }
 .first-visit a { text-decoration: underline; text-underline-offset: 4px; }
@@ -559,6 +560,7 @@ h1 em, h2 em { font-style: italic; color: inherit; }
 .gallery-item { margin: 0; border-radius: var(--radius); overflow: hidden; background: var(--forest); }
 .gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.45s ease; }
 .gallery-item:hover img { transform: scale(1.025); }
+.gallery-item img.focus-upper { object-position: center 35%; } /* keep the brows in frame */
 
 /* ---------- Inner page hero ---------- */
 .page-hero {
@@ -669,6 +671,36 @@ h1 em, h2 em { font-style: italic; color: inherit; }
 .pro-aside { text-align: center; }
 .pro-aside h2 { margin-top: 18px; }
 .pro-aside .pro-title + p { margin-top: 12px; }
+
+/* Instagram button on specialist cards and profiles: a white pill with the
+   Instagram-coloured glyph, a small "Instagram" label and the handle. */
+.ig-link {
+  display: inline-flex; align-items: center; gap: 12px;
+  padding: 7px 18px 7px 7px; border-radius: 999px;
+  background: #fff; color: var(--ink); border: 1px solid var(--line);
+  box-shadow: 0 4px 14px rgba(47, 52, 39, 0.08);
+  text-align: left; line-height: 1.15;
+  transition: box-shadow 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
+}
+.ig-link:hover, .ig-link:focus-visible {
+  color: var(--ink); border-color: #d6249f; transform: translateY(-1px);
+  box-shadow: 0 8px 22px rgba(214, 36, 159, 0.18);
+}
+.ig-icon {
+  display: grid; place-items: center; flex-shrink: 0;
+  width: 36px; height: 36px; border-radius: 50%;
+  background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
+  color: #fff;
+}
+.ig-icon svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.9; }
+.ig-text { display: flex; flex-direction: column; }
+.ig-label { font-size: 0.66rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-soft); }
+.ig-handle { font-size: 1rem; font-weight: 500; }
+.pro-aside .pro-ig { margin-top: 16px; }
+.pro-card .pro-ig { margin-top: 12px; }
+.work-ig { text-align: center; margin: -28px 0 30px; }
+.work-ig-after { margin: 30px 0 0; }
+#work .work-ig-after + .center-cta { margin-top: 22px; }
 .work-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
 .work-grid a { display: block; min-width: 0; }
 .work-grid img { aspect-ratio: 4 / 5; }
@@ -859,11 +891,12 @@ body:has(.image-viewer[open]) { overflow: hidden; }
   .specials-sheet { margin-inline: auto; }
 }
 @media (max-width: 640px) {
-  :root { --announce-h: 48px; }
-  .announce-link { gap: 10px; padding: 7px 14px; }
-  .announce-tag { padding: 3px 9px 3px 7px; font-size: 0.6rem; letter-spacing: 0.12em; }
-  .announce-text { font-size: 1.08rem; }
-  .announce-cta { padding: 6px 10px; }
+  :root { --announce-h: 56px; }
+  .announce-link { gap: 10px; padding: 8px 14px; }
+  .announce-tag { padding: 4px 10px 4px 8px; font-size: 0.66rem; letter-spacing: 0.12em; }
+  .announce-tag svg { width: 13px; height: 13px; }
+  .announce-text { font-size: 1.28rem; }
+  .announce-cta { padding: 8px 12px; }
   .announce-cta-label { display: none; }
   .announce-long { display: none; }
   .announce-short { display: inline; }

@@ -99,7 +99,7 @@ window.NEHA_CONFIG = {
   // specials.html. Staff change the offer itself through the Staff login,
   // so keep this wording evergreen: no dates, holidays or prices that could
   // outlive the current flyer. "" for announcement hides the bar.
-  announcementTag: "Limited time",
+  announcementTag: "",   // small pill before the line; removed at the dev's request 2026-12-17
   announcement: "This season’s spa specials are here",
   announcementShort: "Spa specials are here",   // phones
   announcementCta: "See the offers",

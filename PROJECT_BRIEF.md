@@ -49,7 +49,7 @@ agents are in [AGENTS.md](AGENTS.md).
 | Cancellation policy | Free two or more calendar days before, 50% the previous calendar day, 100% same day or no-show. See Services and Booking. |
 | Old website | nehathreading.com is for **facts and prices only. No design inspiration**: the owner dislikes it |
 | New-client offer | The 15% first-visit offer and Book today appear below the home hero buttons. The specials bar at the top of every page opens Specials. |
-| Specials | The top specials bar ("Limited time" tag, "This season’s spa specials are here", "See the offers") links here on every page. Its wording stays evergreen. Staff login is beside Cancellation Policy in the bottom footer on every page. A designated editor can publish the heading, flyer, description and message. Contact us links to Contact. |
+| Specials | The top specials bar ("This season’s spa specials are here" and a khaki "See the offers" button) links here on every page. Its wording stays evergreen. Staff login is beside Cancellation Policy in the bottom footer on every page. A designated editor can publish the heading, flyer, description and message. Contact us links to Contact. |
 | Gift cards | The navigation and gift band open the old checkout. The facts strip and footer open Gift Certificates. The launch checkout destination remains open. |
 | Tech | Static HTML/CSS/JS on GitHub Pages with Supabase for specials |
 
@@ -58,6 +58,29 @@ agents are in [AGENTS.md](AGENTS.md).
 ## 2. Request log
 
 “Dev” means the developer and “owner” means the salon owner.
+
+### 2026-12-17 (latest): larger specials bar, the salon's own gallery photos, Instagram buttons
+
+- **"See the offers": khaki at rest, white on hover** (the reverse of the
+  first version). Done.
+- **Make the specials bar larger and wider.** Done: about 25% larger text,
+  button and bar (52 → 64 px tall), with more space between the line and
+  the button. Phones show "Spa specials are here" at a larger size.
+- **Remove "Limited time".** Done: the tag is switched off
+  (`announcementTag: ""`); the code still supports it.
+- **Replace the stock "Fresh from the chair" photos with eight supplied
+  salon photos**, same layout. Done: threading in the salon, a brow result,
+  floral almond nails, a blow-dry, lash extensions, event makeup, a
+  highlighted bob and a neck and shoulder massage, in the same 4 × 2 grid
+  (2 across on phones). The old stock images were deleted.
+- **Alinah's Instagram, more obvious, plus one between her photos and
+  "Book with Alinah".** Her profile already linked to
+  `instagram.com/alinahnusrat`; it is now a white pill button with the
+  Instagram-coloured glyph, an "Instagram" label and `@alinahnusrat`. It
+  appears on her Our Specialists card, in her profile card, above her work
+  ("See more on Instagram") and between her work and the booking button
+  ("Follow Alinah on Instagram"). The share-tracking parameter (`?avpt=`)
+  was dropped from the address; the link opens the same profile.
 
 ### 2026-12-17 (later): a more noticeable specials link, and a site review
 
@@ -69,7 +92,8 @@ agents are in [AGENTS.md](AGENTS.md).
   white **"See the offers"** pill. Phones show "Spa specials are here" with
   an arrow chip. The wording is deliberately evergreen (no holiday, date
   or price) because staff change the offer through the Staff login, while
-  this text lives in `js/config.js`.
+  this text lives in `js/config.js`. *(Superseded by the latest entry: the
+  tag was removed and the pill is now khaki, turning white on hover.)*
 - The dev also asked Claude to review the whole site and suggest changes,
   including visual and stylistic opinions. The suggestions were given in
   the conversation; none of them is built until the dev chooses.
@@ -730,7 +754,7 @@ Waiting on the dev or the owner:
 | ~~Product pictures~~ | ✅ Supplied by the dev on 2026-11-10 and in the strip |
 | **Approve the supplied hero video and confirm usage rights** | The latest 2026-12-07 review clip runs 15.3 seconds and weighs 5.00 MB |
 | Remaining portfolio photos | Alinah has six photos. Other work galleries await material. |
-| **Confirm rights and attribution for the eight supplied gallery images**, and confirm any pictured interiors are actually appropriate for the salon | Required before public launch; source-to-output mapping is in `assets/img/gallery/README.md` |
+| **Confirm the eight "Fresh from the chair" photos (replaced 2026-12-17) are the salon's own, and that the clients shown agreed to appear** | Required before public launch; see `assets/img/gallery/README.md` |
 | **Destiny and Rosemary:** services and price lists | Their roles are confirmed, but their cards say “Services and prices to follow” and remain unbookable |
 | ~~Pinal, Sandy and Sara threading/waxing prices~~ | ✅ The dev confirmed on 2026-12-02 that Pinal, Sandy, Sara and Sushma share the menu in `Services.docx` |
 | **Confirm all supplied portraits are approved for public use** | Neha has no services for now and remains only in The Founder section |

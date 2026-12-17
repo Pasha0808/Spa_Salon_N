@@ -373,6 +373,14 @@
       </article>`).join("");
   });
 
+  // Instagram: the handle comes from the profile address, e.g. "@alinahnusrat"
+  const igHandle = url => {
+    try { const name = new URL(url).pathname.split("/").filter(Boolean)[0]; return name ? "@" + name : "Instagram"; } catch (_) { return "Instagram"; }
+  };
+  // A pill button with the Instagram-coloured glyph, so it reads as Instagram
+  // at a glance (dev request, 2026-12-17: "make it more obvious").
+  const igLink = (p, label) => p.instagram ? `<a class="ig-link" href="${esc(p.instagram)}"${external} aria-label="${esc(`${proText(p, "name")} on Instagram, ${igHandle(p.instagram)} (opens in a new tab)`)}"><span class="ig-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.9" fill="currentColor" stroke="none"/></svg></span><span class="ig-text"><span class="ig-label">${esc(label || t("Instagram"))}</span><span class="ig-handle">${esc(igHandle(p.instagram))}</span></span></a>` : "";
+
   // Our Specialists page
   each("[data-pro-list]", wrap => {
     wrap.innerHTML = pros.map(p => {
@@ -384,6 +392,7 @@
         <p class="pro-title">${esc(proText(p, "title"))}</p>
         ${statusNote(p)}
         <p class="pro-bio">${esc(proText(p, "bio"))}</p>
+        ${p.instagram ? `<p class="pro-ig">${igLink(p)}</p>` : ""}
         ${hasServices ? `<p class="pro-tags">${p.services.map(entry => serviceBySlug(entry.service)).filter((service, index, list) => service && list.indexOf(service) === index).map(service => esc(serviceText(service, "name"))).join(" · ")}</p>` : ""}
         <div class="pro-actions">
           ${hasServices ? `<a class="btn btn-outline" href="${proHref(p)}">${esc(t("Prices & Work"))}</a>
@@ -434,7 +443,7 @@
           <h2>${esc(proText(p, "name"))}</h2>
           <p class="pro-title">${esc(proText(p, "title"))}</p>
           <p>${esc(proText(p, "bio"))}</p>
-          ${p.instagram ? `<p><a href="${esc(p.instagram)}"${external}>${esc(t("Instagram"))}</a></p>` : ""}
+          ${p.instagram ? `<p class="pro-ig">${igLink(p)}</p>` : ""}
           ${hasServices ? `<a class="btn btn-ink" href="${bookHref(p, wanted)}">${esc(I.language === "es" ? `Reservar con ${firstName(p)}` : `Book with ${firstName(p)}`)}</a>
           <a class="btn btn-outline" href="#work">${esc(I.language === "es" ? `Ver el trabajo de ${firstName(p)}` : `See ${firstName(p)}'s Work`)}</a>` : `<a class="btn btn-outline" href="contact.html">${esc(t("Contact Us"))}</a>`}
         </aside>
@@ -443,7 +452,9 @@
     ${hasServices ? `<section class="section section-mist" id="work" aria-labelledby="work-title">
       <div class="container">
         <div class="section-head"><h2 id="work-title">${esc(I.language === "es" ? `Trabajo de ${firstName(p)}` : `${firstName(p)}'s work`)}</h2></div>
+        ${p.instagram ? `<p class="work-ig">${igLink(p, I.language === "es" ? "Más en Instagram" : "See more on Instagram")}</p>` : ""}
         <div class="work-grid"${p.work && p.work.length ? "" : ' data-placeholder="Work photos"'}>${work}</div>
+        ${p.instagram ? `<p class="work-ig work-ig-after">${igLink(p, I.language === "es" ? `Sigue a ${firstName(p)} en Instagram` : `Follow ${firstName(p)} on Instagram`)}</p>` : ""}
         <div class="center-cta"><a class="btn btn-ink" href="${bookHref(p, wanted)}">${esc(I.language === "es" ? `Reservar con ${firstName(p)}` : `Book with ${firstName(p)}`)}</a></div>
       </div>
     </section>` : ""}`;

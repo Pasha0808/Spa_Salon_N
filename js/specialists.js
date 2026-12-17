@@ -104,7 +104,7 @@ const REAL_SPECIALISTS = [
         item("Henna Tattoos", "$18 & up", "", "", "Tatuajes de henna")
       ], "Henna tattoos", "Tatuajes de henna")
     ],
-    instagram: "https://www.instagram.com/alinahnusrat?avpt=aTJ4ZTZ0cjRuOW15",
+    instagram: "https://www.instagram.com/alinahnusrat/",
     work: [
       { img: "assets/img/team/work/alinah-2.webp", label: "Soft chestnut highlights on long, layered hair" },
       { img: "assets/img/team/work/alinah-3.webp", label: "Braided updo with sculpted curls and a loose tendril" },
