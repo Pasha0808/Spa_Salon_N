@@ -14,9 +14,9 @@ Supabase provides authentication, database and image storage for specials.
 
 Scroll to the bottom of any page. Choose **Staff login** beside **Cancellation
 Policy**, or [open Staff login directly](https://pasha0808.github.io/Spa_Salon_N/login.html).
-Sign in with the website staff email and password. Edit the heading and
-message, replace the flyer if needed, and describe the new image. Check the
-preview, click **Publish changes**, then [check the public Specials page](https://pasha0808.github.io/Spa_Salon_N/specials.html).
+Sign in with the website staff email and password. Set the image and rotation
+on the left. Edit the heading and message on the right. Select **Preview page**,
+then **Back to editing**. Click **Publish changes** then [check the public Specials page](https://pasha0808.github.io/Spa_Salon_N/specials.html).
 Sign out on shared devices. See [editor help](#staff-specials-editor) for
 file limits, access and troubleshooting.
 
@@ -91,7 +91,8 @@ gift-certificates.html    Gift Certificates (linked by the facts strip and foote
 specials.html             Current offer and contact link
 login.html                Staff sign-in and specials editor
 js/specials.js            Public display, sign-in, upload and publishing
-supabase/specials.sql     Database and Storage policies
+supabase/specials.sql     Initial database and Storage policies
+supabase/specials-presentation.sql   Rotation, image fit and text formatting
 contact.html              Contact Us (details, form, map, FAQ)
 booking.html              Book a Visit (booking request form + cancellation policy)
 
@@ -138,10 +139,10 @@ HTML for the latest version numbers.
 <div id="neha-header"></div>
 <main id="main"> … </main>
 <div id="neha-footer"></div>
-<script src="js/config.js?v=16"></script>
-<script src="js/specialists.js?v=7"></script>
+<script src="js/config.js?v=22"></script>
+<script src="js/specialists.js?v=10"></script>
 <script src="js/i18n.js?v=8"></script>
-<script src="js/site.js?v=19"></script>
+<script src="js/site.js?v=25"></script>
 <script src="js/main.js?v=6"></script>
 ```
 
@@ -239,7 +240,7 @@ Put these attributes in a page and `js/site.js` fills them:
 ### Specialists and prices
 
 Regular prices come from each specialist’s groups in `js/specialists.js`.
-The separate promotional flyer can include special prices.
+Specials can include promotional prices on the flyer and in the accompanying text.
 
 - **Service page:** `data-service-pros` lists who offers the service, with
   their role, **Prices & Work** and **Book with …**. It shows **no prices**
@@ -483,17 +484,29 @@ LocalBusiness data (as Elite has), and redirect the old site's addresses
 
 **Already configured.** The review site uses the Neha Salon & Spa
 Supabase project in Northern Virginia. One designated editor was enabled on
-December 17. Staff can change the heading, flyer, image description and
-message. The announcement, first-visit offer, Contact us link and layout
-remain in the website files. Publishing a special needs no Git push.
+December 17. The image and text fill the space below the header in two
+columns. At 850 px and below the image comes first, followed by the copy.
+The announcement, first-visit offer and Contact us link stay in the site
+files. Publishing an offer needs no Git push.
 
 #### Editing an offer
 
-- Follow the [staff instructions](#for-salon-staff). Use JPG, PNG or WebP
-  up to 6 MB. The full flyer scales to fit. Visitors can open it larger.
-- Replacing a flyer clears its description. Describe the services, times and
-  prices for people using screen readers. The limits are 120 characters for
-  the heading, 1,500 for the description and 500 for the message.
+- Follow the [staff instructions](#for-salon-staff). Choose a JPG, PNG or
+  WebP up to 6 MB. Rotate left or right in 90° steps. **Fit whole image**
+  preserves every edge of a flyer. **Fill and crop** suits photos without
+  text at the edges. Visitors can open the full image in either mode.
+- A new image resets rotation and fit and clears the description. Describe
+  any information missing from the adjacent text. Limits are 120 characters
+  for the heading, 1,500 for the description and 500 for the message.
+- Type the message yourself. Changing the artwork does not extract its text.
+  Set color, size, font, alignment, bold, italic and underline separately
+  for the heading and the whole message. Line breaks separate offers.
+  For automatic columns, end a line with a duration and price such as
+  `60 MIN $99` or `75MIN $149`. Each row aligns the service, time and price.
+  The original holiday booking, numeric phone and website lines link to the
+  booking page, salon phone and homepage. Other copy stays plain text.
+- **Preview page** shows the draft at your screen width. Return with
+  **Back to editing** or Escape. Review the image, spelling, dates and prices.
 - For a text change, leave the file field alone. The preview stays in the
   browser until **Publish changes**. Wait for confirmation and reload the
   public page. There is no autosave, scheduled expiry or version history.
@@ -518,7 +531,9 @@ remain in the website files. Publishing a special needs no Git push.
   Visitors may read the offer. Only editors can update it or add flyers.
 - [supabase/specials.sql](supabase/specials.sql) is the initial schema for a
   **new, empty project only**. It has already run on the salon project.
-  For a new environment, run it once, configure the public key file and
+  For a new environment, run it once, then apply
+  [specials-presentation.sql](supabase/specials-presentation.sql). Both
+  scripts are already applied to Neha. Configure the public key file and
   staff access as above, then set the HTTPS origin without a trailing slash.
   Match the origin in every page's image and connection policies and
   bump the config version. Use a separate migration for later schema changes.
@@ -529,9 +544,15 @@ remain in the website files. Publishing a special needs no Git push.
    Revision zero uses `initialSpecial` from `js/config.js` and the supplied
    `assets/img/holiday-specials.webp`. Once published, the database row
    controls the text. A null image path keeps the initial flyer.
+   The presentation migration updated only the unchanged holiday starter
+   at revision 5 to revision 6. Do not reseed a published offer.
+   The `presentation` JSON object stores `turn`, `fit` and the `heading`
+   and `message` formatting choices. An empty object uses the defaults
+   in `js/specials.js`. Only known choices map to CSS. Staff text is rendered
+   with textContent and never interpreted as markup.
 2. A replacement uploads to the public `specials` bucket with a unique
    filename. Only upload images intended for visitors. The editor updates
-   the heading, message, description and image path together when the
+   the heading, message, description, presentation and image path together when the
    previous revision still matches. Each successful publish increments it.
 3. Old and unreferenced uploads remain in Storage. Check the current row
    before considering cleanup. Reverting a Git commit will not restore a
@@ -551,7 +572,7 @@ For a safe browser check, verify the footer link, enabled sign-in form,
 public flyer, enlarged view and Contact us link. Use an isolated project
 for test publications. The December 17 database check exercised editor and
 non-editor roles in a rolled-back transaction, including the Storage upload
-permission check. A complete staff sign-in and publish with the real
+permission check. A second rolled-back check confirmed the new formatting column allows updates by the designated editor only. A complete staff sign-in and publish with the real
 password remains a separate check.
 
 ### Site content and assets
@@ -629,6 +650,7 @@ Earlier entries describe the site at the time. See the [current decisions](PROJE
 
 | Date | Change |
 | --- | --- |
+| 2026-12-17 | **Split Specials layout and staff editor.** Reproduced the supplied holiday flyer as selectable text alongside the full image. Added image rotation, fit or crop, heading and message formatting, and a full-page draft preview. Applied the guarded presentation migration and verified editor permissions. Preserved the recent homepage and portfolio decisions. |
 | 2026-12-17 | **No repeated photos between the service cards and the gallery.** Nail Care now shows Destiny's lilac and pink set (the pink almond set stays in the gallery), and the gallery's massage is Olga's head and neck cradle (the knuckle massage stays on the Massage card). |
 | 2026-12-17 | **Less space between Our services and the gallery.** The gap from the service cards to "@nehathreading" is halved (130 → 65 px desktop, 102 → 51 px phones): `.services-showcase` bottom padding 30 → 15 px and `#gallery` top padding 100 → 50 px (76 → 38 px at 860 px and below). |
 | 2026-12-17 | **Fresh from the chair: square corners, half the gap.** Gallery photos lost their rounded corners; gaps went from 10 to 5 px (8 to 4 px on phones) and the photos grew to fill the space, keeping the section's height. |

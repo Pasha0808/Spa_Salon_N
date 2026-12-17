@@ -21,7 +21,9 @@ versions too. Keep later decisions when an older entry differs.
 
 - The static review site and local preview share the **live Supabase project**.
   Publish changes only when requested. A test publish would reach visitors.
-  The schema in `supabase/specials.sql` is already installed. Leave existing
+  Both `supabase/specials.sql` and `supabase/specials-presentation.sql` are installed.
+  The live row supplies the offer copy and presentation. Keep the two-column
+  layout, full flyer option and matching staff preview. Leave existing
   content and accounts intact. Keep credentials and staff identifiers out of Git.
 - Use `npm start` to preview, `npm test` to check. Verify changed pages at
   desktop and 390 px, then follow the documentation, cache version and delivery

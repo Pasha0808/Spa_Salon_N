@@ -43,13 +43,13 @@ agents are in [AGENTS.md](AGENTS.md).
 | Locations | **One: Pikesville.** Canton is closed. No "two locations" wording anywhere |
 | Menu | **Home** · Services ▾ · **Our Specialists** · About Us ▾ (The Founder, Careers) · Contact Us · Buy Gift Card · **Book Now**. The gift link opens the existing shop. |
 | Services | 12 services, each with **its own page**. A service page describes the service and lists **the specialists who offer it** |
-| Prices | Regular menus appear on specialist profiles only, above the work gallery. Service pages show no prices. The specials flyer may show promotional prices. |
+| Prices | Regular menus appear on specialist profiles only, above the work gallery. Service pages show no prices. Specials may show promotional prices on the flyer and in the adjacent text. |
 | Team | 11 real profiles. Destiny and Rosemary have no bookable menus yet. **Six work photos each** for Alinah, Charles, Destiny, Mariquita and Olga; Destiny's show with "Contact Us" instead of "Book with". An Instagram button (only Alinah has an address) sits in the profile card and between the work photos and "Book with", not on Our Specialists. Neha appears first on About as founder, followed by Our story (aligned with her text) without a photo. |
 | Booking | **Email request form** on its own page, with service tick boxes and a **specialist dropdown**. The salon does not want an integrated booking service |
 | Cancellation policy | Free two or more calendar days before, 50% the previous calendar day, 100% same day or no-show. See Services and Booking. |
 | Old website | nehathreading.com is for **facts and prices only. No design inspiration**: the owner dislikes it |
 | New-client offer | The 15% first-visit offer and Book today appear below the home hero buttons. The specials bar at the top of every page opens Specials. |
-| Specials | The top specials bar ("This season’s spa specials are here" and a bold white, khaki-underlined "See the offers") links here on every page. Its wording stays evergreen. Staff login is beside Cancellation Policy in the bottom footer on every page. A designated editor can publish the heading, flyer, description and message. Contact us links to Contact. |
+| Specials | The top specials bar ("This season’s spa specials are here" and a bold white, khaki-underlined "See the offers") links here on every page. Its wording stays evergreen. Staff login is beside Cancellation Policy in the bottom footer on every page. The image fills the left panel, with the heading and offer text on the right. Phones stack the image above the text. The designated editor can change the image, rotation, fit, description, copy and text formatting, then preview and publish. Contact us links to Contact. |
 | Gift cards | The navigation and gift band open the old checkout. The facts strip and footer open Gift Certificates. The launch checkout destination remains open. |
 | Tech | Static HTML/CSS/JS on GitHub Pages with Supabase for specials |
 
@@ -62,7 +62,21 @@ the order they happened.
 
 “Dev” means the developer and “owner” means the salon owner.
 
-### 2026-12-17 (update 13, newest): no repeated home photos
+### 2026-12-17 (update 14, newest): split Specials page and staff preview
+
+- The developer asked to fill the screen with the image on the left and
+  the exact flyer text on the right. The initial heading, five offers,
+  durations, prices and contact lines preserve the supplied spelling.
+  Check “HOLIDAYS SPIRIT” and “DERMA PLANNING 24 CARRAT” with the salon
+  before changing either the artwork or the text. The phone layout stacks.
+- Staff can replace and rotate the image, fit the full flyer or crop a photo,
+  type an independent message and style the heading and message separately.
+  Preview page shows the visitor layout before publication. See
+  [README §11](README.md#staff-specials-editor) for controls and storage.
+- Reviewed the additional gallery and home card changes through `9ba9488`.
+  Updates 3–13 remain in effect where later decisions have not superseded them.
+
+### 2026-12-17 (update 13): no repeated home photos
 
 - The gallery's pink almond nails and knuckle massage repeated the Nail
   Care and Massage cards. The dev chose a lilac and pink nail set (Destiny's)
@@ -188,8 +202,9 @@ the order they happened.
   white **"See the offers"** pill. Phones show "Spa specials are here" with
   an arrow chip. The wording is deliberately evergreen (no holiday, date
   or price) because staff change the offer through the Staff login, while
-  this text lives in `js/config.js`. *(Superseded by the latest entry: the
-  tag was removed and the pill is now khaki, turning white on hover.)*
+  this text lives in `js/config.js`. *(Updates 4 and 5 superseded this.
+  The final bar has bold, underlined “See the offers” text without the tag,
+  pill or arrow.)*
 - The dev also asked Claude to review the whole site and suggest changes,
   including visual and stylistic opinions. The suggestions were given in
   the conversation; none of them is built until the dev chooses.
@@ -691,7 +706,7 @@ the old site's addresses where possible, which helps with redirects at launch.
 | A specialist's page | `specialist.html?p=<slug>` | One template for everyone. **Top: their services and prices. Bottom: photos of their work.** Arriving from a service page (`&service=<slug>`) lists that service first |
 | Careers | `careers.html` | Short text and an enquiry form |
 | Gift Certificates | `gift-certificates.html` | Linked from the facts strip and footer. The menu opens the shop directly. |
-| Specials | `specials.html` | Current flyer, introduction and contact link |
+| Specials | `specials.html` | Image and formatted offer text side by side, stacked on phones, with a contact link |
 | Staff login | `login.html` | Link beside Cancellation Policy in the last footer row. Sign-in and editor share one page. |
 | Contact Us | `contact.html` | Address, phone, email, hours, social links, message form, map, FAQ |
 | Book a Visit | `booking.html` | The booking request form plus the cancellation policy. `booking.html?service=massages&pro=<slug>` ticks the service and selects the specialist |
@@ -859,7 +874,7 @@ Waiting on the dev or the owner:
 | **Careers wording**: which roles, how to apply | `careers.html` |
 | **How many years** Neha has been in Baltimore (the old site's "over 18" is out of date; a client review says 19 as a customer) | `about.html` |
 | **Gift certificates** | Confirm a working checkout before switching domains or disabling the old site. Test the navigation, gift band and Gift Certificates page. |
-| **Staff publishing check** | Have the editor sign in and verify the next approved offer on the public page. Local and review pages use the same live Supabase data. |
+| **Staff publishing check** | Have the editor sign in, check the seasonal wording and dates, preview the image fit and verify the next approved publication on the public page. Local and review pages use the same live Supabase data. |
 | **Where form emails should go** and a server to send them (`formEndpoint`). The prototype opens the visitor's email app, which is unreliable for visitors without one configured | Booking, contact and careers forms |
 | **Confirm the threading FAQ claims** about discomfort and how long results last. They are not identified as owner-supplied or old-site facts | `contact.html` |
 | ~~Strengthen the keyboard focus indicator~~ | ✅ Replaced with a dual light/dark focus ring on 2026-11-11 |

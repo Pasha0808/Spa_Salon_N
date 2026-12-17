@@ -55,9 +55,17 @@ window.NEHA_CONFIG = {
   // Supabase project origin for specials. The public key is loaded at runtime.
   specialsUrl: "https://gysbbwvhwmvbunimumij.supabase.co",
   initialSpecial: {
-    heading: "Our current specials and offers",
-    message: "Have a question? We’d love to hear from you.",
-    description: "Holiday specials. Winter herbs aromatherapy massage, 60 minutes, $99. Head to toes CBD relaxation massage, 75 minutes, $149. Chocolate mint glowing facial, 60 minutes, $99. Dermaplaning 24-carat gold facial, 75 minutes, $149. Juniper wrap Vichy shower, 60 minutes, $99.",
+    heading: "HOLIDAYS SPIRIT SPECIALS",
+    message: `WINTER HERBS AROMATHERAPY MASSAGE 60 MIN $99
+HEAD TO TOES CBD RELAXATION MASSAGE 75MIN $149
+CHOCOLATE MINT GLOWING FACIAL 60 MIN $99
+DERMA PLANNING 24 CARRAT GOLD FACIAL 75MIN $149
+JUNIPER WRAP VICHY SHOWER 60MIN $99
+
+Book your appointment
+410-653-2769
+nehathreading.com`,
+    description: "Holiday flyer with holly and snowflakes. All five offers are listed alongside.",
     image: "assets/img/holiday-specials.webp"
   },
 

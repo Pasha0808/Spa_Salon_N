@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Jost:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=36">
+<link rel="stylesheet" href="css/styles.css?v=37">
 </head>
 <body data-no-cta>
 <div id="neha-header"></div>
@@ -35,40 +35,72 @@
       <div id="login-status" role="status"></div>
       <button type="button" class="text-link" id="try-preview" hidden>Try the editor preview</button>
     </form>
-    <section id="editor" hidden aria-labelledby="editor-heading">
-      <div class="editor-title">
-        <h1 id="editor-heading" tabindex="-1">Edit specials</h1>
-        <button class="text-link" id="sign-out" type="button">Sign out</button>
-      </div>
-      <div class="editor-layout">
-        <form class="request-form" id="edit-special">
-          <label>Heading<input name="heading" type="text" maxlength="120" required></label>
-          <label>Replace flyer<input name="flyer" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="file-hint"></label>
-          <p class="form-small" id="file-hint">Choose a JPG, PNG or WebP up to 6 MB. The whole image will fit.</p>
-          <label>Image description<textarea name="description" maxlength="1500" rows="4" required></textarea></label>
-          <label>Message below the flyer<textarea name="message" maxlength="500" rows="3" required></textarea></label>
-          <button class="btn btn-ink" type="submit">Publish changes</button>
-          <div id="editor-status" role="status"></div>
-          <a href="specials.html" target="_blank" rel="noopener">View public page ↗</a>
-        </form>
-        <section class="specials-sheet" aria-label="Preview">
-          <h2 id="special-heading"></h2>
-          <img id="special-image" alt="">
-          <p id="special-note"></p>
-          <span class="text-link">Contact us →</span>
-        </section>
-      </div>
-    </section>
   </div>
+  <section id="editor" hidden aria-labelledby="editor-heading">
+    <div class="editor-title container">
+      <h1 id="editor-heading" tabindex="-1">Edit specials</h1>
+      <button class="text-link" id="sign-out" type="button">Sign out</button>
+    </div>
+    <form id="edit-special" class="container">
+      <div class="editor-layout">
+        <div class="request-form">
+          <label>Replace image<input name="flyer" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="file-hint"></label>
+          <p class="form-small" id="file-hint">JPG, PNG or WebP up to 6 MB. Leave empty to keep the current image.</p>
+          <div class="special-art" id="edit-art">
+            <img class="art-backdrop" alt="" aria-hidden="true">
+            <img class="edit-image" alt="">
+          </div>
+          <div class="image-tools">
+            <button type="button" data-step="-90" aria-label="Rotate left 90 degrees">↶ Left</button>
+            <button type="button" data-step="90" aria-label="Rotate right 90 degrees">↷ Right</button>
+            <select name="fit" aria-label="Image fit">
+              <option value="contain">Fit whole image</option>
+              <option value="cover">Fill and crop</option>
+            </select>
+          </div>
+          <label>Image description<textarea name="description" maxlength="1500" rows="3" required></textarea></label>
+        </div>
+        <div class="request-form">
+          <label for="edit-heading">Heading</label>
+          <div class="type-tools" data-for="heading" role="group" aria-label="Heading formatting"></div>
+          <input id="edit-heading" name="heading" type="text" maxlength="120" required>
+          <label for="edit-message">Message</label>
+          <div class="type-tools" data-for="message" role="group" aria-label="Message formatting"></div>
+          <textarea id="edit-message" name="message" maxlength="500" rows="10" required aria-describedby="message-hint"></textarea>
+          <p id="message-hint" class="form-small">Up to 500 characters. For a price list, end each line with a duration and price, like 60 MIN $99. Other text appears as typed.</p>
+        </div>
+      </div>
+      <div class="editor-actions">
+        <button class="btn btn-outline" type="button" id="see-draft">Preview page</button>
+        <button class="btn btn-ink" type="submit">Publish changes</button>
+        <a class="text-link" href="specials.html" target="_blank" rel="noopener">View public page ↗</a>
+      </div>
+      <div id="editor-status" role="status"></div>
+    </form>
+    <dialog id="draft-preview" aria-label="Specials preview">
+      <button type="button" class="btn btn-ink" id="close-draft">Back to editing</button>
+      <section class="specials-sheet">
+        <div class="special-art">
+          <img class="art-backdrop" alt="" aria-hidden="true">
+          <img id="special-image" alt="">
+        </div>
+        <div class="special-copy">
+          <h2 id="special-heading"></h2>
+          <div id="special-note"></div>
+          <span class="text-link">Contact us <span aria-hidden="true">→</span></span>
+        </div>
+      </section>
+    </dialog>
+  </section>
 </main>
 
 <div id="neha-footer"></div>
 
-<script src="js/config.js?v=21"></script>
+<script src="js/config.js?v=22"></script>
 <script src="js/specialists.js?v=10"></script>
 <script src="js/i18n.js?v=8"></script>
 <script src="js/site.js?v=25"></script>
 <script src="js/main.js?v=6"></script>
-<script src="js/specials.js?v=1"></script>
+<script src="js/specials.js?v=2"></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-// The public page and the staff preview share the same uncropped image and copy.
+// The public page and the staff preview share the same layout, artwork and formatted copy.
 (async function () {
   const { specialsUrl: origin, initialSpecial } = window.NEHA_CONFIG;
   const login = document.querySelector("#staff-login");
@@ -8,12 +8,86 @@
   let key;
   let token;
 
+  const art = image.parentElement;
+  const typeOptions = {
+    color: ["Pine", "Olive", "Ink", "Berry", "Plum", "Navy", "Clay", "Teal"],
+    size: ["Small", "Medium", "Large", "Extra large"],
+    font: ["Serif", "Sans"],
+    align: ["Left", "Center", "Right"]
+  };
+  const emphasis = ["bold", "italic", "underline"];
+  const defaults = {
+    heading: { color: "Pine", size: "Medium", font: "Serif", align: "Center", bold: true },
+    message: { color: "Pine", size: "Medium", font: "Sans", align: "Center" }
+  };
+
+  // Only map known values to stylesheet rules. Never render staff HTML or CSS.
+  function typography(name, value) {
+    const style = {};
+    for (const [key, choices] of Object.entries(typeOptions)) {
+      style[key] = choices.includes(value?.[key]) ? value[key] : defaults[name][key];
+    }
+    for (const key of emphasis) {
+      style[key] = typeof value?.[key] === "boolean" ? value[key] : !!defaults[name][key];
+    }
+    return style;
+  }
+
+  function applyType(element, style) {
+    for (const key of Object.keys(typeOptions)) element.dataset[key] = style[key];
+    for (const key of emphasis) element.classList.toggle("is-" + key, style[key]);
+  }
+
+  function validTurn(value) {
+    return [90, 180, 270].includes(value) ? value : 0;
+  }
+
+  function showArt(frame, picture, special) {
+    const { turn, fit } = special.presentation || {};
+    frame.dataset.turn = validTurn(turn);
+    frame.dataset.fit = fit === "cover" ? "cover" : "contain";
+    picture.alt = special.description;
+    if (picture.getAttribute("src") !== special.image) {
+      picture.src = special.image;
+      frame.querySelector(".art-backdrop").src = special.image;
+    }
+  }
+
+  function renderMessage(message) {
+    note.replaceChildren();
+    const phone = window.NEHA_CONFIG.locations[0].phoneHref;
+    const links = { "Book your appointment": "booking.html", "nehathreading.com": "index.html" };
+    for (const line of message.split("\n")) {
+      const offer = line.match(/^(.+?) (\d+ ?MIN) (\$\d+(?:\.\d{2})?)$/i);
+      const tel = /^\d{3}-\d{3}-\d{4}$/.test(line) && phone.endsWith(line.replaceAll("-", ""));
+      const href = tel ? phone : Object.hasOwn(links, line) && links[line];
+      const item = document.createElement(href && !login ? "a" : "div");
+      if (offer) {
+        item.className = "offer-row";
+        for (const part of offer.slice(1)) {
+          const cell = document.createElement("span");
+          cell.textContent = part;
+          if (item.childElementCount) item.append(" ");
+          item.append(cell);
+        }
+      } else {
+        if (href) {
+          item.className = "offer-link";
+          if (!login) item.href = href;
+        }
+        item.textContent = line || "\u00a0";
+      }
+      note.append(item);
+    }
+  }
+
   function show(special) {
     heading.textContent = special.heading;
-    note.textContent = special.message;
-    image.alt = special.description;
-    image.src = special.image;
-    if (image.parentElement.matches("a")) image.parentElement.href = special.image;
+    renderMessage(special.message);
+    applyType(heading, typography("heading", special.presentation?.heading));
+    applyType(note, typography("message", special.presentation?.message));
+    showArt(art, image, special);
+    if (!login) art.href = special.image;
   }
 
   async function request(path, options = {}) {
@@ -48,16 +122,20 @@
   }
 
   if (!login) {
-    if (!origin) return show(initialSpecial);
+    if (!origin) {
+      show(initialSpecial);
+      art.hidden = false;
+      return;
+    }
     // Avoid displaying a past promotion while retrieving the current one.
-    image.parentElement.hidden = true;
+    note.textContent = "";
     heading.textContent = "Loading specials…";
     try {
       key = await loadKey();
       const special = await readSpecial();
       show(special);
       await image.decode();
-      image.parentElement.hidden = false;
+      art.hidden = false;
     } catch {
       heading.textContent = "Current specials";
       note.textContent = "Please contact us for this week’s offers.";
@@ -81,21 +159,89 @@
   let previewUrl;
   const formats = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" };
 
+  const tools = form.querySelectorAll(".type-tools");
+  const editArt = document.querySelector("#edit-art");
+  const editImage = editArt.querySelector(".edit-image");
+  const dialog = document.querySelector("#draft-preview");
+  let turn = 0;
+
+  for (const group of tools) {
+    const name = group.dataset.for;
+    for (const [key, choices] of Object.entries(typeOptions)) {
+      const select = document.createElement("select");
+      select.name = name + "-" + key;
+      select.setAttribute("aria-label", name + " " + key);
+      for (const choice of choices) select.add(new Option(choice, choice));
+      group.append(select);
+    }
+    const buttons = document.createElement("span");
+    group.append(buttons);
+    for (const key of emphasis) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.name = name + "-" + key;
+      button.setAttribute("aria-label", name + " " + key);
+      button.title = key;
+      button.textContent = key[0].toUpperCase();
+      button.className = "is-" + key;
+      button.addEventListener("click", () => {
+        button.ariaPressed = button.ariaPressed === "true" ? "false" : "true";
+        refresh();
+      });
+      buttons.append(button);
+    }
+  }
+
+  function readType(name) {
+    const style = {};
+    for (const key of Object.keys(typeOptions)) style[key] = fields[name + "-" + key].value;
+    for (const key of emphasis) style[key] = fields[name + "-" + key].ariaPressed === "true";
+    return style;
+  }
+
   function draft() {
     return {
       heading: fields.heading.value.trim(),
       description: fields.description.value.trim(),
-      message: fields.message.value.trim()
+      message: fields.message.value.trim(),
+      presentation: { turn, fit: fields.fit.value, heading: readType("heading"), message: readType("message") }
     };
   }
+
+  function refresh() {
+    const special = { ...draft(), image: previewUrl || published.image };
+    showArt(editArt, editImage, special);
+    for (const name of ["heading", "message"]) applyType(fields[name], special.presentation[name]);
+    if (origin) status.textContent = fields.flyer.validationMessage;
+  }
+
+  for (const button of form.querySelectorAll("[data-step]")) {
+    button.addEventListener("click", () => {
+      turn = (turn + Number(button.dataset.step) + 360) % 360;
+      refresh();
+    });
+  }
+  document.querySelector("#see-draft").addEventListener("click", () => {
+    show({ ...draft(), image: previewUrl || published.image });
+    dialog.showModal();
+    dialog.scrollTop = 0;
+  });
+  document.querySelector("#close-draft").addEventListener("click", () => dialog.close());
 
   function openEditor(special) {
     published = special;
     form.reset();
     for (const name of ["heading", "description", "message"]) fields[name].value = special[name];
+    turn = validTurn(special.presentation?.turn);
+    fields.fit.value = special.presentation?.fit === "cover" ? "cover" : "contain";
+    for (const name of ["heading", "message"]) {
+      const style = typography(name, special.presentation?.[name]);
+      for (const key of Object.keys(typeOptions)) fields[name + "-" + key].value = style[key];
+      for (const key of emphasis) fields[name + "-" + key].ariaPressed = String(style[key]);
+    }
     login.hidden = true;
     editor.hidden = false;
-    show(special);
+    refresh();
     document.querySelector("#editor-heading").focus();
     if (!origin) {
       signOut.textContent = "Exit preview";
@@ -155,10 +301,7 @@
     location.reload();
   });
 
-  form.addEventListener("input", () => {
-    show({ ...draft(), image: previewUrl || published.image });
-    if (origin) status.textContent = "";
-  });
+  form.addEventListener("input", refresh);
 
   fields.flyer.addEventListener("change", async () => {
     const file = fields.flyer.files[0];
@@ -178,16 +321,20 @@
         previewUrl = url;
         upload = file;
         fields.description.value = "";
+        turn = 0;
+        fields.fit.value = "contain";
       } catch {
         URL.revokeObjectURL(url);
         if (file !== fields.flyer.files[0]) return;
-        const message = "Choose a valid JPG, PNG or WebP image up to 6 MB.";
-        fields.flyer.setCustomValidity(message);
-        status.textContent = message;
+        fields.flyer.setCustomValidity("Choose a valid JPG, PNG or WebP image up to 6 MB.");
       }
     }
-    if (!upload) fields.description.value = published.description;
-    show({ ...draft(), image: previewUrl || published.image });
+    if (!upload) {
+      fields.description.value = published.description;
+      turn = validTurn(published.presentation?.turn);
+      fields.fit.value = published.presentation?.fit === "cover" ? "cover" : "contain";
+    }
+    refresh();
     submit.disabled = false;
   });
 
@@ -195,7 +342,7 @@
     event.preventDefault();
     if (!token || submit.disabled) return;
     const changes = draft();
-    if (Object.values(changes).some(value => !value)) {
+    if (!changes.heading || !changes.message || !changes.description) {
       status.textContent = "Enter a heading, image description and message.";
       return;
     }
@@ -223,7 +370,7 @@
       }
       const savedImage = path ? origin + "/storage/v1/object/public/specials/" + path : initialSpecial.image;
       published = { ...changes, revision, path, image: savedImage };
-      show(published);
+      showArt(editArt, editImage, published);
       if (previewUrl) URL.revokeObjectURL(previewUrl);
       previewUrl = null;
       fields.flyer.value = "";
