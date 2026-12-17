@@ -385,6 +385,7 @@
   each("[data-pro-list]", wrap => {
     wrap.innerHTML = pros.map(p => {
       const hasServices = p.services.length > 0;
+      const hasWork = Boolean(p.work && p.work.length);
       return `
       <article class="pro-card">
         <a href="${proHref(p)}" tabindex="-1" aria-hidden="true">${proPhoto(p, "pro-portrait")}</a>
@@ -395,7 +396,10 @@
         ${hasServices ? `<p class="pro-tags">${p.services.map(entry => serviceBySlug(entry.service)).filter((service, index, list) => service && list.indexOf(service) === index).map(service => esc(serviceText(service, "name"))).join(" · ")}</p>` : ""}
         <div class="pro-actions">
           ${hasServices ? `<a class="btn btn-outline" href="${proHref(p)}">${esc(t("Prices & Work"))}</a>
-          <a class="btn btn-ink" href="${bookHref(p)}">${esc(I.language === "es" ? `Reservar con ${firstName(p)}` : `Book with ${firstName(p)}`)}</a>` : `<a class="btn btn-outline" href="contact.html">${esc(t("Contact Us"))}</a>`}
+          <a class="btn btn-ink" href="${bookHref(p)}">${esc(I.language === "es" ? `Reservar con ${firstName(p)}` : `Book with ${firstName(p)}`)}</a>`
+          : hasWork ? `<a class="btn btn-outline" href="${proHref(p)}#work">${esc(I.language === "es" ? "Ver su trabajo" : "See Work")}</a>
+          <a class="btn btn-ink" href="contact.html">${esc(t("Contact Us"))}</a>`
+          : `<a class="btn btn-outline" href="contact.html">${esc(t("Contact Us"))}</a>`}
         </div>
       </article>`;
     }).join("");
@@ -413,6 +417,9 @@
     }
     const wanted = params.get("service");
     const hasServices = p.services.length > 0;
+    // Work photos show even before services are confirmed; such specialists
+    // stay unbookable, so their buttons say Contact Us instead of Book with.
+    const hasWork = Boolean(p.work && p.work.length);
     // The service the visitor came from is listed first
     const entries = [...p.services].sort((a, b) => (b.service === wanted) - (a.service === wanted));
     document.title = `${proText(p, "name")}, ${proText(p, "title")} — ${C.name}`;
@@ -444,16 +451,19 @@
           <p>${esc(proText(p, "bio"))}</p>
           ${p.instagram ? `<p class="pro-ig">${igLink(p)}</p>` : ""}
           ${hasServices ? `<a class="btn btn-ink" href="${bookHref(p, wanted)}">${esc(I.language === "es" ? `Reservar con ${firstName(p)}` : `Book with ${firstName(p)}`)}</a>
-          <a class="btn btn-outline" href="#work">${esc(I.language === "es" ? `Ver el trabajo de ${firstName(p)}` : `See ${firstName(p)}'s Work`)}</a>` : `<a class="btn btn-outline" href="contact.html">${esc(t("Contact Us"))}</a>`}
+          <a class="btn btn-outline" href="#work">${esc(I.language === "es" ? `Ver el trabajo de ${firstName(p)}` : `See ${firstName(p)}'s Work`)}</a>` : `<a class="btn btn-ink" href="contact.html">${esc(t("Contact Us"))}</a>${hasWork ? `
+          <a class="btn btn-outline" href="#work">${esc(I.language === "es" ? `Ver el trabajo de ${firstName(p)}` : `See ${firstName(p)}'s Work`)}</a>` : ""}`}
         </aside>
       </div>
     </section>
-    ${hasServices ? `<section class="section section-mist" id="work" aria-labelledby="work-title">
+    ${hasServices || hasWork ? `<section class="section section-mist" id="work" aria-labelledby="work-title">
       <div class="container">
         <div class="section-head"><h2 id="work-title">${esc(I.language === "es" ? `Trabajo de ${firstName(p)}` : `${firstName(p)}'s work`)}</h2></div>
         <div class="work-grid"${p.work && p.work.length ? "" : ' data-placeholder="Work photos"'}>${work}</div>
         ${p.instagram ? `<p class="work-ig">${igLink(p, I.language === "es" ? `Sigue a ${firstName(p)} en Instagram` : `Follow ${firstName(p)} on Instagram`)}</p>` : ""}
-        <div class="center-cta"><a class="btn btn-ink" href="${bookHref(p, wanted)}">${esc(I.language === "es" ? `Reservar con ${firstName(p)}` : `Book with ${firstName(p)}`)}</a></div>
+        <div class="center-cta">${hasServices
+          ? `<a class="btn btn-ink" href="${bookHref(p, wanted)}">${esc(I.language === "es" ? `Reservar con ${firstName(p)}` : `Book with ${firstName(p)}`)}</a>`
+          : `<a class="btn btn-ink" href="contact.html">${esc(t("Contact Us"))}</a>`}</div>
       </div>
     </section>` : ""}`;
   });

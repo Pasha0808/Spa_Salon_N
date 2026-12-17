@@ -57,6 +57,28 @@ both the three-across desktop grid and the two-across phone grid.
 | 2nd | `work/olga-5.webp` | Neck and shoulder, face down |
 | 4th | `work/olga-6.webp` | Neck release, face up |
 
+## Destiny’s, Mariquita’s and Charles’s portfolios
+
+Supplied in chat on 2026-12-17, six per specialist, labelled by the dev.
+Saved as WebP at quality 82, longest side at most 1200 px (Charles’s
+extensions photo arrived at 625 × 781 and was kept at that size). The
+`work` arrays set the order and alt text; similar shots are kept apart.
+
+| Specialist | Web assets | Subjects, in display order |
+| --- | --- | --- |
+| Destiny | `work/destiny-1…6.webp` | Mint and black set, grey chrome and marble set, lilac and pink set, emerald and gold chrome set, short blue set, grey close-up |
+| Mariquita | `work/mariquita-1…6.webp` | Red marble with copper leaf, pink pedicure, turquoise and gold set, star French tips, pink almond flower set, pink pedicure close-up |
+| Charles | `work/charles-1…6.webp` | Charles blow-drying a client, copper bob, hair extensions, blonde pixie, silver bob, honey-blonde bob |
+
+Before launch, confirm each photo is the specialist’s own work and the
+client agreed to appear. Mariquita’s two pedicures and the pink almond set
+have white studio backgrounds unlike the salon’s other photos; check where
+they came from. Charles’s blow-dry and honey-blonde bob photos are also in
+the home page gallery.
+
+Destiny has no confirmed services, but her work still shows; her buttons
+say “Contact Us” instead of “Book with” until her services arrive.
+
 For another portfolio, use the same `{ img, label }` entries. Check the 4:5
 thumbnail crop and full image, then bump the specialist script version
 on all pages. The eight homepage gallery images have a [separate manifest](../gallery/README.md).

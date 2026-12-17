@@ -140,7 +140,14 @@ const REAL_SPECIALISTS = [
         item("Corrective Color", "$175 & up", "", "", "Corrección de color")
       ])
     ],
-    work: []
+    work: [
+      { img: "assets/img/team/work/charles-1.webp", label: "Charles blow-drying a client's hair at the salon" },
+      { img: "assets/img/team/work/charles-2.webp", label: "Glossy copper bob with soft caramel highlights" },
+      { img: "assets/img/team/work/charles-3.webp", label: "Long dark hair extensions set in neat rows, finished with soft waves" },
+      { img: "assets/img/team/work/charles-4.webp", label: "Short golden-blonde pixie cut with soft waves" },
+      { img: "assets/img/team/work/charles-5.webp", label: "Silver-grey stacked bob, seen from behind" },
+      { img: "assets/img/team/work/charles-6.webp", label: "Honey-blonde bob with layered highlights, in profile" }
+    ]
   },
   {
     slug: "destiny",
@@ -152,7 +159,14 @@ const REAL_SPECIALISTS = [
     bioEs: "Servicios y precios próximamente.",
     incomplete: true,
     services: [],
-    work: []
+    work: [
+      { img: "assets/img/team/work/destiny-1.webp", label: "Long mint and black coffin nails with marbled, swirl and polka-dot accents" },
+      { img: "assets/img/team/work/destiny-2.webp", label: "Grey coffin set mixing silver chrome, smoky marble and sugar-textured nails" },
+      { img: "assets/img/team/work/destiny-3.webp", label: "Lilac and hot-pink set with marbling, yin-yang swirls and coloured French tips" },
+      { img: "assets/img/team/work/destiny-4.webp", label: "Emerald cat-eye nails with gold chrome swirls on a nude base" },
+      { img: "assets/img/team/work/destiny-5.webp", label: "Short natural nails in turquoise and blue with hand-painted stars and waves" },
+      { img: "assets/img/team/work/destiny-6.webp", label: "Close-up of glossy, sugar-textured and smoky marble grey nails" }
+    ]
   },
   {
     slug: "kyra",
@@ -277,7 +291,14 @@ const REAL_SPECIALISTS = [
         item("Acrylic Soak-Off", "$25 & up", "", "", "Retiro de acrílico")
       ], "Add-ons", "Complementos")
     ],
-    work: []
+    work: [
+      { img: "assets/img/team/work/mariquita-1.webp", label: "Coffin nails with red, pink and white marbling and copper leaf" },
+      { img: "assets/img/team/work/mariquita-2.webp", label: "Glossy bubblegum-pink pedicure" },
+      { img: "assets/img/team/work/mariquita-3.webp", label: "Turquoise coffin nails with gold chrome, gold stripes and a marble accent" },
+      { img: "assets/img/team/work/mariquita-4.webp", label: "Black and white French tips with stars and jewelled charms" },
+      { img: "assets/img/team/work/mariquita-5.webp", label: "Sheer pink almond nails with a painted flower accent" },
+      { img: "assets/img/team/work/mariquita-6.webp", label: "Close-up of a soft pink gel pedicure" }
+    ]
   },
   {
     slug: "olga",

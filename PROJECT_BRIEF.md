@@ -59,7 +59,22 @@ agents are in [AGENTS.md](AGENTS.md).
 
 “Dev” means the developer and “owner” means the salon owner.
 
-### 2026-12-17 (newest): Olga's portfolio, fewer Instagram buttons
+### 2026-12-17 (latest): Destiny, Mariquita and Charles portfolios
+
+- The dev sent 18 photos ("all images are labeled, add them to
+  corresponding specialist portfolio"). The labels did not survive the
+  upload, so the dev re-sent them in groups: Destiny (six nail sets),
+  Mariquita (four nail sets and two pedicures) and Charles (six hair
+  photos, including him blow-drying a client). Done: each profile has six
+  work photos, ordered so similar shots are not side by side.
+- Destiny has no confirmed services yet, so her profile previously had no
+  work section. Work now shows for any specialist with photos; Destiny
+  stays unbookable: her card says "See Work" and "Contact Us", and her
+  page ends with "Contact Us" instead of "Book with Destiny".
+- Two of Charles's photos (blow-dry, honey-blonde bob) are also in the
+  home page's Fresh from the chair gallery.
+
+### 2026-12-17 (late evening): Olga’s portfolio, fewer Instagram buttons
 
 - The dev sent six massage photos: "add to olga portfolio". Done: they are
   the work section on [Olga's profile](https://pasha0808.github.io/Spa_Salon_N/specialist.html?p=olga),
@@ -777,7 +792,8 @@ Waiting on the dev or the owner:
 | **Confirm the updated service descriptions and category names** derived from the owner-supplied menus | All 12 service pages now have substantive copy; prices remain on specialist profiles only |
 | ~~Product pictures~~ | ✅ Supplied by the dev on 2026-11-10 and in the strip |
 | **Approve the supplied hero video and confirm usage rights** | The latest 2026-12-07 review clip runs 15.3 seconds and weighs 5.00 MB |
-| Remaining portfolio photos | Alinah and Olga have six photos each. Other work galleries await material. |
+| Remaining portfolio photos | Alinah, Charles, Destiny, Mariquita and Olga have six photos each. Kyra, Rosemary, Pinal, Sandy, Sara and Sushma await material. |
+| **Confirm the portfolio photos are each specialist's own work, with client consent** | Required before launch. Mariquita's two pink pedicures and pink almond set (white studio backgrounds) look like they may come from elsewhere online; confirm or replace them. See `assets/img/team/README.md` |
 | **Confirm the eight "Fresh from the chair" photos (replaced 2026-12-17) are the salon's own, and that the clients shown agreed to appear** | Required before public launch; see `assets/img/gallery/README.md` |
 | **Destiny and Rosemary:** services and price lists | Their roles are confirmed, but their cards say “Services and prices to follow” and remain unbookable |
 | ~~Pinal, Sandy and Sara threading/waxing prices~~ | ✅ The dev confirmed on 2026-12-02 that Pinal, Sandy, Sara and Sushma share the menu in `Services.docx` |

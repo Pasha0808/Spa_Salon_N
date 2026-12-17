@@ -256,7 +256,10 @@ The separate promotional flyer can include special prices.
   files; no sample profile is rendered. Destiny is identified as a Nail
   Technician and Rosemary as a Hair Stylist, but both remain
   `incomplete: true` and unbookable while their services and prices are
-  pending. The empty `services` array excludes them from booking. Neha
+  pending. The empty `services` array excludes them from booking. A
+  specialist without services still gets a work section when `work` has
+  photos (Destiny does): their card shows "See Work" and "Contact Us", and
+  their page ends with "Contact Us" instead of "Book with". Neha
   Gupta appears in `about.html#founder` above the text-only story.
 - Pinal, Sandy, Sara and Sushma use `SHARED_THREADING_PRICES` and
   `SHARED_WAXING_PRICES` from the supplied `Services.docx`. Changing either
@@ -267,7 +270,8 @@ The separate promotional flyer can include special prices.
   profile card and between their work photos and the booking button, and
   nowhere else (not on the Our Specialists cards). Her six photos appear three across on desktop
   and two across on phones. [Olga](https://pasha0808.github.io/Spa_Salon_N/specialist.html?p=olga)
-  also has six work photos. The shared `data-enlarge` dialog also opens
+  also has six work photos, as do Destiny, Mariquita and Charles; Kyra,
+  Rosemary and the threading, waxing and facial team have none yet. The shared `data-enlarge` dialog also opens
   the public specials flyer.
 - The Our Specialists grid is limited to three columns on wide screens,
   two on tablets and one on phones.
@@ -618,6 +622,7 @@ Earlier entries describe the site at the time. See the [current decisions](PROJE
 
 | Date | Change |
 | --- | --- |
+| 2026-12-17 | **Destiny, Mariquita and Charles portfolios.** Six photos each from the dev, labelled by specialist. Work sections now also show for specialists without services (Destiny), with "Contact Us" instead of "Book with". |
 | 2026-12-17 | **Fewer Instagram buttons.** Removed from the Our Specialists card and from above the work photos; kept in the profile card and between the work and "Book with". |
 | 2026-12-17 | **Olga's portfolio.** Six supplied massage photos added to her profile (`assets/img/team/work/olga-1…6.webp`). |
 | 2026-12-17 | **"See the offers" without the arrow.** The arrow is gone on every screen; phones now show the words "See the offers" instead of an arrow. |
