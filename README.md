@@ -211,9 +211,11 @@ Put these attributes in a page and `js/site.js` fills them:
   tab. The home facts strip and footer go to `gift-certificates.html`,
   where Choose a Design opens the same shop.
 - The top **specials bar** (`.announce`, built in `js/site.js`, 64 px tall)
-  is one link to `specials.html`: the line in the italic serif and a khaki
-  "See the offers" pill that turns white on hover or focus. Phones show the
-  shorter line and an arrow chip. An optional tag before the line
+  is one link to `specials.html`: the line in the italic serif and a bold
+  white "See the offers →" with a thin khaki underline and no pill; it turns
+  khaki on hover or focus and the arrow slides right. It uses Jost 700, which
+  is why every page loads that weight. Phones show the shorter line and a
+  bold arrow. An optional tag before the line
   (`announcementTag`, with a sparkle and a gleam) is supported but switched
   off at the developer's request. The last footer row in
   `footerHTML` contains **Staff login** and **Cancellation Policy**.
@@ -615,6 +617,7 @@ Earlier entries describe the site at the time. See the [current decisions](PROJE
 
 | Date | Change |
 | --- | --- |
+| 2026-12-17 | **"See the offers" without the pill.** Bold white capitals (Jost 700, now loaded on every page) with a thin khaki underline; khaki on hover. Phones show a bold arrow. |
 | 2026-12-17 | **Bigger specials bar, salon gallery, Instagram buttons.** Specials bar about 25% larger and wider; "Limited time" tag removed; "See the offers" is khaki and turns white on hover. Fresh from the chair now uses the salon's eight supplied photos (old stock images deleted). Specialists with `instagram` get a pill button with the Instagram-coloured glyph and their handle: on their card, in their profile card, above their work and between the work and the booking button. |
 | 2026-12-17 | **Redesigned the specials bar.** The plain "Check out our current specials →" line became a larger, single-link bar: a "Limited time" tag with a gleam, "This season’s spa specials are here" in the italic serif and a white "See the offers" pill. Shorter wording on phones; fits on one line down to 320 px. |
 | 2026-12-17 | Updated the Claude handoff, staff login directions, publishing and access guide, current decisions and team asset notes. |

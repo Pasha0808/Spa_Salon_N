@@ -111,8 +111,8 @@ h1 em, h2 em { font-style: italic; color: inherit; }
 }
 
 /* ---------- Specials bar (announcement) ----------
-   Redesigned 2026-12-17 to be larger and easier to notice: a "Limited
-   time" tag, the line in the italic serif, and a "See the offers" pill.
+   Redesigned 2026-12-17 to be larger and easier to notice: the line in
+   the italic serif and a bold "See the offers" link (optional tag before it).
    The whole bar is one link to specials.html. */
 :root { --announce-h: 64px; } /* enlarged about 25% on 2026-12-17 */
 .announce {
@@ -152,20 +152,22 @@ h1 em, h2 em { font-style: italic; color: inherit; }
   font-family: var(--serif); font-style: italic; font-weight: 500;
   font-size: clamp(1.4rem, 1.95vw, 1.7rem); line-height: 1.2; letter-spacing: 0.01em;
 }
+/* No pill since 2026-12-17 (dev request): bold white capitals with a thin
+   khaki underline, so it still reads as a link; khaki on hover or focus. */
 .announce-cta {
   display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0;
-  padding: 9px 20px; border-radius: 999px;
-  background: var(--lime); color: var(--forest-ink); border: 1px solid var(--lime);
-  font-size: 0.86rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
-  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+  color: #fff;
+  font-size: 1rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+  transition: color 0.25s ease;
+}
+.announce-cta-label {
+  text-decoration: underline; text-decoration-color: var(--lime);
+  text-decoration-thickness: 2px; text-underline-offset: 8px;
 }
 .announce-short { display: none; }
-.announce-arrow { display: inline-block; transition: transform 0.25s ease; }
-/* Khaki at rest, white on hover or keyboard focus (dev request, 2026-12-17) */
-.announce-link:hover .announce-cta, .announce-link:focus-visible .announce-cta {
-  background: #fff; border-color: #fff;
-}
-.announce-link:hover .announce-arrow, .announce-link:focus-visible .announce-arrow { transform: translateX(4px); }
+.announce-arrow { display: inline-block; font-size: 1.15em; transition: transform 0.25s ease; }
+.announce-link:hover .announce-cta, .announce-link:focus-visible .announce-cta { color: var(--lime); }
+.announce-link:hover .announce-arrow, .announce-link:focus-visible .announce-arrow { transform: translateX(5px); }
 .first-visit a { text-decoration: underline; text-underline-offset: 4px; }
 .first-visit { margin-top: 18px; font-size: clamp(0.94rem, 1.15vw, 1.06rem); text-wrap: pretty; }
 .first-visit a { color: #fff; white-space: nowrap; font-weight: 500; }
@@ -896,7 +898,7 @@ body:has(.image-viewer[open]) { overflow: hidden; }
   .announce-tag { padding: 4px 10px 4px 8px; font-size: 0.66rem; letter-spacing: 0.12em; }
   .announce-tag svg { width: 13px; height: 13px; }
   .announce-text { font-size: 1.28rem; }
-  .announce-cta { padding: 8px 12px; }
+  .announce-cta { font-size: 1.25rem; }
   .announce-cta-label { display: none; }
   .announce-long { display: none; }
   .announce-short { display: inline; }
