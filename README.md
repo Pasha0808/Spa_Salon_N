@@ -107,7 +107,7 @@ assets/img/               neha-mark.svg (logo mark + favicon), leaf-line.svg
                           (leaf drawing for backgrounds), hero-poster.jpg, logo-original.png
 assets/img/products/      The four brand pictures in the home page strip
 assets/img/gallery/       The salon's eight photos in Fresh from the chair (replaced 2026-12-17)
-assets/img/services/      Home "Our services" card photos, 900 × 780 WebP (3 salon, 2 generated)
+assets/img/services/      Home "Our services" card photos (salon photos), 900 × 780 WebP
 assets/img/team/          Supplied real-team portraits, optimized to 800 × 1000 WebP
 assets/img/team/work/     Specialist portfolio photos
 assets/img/holiday-specials.webp    Initial flyer from Special.PNG
@@ -292,8 +292,8 @@ The bottom footer links to the policy on `services.html#cancellation-policy`.
 
 The five "Our services" cards come from `homeServiceHighlights` in
 `js/config.js`. To change a card's photo, update its `img` and `alt` fields.
-Hair Services, Nail Care and Brows & Lashes use salon photos supplied on
-2026-12-17; Skin Care and Massage are still generated images. Cards show
+All five cards use salon photos supplied on 2026-12-17 (the generated
+images they replaced were removed). Cards show
 the middle 4:3 of a 900 × 780 image, so crop with that window in mind, and
 give a replacement a new file name so browsers don't show a cached copy.
 On wider screens, the heading and "View All Services" share a row. On
@@ -628,6 +628,7 @@ Earlier entries describe the site at the time. See the [current decisions](PROJE
 
 | Date | Change |
 | --- | --- |
+| 2026-12-17 | **Salon photos on the Skin Care and Massage cards too.** An ultrasonic facial and a neck and shoulder massage replace the last two generated images, cropped to 900 × 780 under new file names. |
 | 2026-12-17 | **About: "Our story" aligned under the founder.** It moved from the centred narrow container to the full container, so on desktop its left edge matches the founder text and the cards below; line length is unchanged. |
 | 2026-12-17 | **Salon photos on three home service cards.** Hair Services (Alinah's layered auburn hair), Nail Care (Mariquita's pink almond set) and Brows & Lashes (the "after" half of a supplied brow before-and-after) replace the generated images, cropped to 900 × 780 under new file names. |
 | 2026-12-17 | **Destiny, Mariquita and Charles portfolios.** Six photos each from the dev, labelled by specialist. Work sections now also show for specialists without services (Destiny), with "Contact Us" instead of "Book with". |

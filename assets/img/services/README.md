@@ -1,18 +1,18 @@
 # Home service images
 
-Since 2026-12-17 three of the five cards use real salon photos supplied by
-the dev, cropped to the same 900 × 780 WebP (the card shows the middle 4:3
-of it):
+Since 2026-12-17 all five cards use real salon photos supplied by the dev,
+cropped to the same 900 × 780 WebP (the card shows the middle 4:3 of it):
 
 | File | Source |
 | --- | --- |
+| `skin-ultrasonic-facial.webp` | Facial with an ultrasonic skin scrubber, gloved esthetician |
 | `hair-layered-auburn.webp` | “Alina2”: Alinah’s layered auburn hair with copper highlights (also her first work photo) |
 | `nails-pink-almond.webp` | “Marq2”: Mariquita’s pink almond nails with a flower accent (also in her work photos; confirm it is her own work, see `../team/README.md`) |
 | `brows-shaped.webp` | The supplied brow before-and-after; only the “after” half is used, as a split picture reads poorly at card size |
+| `massage-neck-shoulder.webp` | Knuckles at the neck and shoulder (also Olga’s fourth work photo) |
 
-`skin-care.webp` and `massage.webp` are still the AI-generated images
-described below; the AI rows for hair, nails and brows are kept as history
-(those files were removed).
+The AI-generated originals described below were all removed; their rows
+are kept as history.
 
 Originally: five AI-generated editorial photographs for the home-page service row. They
 were generated with OpenAI's built-in image generation tool on 2026-11-11,

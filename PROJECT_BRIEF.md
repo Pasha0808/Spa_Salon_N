@@ -37,7 +37,7 @@ agents are in [AGENTS.md](AGENTS.md).
 | Look | **Soft "botanical calm" style with crisp details** (§4). The hard-edged Craft-style version was tried and rejected |
 | Colour | **Warm khaki and olive green** inspired by the owner's 2026-11-11 reference image, with cream backgrounds and tiny orange accents |
 | Hero | Full-screen HD background video using the latest 2026-12-07 review clip. Launch approval and usage rights are pending |
-| Home page | Video hero → thin facts strip → **five wide photographic service cards** (Hair, Nail Care and Brows & Lashes use salon photos; Skin Care and Massage are still generated) → gallery of **eight salon photos** ("Fresh from the chair") → one slim row of reviews in italic serif, no boxes (gallery, reviews and products share one background) → product strip → **khaki “Give the Gift of Self Care” band** |
+| Home page | Video hero → thin facts strip → **five wide photographic service cards** (all salon photos since 2026-12-17) → gallery of **eight salon photos** ("Fresh from the chair") → one slim row of reviews in italic serif, no boxes (gallery, reviews and products share one background) → product strip → **khaki “Give the Gift of Self Care” band** |
 | Header | **No phone number in the menu bar.** Phone is in the footer and on the Contact and Booking pages |
 | Languages | **English only.** The EN / ES switch was removed on 2026-11-11. The Spanish text is kept in the code, switched off (`languageSwitch` in `js/config.js`) |
 | Locations | **One: Pikesville.** Canton is closed. No "two locations" wording anywhere |
@@ -62,7 +62,16 @@ the order they happened.
 
 “Dev” means the developer and “owner” means the salon owner.
 
-### 2026-12-17 (update 9, newest): About page alignment
+### 2026-12-17 (update 10, newest): Skin Care and Massage card photos
+
+- In "Our services · Everything you need, all in one place", replace the
+  Skin Care and Massage images with two supplied photos. Done: an
+  ultrasonic facial and a knuckle massage at the neck and shoulder (the
+  same photo as Olga's fourth work photo), cropped to 900 × 780 like the
+  other cards. All five cards now show salon photos; the generated images
+  were removed.
+
+### 2026-12-17 (update 9): About page alignment
 
 - "Align all that section under the founder; at the moment it's a bit to
   the right." Done: "Our story" (heading, three paragraphs and Explore Our
