@@ -104,7 +104,15 @@ const REAL_SPECIALISTS = [
         item("Henna Tattoos", "$18 & up", "", "", "Tatuajes de henna")
       ], "Henna tattoos", "Tatuajes de henna")
     ],
-    work: []
+    instagram: "https://www.instagram.com/alinahnusrat?avpt=aTJ4ZTZ0cjRuOW15",
+    work: [
+      { img: "assets/img/team/work/alinah-2.webp", label: "Soft chestnut highlights on long, layered hair" },
+      { img: "assets/img/team/work/alinah-3.webp", label: "Braided updo with sculpted curls and a loose tendril" },
+      { img: "assets/img/team/work/alinah-6.webp", label: "Straight blonde hair with a smooth, rounded cut" },
+      { img: "assets/img/team/work/alinah-4.webp", label: "Dark roots blending into vivid red ends" },
+      { img: "assets/img/team/work/alinah-1.webp", label: "Intricate floral henna on two hands and wrists" },
+      { img: "assets/img/team/work/alinah-5.webp", label: "Glossy cherry red hair with deep burgundy roots" }
+    ]
   },
   {
     slug: "charles",

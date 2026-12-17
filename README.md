@@ -71,11 +71,15 @@ checks on pushes to `main` and on pull requests.
 index.html                Home
 services.html             The 12 services + cancellation policy
 threading.html … slimming-treatments.html   One page per service (12)
-about.html                About Us (story + The Founder at #founder)
+about.html                About Us (The Founder at #founder, then the story)
 specialists.html        Our Specialists (everyone, with links to book)
 specialist.html         One template for every specialist: ?p=<slug>
 careers.html              Careers (with enquiry form)
-gift-certificates.html    Gift Certificates (out of the menu; linked by the facts strip and footer)
+gift-certificates.html    Gift Certificates (linked by the facts strip and footer)
+specials.html             Current offer and contact link
+login.html                Staff sign-in and specials editor
+js/specials.js            Public display, sign-in, upload and publishing
+supabase/specials.sql     Database and Storage policies
 contact.html              Contact Us (details, form, map, FAQ)
 booking.html              Book a Visit (booking request form + cancellation policy)
 
@@ -118,10 +122,10 @@ Every page has the same skeleton:
 <div id="neha-header"></div>
 <main id="main"> … </main>
 <div id="neha-footer"></div>
-<script src="js/config.js?v=14"></script>
-<script src="js/specialists.js?v=6"></script>
+<script src="js/config.js?v=15"></script>
+<script src="js/specialists.js?v=7"></script>
 <script src="js/i18n.js?v=8"></script>
-<script src="js/site.js?v=18"></script>
+<script src="js/site.js?v=19"></script>
 <script src="js/main.js?v=6"></script>
 ```
 
@@ -130,7 +134,7 @@ the gift band + footer. So the **menu and footer are edited in
 one place**, `js/site.js`.
 
 - `class="header-over-hero"` makes the header start transparent over the
-  dark page heading and turn solid white on scroll. Every page uses it.
+  dark page heading and turn solid white on scroll. Specials and Login use a solid header.
 - `data-no-cta` on `<body>` leaves out the "Give the Gift of Self Care"
   band above the footer (used on `booking.html` and `gift-certificates.html`).
 - The `?v=N` on CSS and JS addresses is a cache-buster. **Raise it on every
@@ -184,8 +188,8 @@ Put these attributes in a page and `js/site.js` fills them:
 ### Menus
 
 - Items: Home, Services (submenu of the 12 services), Our Specialists,
-  About Us (submenu: The Founder, Careers), Contact Us, and the Book Now
-  button. Gallery and Gift Certificates are not in the menu.
+  About Us (submenu: The Founder, Careers), Contact Us, Buy Gift Card and the Book Now
+  button. Buy Gift Card opens the configured shop.
 - The header was enlarged by 25% on 2026-11-11 (logo 62 px, menu text
   0.98 rem, header 104 px tall), and its container is wider (1400 px).
 - Desktop: "Services" and "About Us" are normal links. Their submenus open
@@ -238,7 +242,7 @@ the product strip.
 The gallery, reviews and product strip all carry `section-mist`, so the
 three share one background. The "Give the Gift of Self Care" band
 (`.gift-band` + `.gift-banner`, generated in `js/site.js`) sits above the
-footer on every page except Booking and the Gift Certificates page itself.
+footer on every page except Booking, Gift Certificates, Specials and Staff Login.
 The bottom footer links to the policy on `services.html#cancellation-policy`.
 
 The five "Our services" cards come from `homeServiceHighlights` in
@@ -270,10 +274,10 @@ an `img` shows the picture; without one it shows the brand name.
 | `locations` | One entry (Pikesville): address, phone, map address, hours. The first entry is used everywhere |
 | `locations[0].spaHours` | Spa-only hours shown on Contact; every entry is by appointment only |
 | `formEndpoint` | Where forms are sent. Empty = open the visitor's email app (see §5) |
-| `giftCardUrl` | The "Choose a Design" button on the gift certificates page |
+| `giftCardUrl` | Gift banner, menu and gift certificates shop links |
 | `cancellationPolicy` | Shared policy headings and terms rendered on Services and Booking |
 | `socials` | Footer and Contact page links. An empty `url` hides that network |
-| `announcement` | Text of the top bar. `""` hides the bar |
+| `announcement` | Specials link in the top bar. `newClientOffer` controls the home hero discount |
 | `services` | **The complete service list.** `slug` is the page's file name without `.html`; `tag` and `blurb` feed the Services page and shared UI |
 | `homeServiceHighlights` | The five photo-led home cards: destination service, image, alt text, name and short description in both languages |
 | `products` | Brands in the home page strip: `name`, `kind`, optional `img` |
@@ -412,11 +416,32 @@ LocalBusiness data (as Elite has), and redirect the old site's addresses
 
 ## 11. How-to recipes
 
+### Staff specials editor
+
+1. Run [supabase/specials.sql](supabase/specials.sql) once in the salon
+   project's SQL editor. It enables row-level security on the public
+   special and editor list and creates the flyer and configuration buckets.
+2. Place only the browser publishable key (prefix `sb_publishable_`) in
+   `site-config/publishable.txt` in Supabase Storage. This file is public.
+   Keep all private credentials out of Storage, the site and version control.
+3. Create the staff account in Supabase Authentication. Copy its user UUID
+   into `public.specials_editors.user_id` in the Table Editor. Removing the
+   row revokes publishing rights. The site provides no public signup.
+4. Set `specialsUrl` in `js/config.js` to the HTTPS project origin without
+   a trailing slash, restrict the Supabase CSP host to that origin on every
+   page, and bump the config version. With an empty URL the public page
+   shows `initialSpecial` and the login page offers a local preview only.
+5. Staff use the footer login to edit both text areas, choose an optional
+   replacement image, describe it and publish. Changes take effect on the
+   next public page load. Each upload uses a new filename. The record changes
+   only after upload succeeds and the old revision still matches. Older
+   files remain in Storage for manual cleanup by the project owner.
+
 **Add a specialist:** add a block to `REAL_SPECIALISTS` in
 `js/specialists.js`, following the example in that file's header: `slug`,
 `name`, `title`, `bio`, `photo` (about 800 × 1000 px, in `assets/img/team/`),
 their `services` with their own `items` (name, price, time, note) and their
-`work` photos (square, in `assets/img/team/work/`). No new page is needed.
+`work` photos (4:5 thumbnails with full-size links, in `assets/img/team/work/`). No new page is needed.
 Then raise `specialists.js?v=` in every page.
 
 **Change someone's prices, or remove them:** edit or delete their block in
@@ -477,7 +502,7 @@ H.264; AV1 does not play everywhere in Safari.
 
 Not carried over (available to port): the contact-form Cloudflare Worker
 (`src/worker.js`), the EN/ES/DE translation system (`js/i18n.js`), the
-Desktop/Mobile view toggle, and the Supabase portal (not relevant here).
+Desktop/Mobile view toggle, and the dental portal.
 
 ---
 
@@ -485,6 +510,7 @@ Desktop/Mobile view toggle, and the Supabase portal (not relevant here).
 
 | Date | Change |
 | --- | --- |
+| 2026-12-17 | Added the specials page, holiday flyer and Supabase staff editor with preview. Moved the 15% offer under the hero buttons, linked the shop from navigation, updated the cancellation policy, added Alinah’s portfolio and Instagram, and moved the founder above the text-only story. |
 | 2026-12-08 | **Tightened the homepage services section.** Aligned the single-line heading with "View All Services" on wider screens and shortened the section by about 20% with tighter spacing and shallower card photos. |
 | 2026-12-08 | **Simplified the homepage hero and navigation.** Removed the three callouts under the hero buttons and the persistent Home underline. Desktop homepage navigation underlines draw from left to right on hover and keyboard focus. |
 | 2026-12-07 | **Restored contrast and detail to the hero.** Applied a light color and sharpening pass to the video and poster. Replaced the olive overlay with neutral gradients behind the text. The loop weighs 5.00 MB. |

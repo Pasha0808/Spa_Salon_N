@@ -99,7 +99,7 @@
 
   const announcementText = I.language === "es" ? (C.announcementEs || t(C.announcement)) : C.announcement;
   const announcement = announcementText
-    ? `<div class="announce"><p>${esc(announcementText)} · <a href="booking.html">${esc(t("Book today"))}</a></p></div>`
+    ? `<div class="announce"><p><a href="specials.html">${esc(announcementText)} <span aria-hidden="true">→</span></a></p></div>`
     : "";
 
   /* A menu item with a submenu. The label is a normal link. On wide screens
@@ -138,6 +138,7 @@
         ${navGroup("about.html", t("About Us"), "sub-about",
           `<a href="about.html#founder">${esc(t("The Founder"))}</a><a href="careers.html">${esc(t("Careers"))}</a>`)}
         <a href="contact.html">${esc(t("Contact Us"))}</a>
+        <a data-gift-shop href="gift-certificates.html">Buy Gift Card</a>
         <a class="nav-book" href="booking.html">${esc(t("Book Now"))}</a>
       </nav>
       <div class="header-actions">
@@ -204,7 +205,7 @@
     </div>
     <div class="container footer-bottom">
       <span>© ${new Date().getFullYear()} ${esc(C.name)}. ${esc(t("All rights reserved."))}</span>
-      <span class="footer-bottom-meta"><a href="services.html#cancellation-policy">${esc(t("Cancellation Policy"))}</a><span aria-hidden="true">·</span><span>${esc(t("It's all about feeling beautiful."))}</span></span>
+      <span class="footer-bottom-meta"><a href="login.html">Staff login</a><span aria-hidden="true">·</span><a href="services.html#cancellation-policy">${esc(t("Cancellation Policy"))}</a><span aria-hidden="true">·</span><span>${esc(t("It's all about feeling beautiful."))}</span></span>
     </div>
   </footer>`;
 
@@ -219,6 +220,7 @@
 
   const each = (selector, fn) => document.querySelectorAll(selector).forEach(fn);
 
+  each("[data-new-client-offer]", el => { el.textContent = C.newClientOffer; });
   each("[data-phone]", a => { a.href = main.phoneHref; a.textContent = main.phone; });
   each("[data-email]", a => { a.href = "mailto:" + C.email; a.textContent = C.email; });
   each("[data-address]", el => { el.innerHTML = `${esc(main.addressLine1)}<br>${esc(main.addressLine2)}`; });
@@ -396,7 +398,7 @@
     each("[data-pro-name]", el => { el.textContent = proText(p, "name"); });
     each("[data-pro-title]", el => { el.textContent = proText(p, "title"); });
     const work = p.work && p.work.length
-      ? p.work.map(w => `<img class="work-photo" src="${esc(w.img)}" alt="${esc(w.label || (I.language === "es" ? `Trabajo de ${proText(p, "name")}` : `Work by ${p.name}`))}" loading="lazy">`).join("")
+      ? p.work.map(w => `<a href="${esc(w.img)}" data-enlarge><img class="work-photo" src="${esc(w.img)}" alt="${esc(w.label || (I.language === "es" ? `Trabajo de ${proText(p, "name")}` : `Work by ${p.name}`))}" loading="lazy"></a>`).join("")
       : ["", " tone-sage", " tone-deep", " tone-lime", "", " tone-sage"].map(tone =>
           `<div class="ph-photo work-photo${tone}" data-label="${esc(t("Work photo"))}"></div>`).join("");
     wrap.innerHTML = `
@@ -433,6 +435,24 @@
       </div>
     </section>` : ""}`;
   });
+
+  // Keep an ordinary link to the full image on browsers without modal dialogs.
+  if (window.HTMLDialogElement && document.querySelector("[data-enlarge]")) {
+    const viewer = document.createElement("dialog");
+    viewer.className = "image-viewer";
+    viewer.setAttribute("aria-label", "Enlarged image");
+    viewer.innerHTML = '<button type="button" aria-label="Close image">×</button><img alt="">';
+    document.body.append(viewer);
+    const image = viewer.querySelector("img");
+    each("[data-enlarge]", link => link.addEventListener("click", event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      image.src = link.href;
+      image.alt = link.querySelector("img").alt;
+      viewer.showModal();
+    }));
+    viewer.addEventListener("click", () => viewer.close());
+  }
 
   // Product strip: the list is repeated so the strip is always wider than
   // the screen, then doubled so it can loop without a gap.

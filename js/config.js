@@ -52,33 +52,34 @@ window.NEHA_CONFIG = {
   // Their existing online gift card shop (design, preview, send or print).
   giftCardUrl: "https://www.nehathreading.com/gift-cards", // TODO: this address changes when the new site replaces the old one
 
-  // Owner-supplied cancellation policy, normalized on 2026-11-11. The
-  // source mixed 24- and 48-hour cancellation cutoffs; 24 hours is used
-  // consistently because the detailed source terms define both sides of
-  // that cutoff (account credit at 24+ hours, 50% charge under 24 hours).
+  // Supabase project origin for specials. The public key is loaded at runtime.
+  specialsUrl: "",
+  initialSpecial: {
+    heading: "Our current specials and offers",
+    message: "Have a question? We’d love to hear from you.",
+    description: "Holiday specials. Winter herbs aromatherapy massage, 60 minutes, $99. Head to toes CBD relaxation massage, 75 minutes, $149. Chocolate mint glowing facial, 60 minutes, $99. Dermaplaning 24-carat gold facial, 75 minutes, $149. Juniper wrap Vichy shower, 60 minutes, $99.",
+    image: "assets/img/holiday-specials.webp"
+  },
+
   cancellationPolicy: {
     eyebrow: "Before your visit",
-    title: "Cancellation & appointment policy",
-    intro: "We reserve time especially for you. These terms keep deposits, changes and late arrivals clear before your appointment is confirmed.",
+    title: "Cancellation policy",
+    intro: "All cancellation fees are based on the scheduled service price.",
     items: [
       {
-        title: "Deposits & confirmation",
-        body: "A $15 deposit is required for each service and is applied to your service total. Payment information and the deposit are due within 48 hours after the salon requests them, or before the appointment if it is sooner. Otherwise, the unconfirmed reservation will be released."
+        title: "Two or more calendar days before",
+        body: "Cancellations are free of charge."
       },
       {
-        title: "Cancellations & rescheduling",
-        body: "Please give at least 24 hours’ notice. With 24 hours’ notice or more, there is no cancellation fee and your deposit remains on your salon account as credit. With less than 24 hours’ notice, 50% of the service cost will be charged; the deposit is applied toward that charge."
+        title: "The calendar day before",
+        body: "A 50% cancellation fee applies."
       },
       {
-        title: "Late arrivals & no-shows",
-        body: "For spa services, please arrive 10–15 minutes early for paperwork and changing. A late arrival may shorten the service. Arrivals more than 20 minutes late are treated as a no-show and charged the full service price."
-      },
-      {
-        title: "Repeated changes",
-        body: "After three or more cancellations or rescheduling requests, future appointments require non-refundable prepayment of the full service cost plus 20% gratuity."
+        title: "Same day or no-show",
+        body: "Cancellations on the day of the appointment and no-shows incur a 100% charge."
       }
     ],
-    contact: "To cancel or reschedule, call or text your service provider, or call the salon."
+    contact: "To cancel or reschedule, please call the salon at"
   },
 
   // Shown in the footer and on the Contact page, in this order.
@@ -94,8 +95,8 @@ window.NEHA_CONFIG = {
   specialistsLabel: "Our Specialists",
   specialistsLabelEs: "Nuestros especialistas",
 
-  announcement: "New clients enjoy 15% off their first visit", // confirmed 2026-11-08; "" hides the bar
-  announcementEs: "Los clientes nuevos reciben un 15 % de descuento en su primera visita",
+  announcement: "Check out our current specials",
+  newClientOffer: "New clients enjoy 15% off their first visit",
 
   // The complete service list. Each service has its own page, <slug>.html.
   // This list feeds the Services menu and page, booking form, footer and

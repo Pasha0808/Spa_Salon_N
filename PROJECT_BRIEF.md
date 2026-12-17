@@ -38,20 +38,34 @@ agents are in [AGENTS.md](AGENTS.md).
 | Header | **No phone number in the menu bar.** Phone is in the footer and on the Contact and Booking pages |
 | Languages | **English only.** The EN / ES switch was removed on 2026-11-11. The Spanish text is kept in the code, switched off (`languageSwitch` in `js/config.js`) |
 | Locations | **One: Pikesville.** Canton is closed. No "two locations" wording anywhere |
-| Menu | **Home** · Services ▾ · **Our Specialists** · About Us ▾ (The Founder, Careers) · Contact Us · **Book Now**. The menu and logo are 25% larger than before. Gallery and Gift Certificates are not menu items |
+| Menu | **Home** · Services ▾ · **Our Specialists** · About Us ▾ (The Founder, Careers) · Contact Us · Buy Gift Card · **Book Now**. The gift link opens the existing shop. |
 | Services | 12 services, each with **its own page**. A service page describes the service and lists **the specialists who offer it** |
 | Prices | **Per specialist, not one salon price list.** Prices appear **only on a specialist's own page** (prices at the top, work photos below). **Service pages show no prices**, so nobody is picked for being cheapest |
 | Booking | **Email request form** on its own page, with service tick boxes and a **specialist dropdown**. The salon does not want an integrated booking service |
-| Cancellation policy | **24 hours’ notice.** Full policy appears on Services and Booking; the footer links to it. The original 24/48-hour contradiction was normalized on 2026-11-11 |
+| Cancellation policy | Free two or more calendar days before, 50% the previous calendar day, 100% same day or no-show. See Services and Booking. |
 | Old website | nehathreading.com is for **facts and prices only. No design inspiration**: the owner dislikes it |
-| New-client offer | "New clients enjoy 15% off their first visit" stays |
-| Tech | Static HTML/CSS/JS on GitHub Pages, following the Elite Dental Lab site |
+| New-client offer | First-visit offer below the home hero buttons. The announcement opens Specials. |
+| Tech | Static HTML/CSS/JS on GitHub Pages with Supabase for specials |
 
 ---
 
 ## 2. Request log
 
 Newest first. "Dev" is the developer; "owner" is the salon owner.
+
+### 2026-12-17: specials, staff access and salon updates
+
+- Move the 15% first-visit offer below the booking and services buttons.
+  Use the announcement for a dedicated specials page with the supplied
+  holiday flyer, editable heading and message, and a contact link.
+- Add a staff login using Supabase, with image upload, automatic fitting
+  and preview. The public page uses the supplied flyer during setup.
+- Add Buy Gift Card to desktop and mobile navigation using the salon’s
+  existing shop. The old site will close at launch, so confirm a new
+  checkout destination before switching domains.
+- Replace the old policy with the calendar-day terms supplied in the photo.
+- Add the six supplied photos and @alinahnusrat to Alinah’s profile.
+  Show Neha Gupta first on About, followed by the story without a spa photo.
 
 ### 2026-12-08: tighten the homepage services section
 
@@ -508,18 +522,20 @@ the old site's addresses where possible, which helps with redirects at launch.
 | Page | File | Notes |
 | --- | --- | --- |
 | Home | `index.html` | Video hero · facts strip · five photographic service cards · gallery · slim reviews · product strip · khaki gift band |
-| Services | `services.html` | The 12 services with a one-line description each, followed by the cancellation and appointment policy |
+| Services | `services.html` | The 12 services with a one-line description each, followed by the cancellation policy |
 | 12 service pages | `threading.html`, `hair-styling.html`, `facials.html`, `massages.html`, `nail-care.html`, `vichy-shower.html`, `spa-treatments.html`, `spa-parties.html`, `waxing.html`, `other-services.html`, `microblading.html`, `slimming-treatments.html` | A description, then **"Choose your specialist"**: everyone who offers the service, with their role, a link to their page and a booking link. **No prices here.** Spa Parties has no specialists and invites a request instead |
-| About Us | `about.html` | The spa's story, then **The Founder** (`about.html#founder`) |
+| About Us | `about.html` | The Founder, then the text-only spa story |
 | Our Specialists | `specialists.html` | Every specialist: portrait, role, short description, their services, **Prices & Work** and **Book with …** |
 | A specialist's page | `specialist.html?p=<slug>` | One template for everyone. **Top: their services and prices. Bottom: photos of their work.** Arriving from a service page (`&service=<slug>`) lists that service first |
 | Careers | `careers.html` | Short text and an enquiry form |
-| Gift Certificates | `gift-certificates.html` | Linked from the facts strip and footer but not the menu; its khaki banner links to the existing online shop |
+| Gift Certificates | `gift-certificates.html` | Linked from the facts strip and footer. The menu opens the shop directly. |
+| Specials | `specials.html` | Current flyer, introduction and contact link |
+| Staff login | `login.html` | Supabase editor reached via the footer |
 | Contact Us | `contact.html` | Address, phone, email, hours, social links, message form, map, FAQ |
-| Book a Visit | `booking.html` | The booking request form plus the cancellation and appointment policy. `booking.html?service=massages&pro=<slug>` ticks the service and selects the specialist |
+| Book a Visit | `booking.html` | The booking request form plus the cancellation policy. `booking.html?service=massages&pro=<slug>` ticks the service and selects the specialist |
 
 Menu: **Home** · **Services** (submenu: the 12 services) · **Our Specialists** ·
-**About Us** (submenu: The Founder, Careers) · **Contact Us** · **Book Now**
+**About Us** (submenu: The Founder, Careers) · **Contact Us** · **Buy Gift Card** · **Book Now**
 button. The gallery is a section on the home page, with no menu item. There is no phone number
 in the menu bar (dev request, 2026-11-10).
 
@@ -636,15 +652,9 @@ treatment rooms for facials, massages and body treatments. Highlights:
 Vichy showers and Ayurvedic face and body treatments. Old-site tagline:
 "It's all about feeling beautiful."
 
-**Guest and cancellation policy supplied and normalized 2026-11-11:** a
-$15 deposit per service is applied to the service total. It is due within
-48 hours after the salon requests it, or before the appointment when sooner.
-Cancellations and rescheduling use one 24-hour cutoff: with 24+ hours’
-notice there is no fee and the deposit stays as salon credit; under 24 hours
-costs 50%, with the deposit applied toward the charge. Spa guests should
-arrive 10–15 minutes early. Arrivals over 20 minutes late and no-shows are
-charged in full. After three or more cancellations/rescheduling requests,
-future appointments require non-refundable full prepayment plus 20% gratuity.
+**Cancellation policy supplied 2026-12-17.** Cancellations at least two
+calendar days ahead are free. The previous calendar day costs 50% and
+same-day cancellations and no-shows cost 100% of the scheduled service price.
 
 **Products the salon carries:**
 - **Bioelements** (skin care): professional formulas since 1991
@@ -662,7 +672,7 @@ but their services and prices are still pending. Prices live only in
 **Reviews on the site** (from the old site): Erin L., Nancy S., Kabir B.
 (who praises a threader named Sara), Cynthia B.
 
-**Other old-site sections not yet used:** Spa Packages, Specials, Products
+**Other old-site sections not yet used:** Spa Packages, Products
 (full brand descriptions), Gallery, Testimonials, Newsletter signup.
 
 ---
@@ -677,7 +687,7 @@ Waiting on the dev or the owner:
 | **Confirm the updated service descriptions and category names** derived from the owner-supplied menus | All 12 service pages now have substantive copy; prices remain on specialist profiles only |
 | ~~Product pictures~~ | ✅ Supplied by the dev on 2026-11-10 and in the strip |
 | **Approve the supplied hero video and confirm usage rights** | The latest 2026-12-07 review clip runs 15.3 seconds and weighs 5.00 MB |
-| Work/portfolio photos for every specialist | All specialist portraits are now supplied; work galleries remain placeholders |
+| Remaining portfolio photos | Alinah has six photos. Other work galleries await material. |
 | **Confirm rights and attribution for the eight supplied gallery images**, and confirm any pictured interiors are actually appropriate for the salon | Required before public launch; source-to-output mapping is in `assets/img/gallery/README.md` |
 | **Destiny and Rosemary:** services and price lists | Their roles are confirmed, but their cards say “Services and prices to follow” and remain unbookable |
 | ~~Pinal, Sandy and Sara threading/waxing prices~~ | ✅ The dev confirmed on 2026-12-02 that Pinal, Sandy, Sara and Sushma share the menu in `Services.docx` |
@@ -685,7 +695,7 @@ Waiting on the dev or the owner:
 | Optional short biographies and Instagram links for the real team | Current bios are concise factual summaries of each supplied menu; no social handles were invented |
 | **Careers wording**: which roles, how to apply | `careers.html` |
 | **How many years** Neha has been in Baltimore (the old site's "over 18" is out of date; a client review says 19 as a customer) | `about.html` |
-| **Gift certificates:** confirm whether the old online shop remains the long-term destination when the new site replaces the old domain | The page stays out of the menu; the new home banner links to the current shop |
+| **Gift certificates:** confirm whether the old online shop remains the long-term destination when the new site replaces the old domain | Buy Gift Card links to the existing checkout during review. |
 | **Where form emails should go** and a server to send them (`formEndpoint`). The prototype opens the visitor's email app, which is unreliable for visitors without one configured | Booking, contact and careers forms |
 | **Confirm the threading FAQ claims** about discomfort and how long results last. They are not identified as owner-supplied or old-site facts | `contact.html` |
 | ~~Strengthen the keyboard focus indicator~~ | ✅ Replaced with a dual light/dark focus ring on 2026-11-11 |
@@ -702,7 +712,7 @@ outlined in orange.
 Suggestions to raise with the owner; none are built.
 
 - A **Products page** using the brand descriptions from the old site.
-- **Spa Packages** and **Specials** pages (the old site has both).
+- A **Spa Packages** page.
 - A real **Gallery page** once photos arrive; the home page then shows a few.
 - A **newsletter signup** (the old site has one).
 - Re-enable Spanish after the new English-only sections and specialist menus

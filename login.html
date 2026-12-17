@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<!-- Prototype for client review: keep search engines out until launch. -->
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src https://www.google.com https://maps.google.com; img-src 'self' blob: data: https://*.supabase.co; media-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://cloudflareinsights.com https://*.supabase.co">
+<title>Staff Login — Neha Salon &amp; Spa</title>
+<meta name="description" content="Staff access to update the salon’s current specials.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Neha Salon &amp; Spa">
+<meta property="og:title" content="Staff Login — Neha Salon &amp; Spa">
+<meta property="og:description" content="Staff access to update the salon’s current specials.">
+<meta property="og:image" content="assets/img/hero-poster.jpg">
+<meta name="theme-color" content="#626548">
+<link rel="icon" type="image/svg+xml" href="assets/img/neha-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Jost:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css?v=27">
+</head>
+<body data-no-cta>
+<div id="neha-header"></div>
+
+<main id="main" class="login-page">
+  <div class="container">
+    <form id="staff-login" class="request-form" method="post">
+      <h1>Staff login</h1>
+      <p>Sign in to update the specials page.</p>
+      <label>Email address<input type="email" autocomplete="username" required></label>
+      <label>Password<input type="password" autocomplete="current-password" required></label>
+      <button class="btn btn-ink" type="submit" disabled>Sign in</button>
+      <div id="login-status" role="status"></div>
+      <button type="button" class="text-link" id="try-preview" hidden>Try the editor preview</button>
+    </form>
+    <section id="editor" hidden aria-labelledby="editor-heading">
+      <div class="editor-title">
+        <h1 id="editor-heading" tabindex="-1">Edit specials</h1>
+        <button class="text-link" id="sign-out" type="button">Sign out</button>
+      </div>
+      <div class="editor-layout">
+        <form class="request-form" id="edit-special">
+          <label>Heading<input name="heading" type="text" maxlength="120" required></label>
+          <label>Replace flyer<input name="flyer" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="file-hint"></label>
+          <p class="form-small" id="file-hint">Choose a JPG, PNG or WebP up to 6 MB. The whole image will fit.</p>
+          <label>Image description<textarea name="description" maxlength="1500" rows="4" required></textarea></label>
+          <label>Message below the flyer<textarea name="message" maxlength="500" rows="3" required></textarea></label>
+          <button class="btn btn-ink" type="submit">Publish changes</button>
+          <div id="editor-status" role="status"></div>
+          <a href="specials.html" target="_blank" rel="noopener">View public page ↗</a>
+        </form>
+        <section class="specials-sheet" aria-label="Preview">
+          <h2 id="special-heading"></h2>
+          <img id="special-image" alt="">
+          <p id="special-note"></p>
+          <span class="text-link">Contact us →</span>
+        </section>
+      </div>
+    </section>
+  </div>
+</main>
+
+<div id="neha-footer"></div>
+
+<script src="js/config.js?v=15"></script>
+<script src="js/specialists.js?v=7"></script>
+<script src="js/i18n.js?v=8"></script>
+<script src="js/site.js?v=19"></script>
+<script src="js/main.js?v=6"></script>
+<script src="js/specials.js?v=1"></script>
+</body>
+</html>
