@@ -397,7 +397,10 @@ h1 em, h2 em { font-style: italic; color: inherit; }
 .center-cta { text-align: center; margin-top: 48px; }
 
 /* Home page: wide, photo-led service row from the owner's khaki reference. */
-.services-showcase { padding: 28px 0 30px; background: var(--cream); }
+/* Bottom padding halved (30 → 15 px) with the gallery's top padding, so the
+   space between the service cards and "@nehathreading" is half what it was
+   (130 → 65 px; dev request, 2026-12-17) */
+.services-showcase { padding: 28px 0 15px; background: var(--cream); }
 .services-showcase-head {
   display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center;
   gap: 4px 20px; margin-bottom: 18px;
@@ -554,6 +557,7 @@ h1 em, h2 em { font-style: italic; color: inherit; }
 .review blockquote { margin-top: 12px; color: var(--ink-soft); }
 
 /* ---------- Gallery ---------- */
+#gallery { padding-top: 50px; } /* half the usual section top; see .services-showcase */
 #gallery > .container { max-width: none; padding-inline: 0; }
 #gallery .section-head { padding-inline: 28px; }
 /* Square corners and half the old gap (10 → 5 px, phones 8 → 4 px); the photos
@@ -979,6 +983,7 @@ body:has(.image-viewer[open]) { overflow: hidden; }
 }
 
 @media (max-width: 860px) {
+  #gallery { padding-top: 38px; } /* half of 76px, see .services-showcase */
   .services-showcase-head h2 { font-size: clamp(1.4rem, 3.7vw, 1.9rem); }
   .section { padding: 76px 0; }
   .products-section { padding: 36px 0 32px; }
@@ -1029,7 +1034,7 @@ body:has(.image-viewer[open]) { overflow: hidden; }
   .reviews-slim .review { flex: 0 0 82%; scroll-snap-align: center; padding: 4px 20px; }
   .reviews-slim .review:nth-child(odd) { border-left: 1px solid var(--line); }
   .reviews-slim .review:first-child { border-left: 0; }
-  .services-showcase { padding: 24px 0 26px; }
+  .services-showcase { padding: 24px 0 13px; }
   .services-showcase-head { grid-template-columns: minmax(0, 1fr); margin-bottom: 16px; }
   .services-showcase-head h2 { font-size: clamp(1.4rem, 5.8vw, 1.9rem); }
   .services-showcase-head .btn { margin-top: 6px; }

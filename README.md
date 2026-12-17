@@ -629,6 +629,7 @@ Earlier entries describe the site at the time. See the [current decisions](PROJE
 
 | Date | Change |
 | --- | --- |
+| 2026-12-17 | **Less space between Our services and the gallery.** The gap from the service cards to "@nehathreading" is halved (130 → 65 px desktop, 102 → 51 px phones): `.services-showcase` bottom padding 30 → 15 px and `#gallery` top padding 100 → 50 px (76 → 38 px at 860 px and below). |
 | 2026-12-17 | **Fresh from the chair: square corners, half the gap.** Gallery photos lost their rounded corners; gaps went from 10 to 5 px (8 to 4 px on phones) and the photos grew to fill the space, keeping the section's height. |
 | 2026-12-17 | **Salon photos on the Skin Care and Massage cards too.** An ultrasonic facial and a neck and shoulder massage replace the last two generated images, cropped to 900 × 780 under new file names. |
 | 2026-12-17 | **About: "Our story" aligned under the founder.** It moved from the centred narrow container to the full container, so on desktop its left edge matches the founder text and the cards below; line length is unchanged. |

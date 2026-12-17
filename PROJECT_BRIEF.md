@@ -62,7 +62,15 @@ the order they happened.
 
 “Dev” means the developer and “owner” means the salon owner.
 
-### 2026-12-17 (update 11, newest): square gallery photos, tighter gaps
+### 2026-12-17 (update 12, newest): less space above the gallery
+
+- "Above @nehathreading and below Our services is a bit of unnecessary
+  empty space; reduce it by 50%." Done: the gap from the service cards to
+  "@nehathreading" is 65 px on desktop (was 130) and 51 px on phones (was
+  102); both the services' bottom padding and the gallery's top padding
+  were halved. The gallery's bottom padding is unchanged.
+
+### 2026-12-17 (update 11): square gallery photos, tighter gaps
 
 - In "@nehathreading · Fresh from the chair", no rounded corners on the
   photos, and reduce the space between them by 50% by making the photos
