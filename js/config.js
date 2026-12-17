@@ -128,10 +128,10 @@ window.NEHA_CONFIG = {
   // remains available through `services` above.
   homeServiceHighlights: [
     { name: "Skin Care", nameEs: "Cuidado de la piel", blurb: "Facials & treatments", blurbEs: "Faciales y tratamientos", href: "facials.html", img: "assets/img/services/skin-care.webp", alt: "Facial treatment with a mineral mask", altEs: "Tratamiento facial con mascarilla mineral" },
-    { name: "Hair Services", nameEs: "Servicios de cabello", blurb: "Cut, color & style", blurbEs: "Corte, color y peinado", href: "hair-styling.html", img: "assets/img/services/hair-services.webp", alt: "Finished dimensional brunette hairstyle", altEs: "Peinado castaño con ondas y dimensión" },
-    { name: "Nail Care", nameEs: "Cuidado de uñas", blurb: "Manicure & pedicure", blurbEs: "Manicura y pedicura", href: "nail-care.html", img: "assets/img/services/nail-care.webp", alt: "Neat neutral manicure", altEs: "Manicura neutra y cuidada" },
+    { name: "Hair Services", nameEs: "Servicios de cabello", blurb: "Cut, color & style", blurbEs: "Corte, color y peinado", href: "hair-styling.html", img: "assets/img/services/hair-layered-auburn.webp", alt: "Layered auburn hair with soft copper highlights", altEs: "Cabello en capas castaño cobrizo con reflejos suaves" },
+    { name: "Nail Care", nameEs: "Cuidado de uñas", blurb: "Manicure & pedicure", blurbEs: "Manicura y pedicura", href: "nail-care.html", img: "assets/img/services/nails-pink-almond.webp", alt: "Glossy pink almond nails with a painted flower accent", altEs: "Uñas almendradas rosa brillante con una flor pintada" },
     { name: "Massage", nameEs: "Masaje", blurb: "Therapy for body & mind", blurbEs: "Terapia para cuerpo y mente", href: "massages.html", img: "assets/img/services/massage.webp", alt: "Professional hot-stone massage", altEs: "Masaje profesional con piedras calientes" },
-    { name: "Brows & Lashes", nameEs: "Cejas y pestañas", blurb: "Threading, waxing & more", blurbEs: "Hilo, cera y más", href: "threading.html", img: "assets/img/services/brows-lashes.webp", alt: "Precisely shaped brow and defined lashes", altEs: "Ceja definida y pestañas cuidadas" }
+    { name: "Brows & Lashes", nameEs: "Cejas y pestañas", blurb: "Threading, waxing & more", blurbEs: "Hilo, cera y más", href: "threading.html", img: "assets/img/services/brows-shaped.webp", alt: "Full, freshly shaped and brushed brow", altEs: "Ceja tupida, recién perfilada y peinada" }
   ],
 
   // Home page product strip: the brands the salon carries (from

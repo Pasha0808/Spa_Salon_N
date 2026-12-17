@@ -59,6 +59,16 @@ agents are in [AGENTS.md](AGENTS.md).
 
 “Dev” means the developer and “owner” means the salon owner.
 
+### 2026-12-17 (newest): salon photos on the home service cards
+
+- In "Everything you need, all in one place", replace Hair Services with
+  "Alina2", Nail Care with "Marq2" and Brows with the supplied brow photo,
+  resized to fit. Done: all three are cropped to the existing 900 × 780
+  size so the cards keep their shape; Skin Care and Massage are unchanged.
+  The brow photo is a before-and-after; the card uses only the "after"
+  half because a split picture reads poorly at card size. The nail photo
+  is the pink almond set flagged below for a source check.
+
 ### 2026-12-17 (latest): Destiny, Mariquita and Charles portfolios
 
 - The dev sent 18 photos ("all images are labeled, add them to
