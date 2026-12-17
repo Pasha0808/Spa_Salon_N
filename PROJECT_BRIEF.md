@@ -59,7 +59,15 @@ agents are in [AGENTS.md](AGENTS.md).
 
 “Dev” means the developer and “owner” means the salon owner.
 
-### 2026-12-17 (newest): salon photos on the home service cards
+### 2026-12-17 (newest): About page alignment
+
+- "Align all that section under the founder; at the moment it's a bit to
+  the right." Done: "Our story" (heading, three paragraphs and Explore Our
+  Services) now starts on the same left edge as the founder text and the
+  cards below, at the same reading width as before. Tablets and phones
+  were already aligned.
+
+### 2026-12-17 (later): salon photos on the home service cards
 
 - In "Everything you need, all in one place", replace Hair Services with
   "Alina2", Nail Care with "Marq2" and Brows with the supplied brow photo,

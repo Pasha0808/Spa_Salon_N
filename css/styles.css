@@ -585,6 +585,9 @@ h1 em, h2 em { font-style: italic; color: inherit; }
 .prose p { margin-top: 16px; color: var(--ink-soft); }
 .prose h2 + p { margin-top: 20px; }
 .prose .btn, .prose .text-link { margin-top: 30px; }
+/* About "Our story": starts on the same left edge as the founder text above
+   (full container) at the old narrow-container reading width (dev, 2026-12-17) */
+.prose-aligned { max-width: 784px; }
 .signature { font-family: var(--serif); font-style: italic; font-size: 1.5rem; color: var(--forest) !important; }
 
 .card { background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); padding: 44px 42px; }

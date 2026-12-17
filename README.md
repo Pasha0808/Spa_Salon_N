@@ -260,7 +260,9 @@ The separate promotional flyer can include special prices.
   specialist without services still gets a work section when `work` has
   photos (Destiny does): their card shows "See Work" and "Contact Us", and
   their page ends with "Contact Us" instead of "Book with". Neha
-  Gupta appears in `about.html#founder` above the text-only story.
+  Gupta appears in `about.html#founder` above the text-only story, which
+  starts on the same left edge as her text (`.prose-aligned`: full
+  container, 784 px reading width).
 - Pinal, Sandy, Sara and Sushma use `SHARED_THREADING_PRICES` and
   `SHARED_WAXING_PRICES` from the supplied `Services.docx`. Changing either
   array affects all four. Keep specialist-specific items in their own groups.
@@ -626,6 +628,7 @@ Earlier entries describe the site at the time. See the [current decisions](PROJE
 
 | Date | Change |
 | --- | --- |
+| 2026-12-17 | **About: "Our story" aligned under the founder.** It moved from the centred narrow container to the full container, so on desktop its left edge matches the founder text and the cards below; line length is unchanged. |
 | 2026-12-17 | **Salon photos on three home service cards.** Hair Services (Alinah's layered auburn hair), Nail Care (Mariquita's pink almond set) and Brows & Lashes (the "after" half of a supplied brow before-and-after) replace the generated images, cropped to 900 × 780 under new file names. |
 | 2026-12-17 | **Destiny, Mariquita and Charles portfolios.** Six photos each from the dev, labelled by specialist. Work sections now also show for specialists without services (Destiny), with "Contact Us" instead of "Book with". |
 | 2026-12-17 | **Fewer Instagram buttons.** Removed from the Our Specialists card and from above the work photos; kept in the profile card and between the work and "Book with". |
