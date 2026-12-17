@@ -556,8 +556,11 @@ h1 em, h2 em { font-style: italic; color: inherit; }
 /* ---------- Gallery ---------- */
 #gallery > .container { max-width: none; padding-inline: 0; }
 #gallery .section-head { padding-inline: 28px; }
-.gallery-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: clamp(240px, 26vw, 420px); gap: 10px; }
-.gallery-item { margin: 0; border-radius: var(--radius); overflow: hidden; background: var(--forest); }
+/* Square corners and half the old gap (10 → 5 px, phones 8 → 4 px); the photos
+   take the freed space: wider columns, and rows taller by their share of the
+   vertical gap, so the section keeps its height (dev request, 2026-12-17) */
+.gallery-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: calc(clamp(240px, 26vw, 420px) + 2.5px); gap: 5px; }
+.gallery-item { margin: 0; border-radius: 0; overflow: hidden; background: var(--forest); }
 .gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.45s ease; }
 .gallery-item:hover img { transform: scale(1.025); }
 .gallery-item img.focus-upper { object-position: center 35%; } /* keep the brows in frame */
@@ -997,7 +1000,7 @@ body:has(.image-viewer[open]) { overflow: hidden; }
   .gift-copy p { margin: 0 auto; }
   .info-strip li { font-size: 0.92rem; }
   .info-strip li + li::before { margin: 0 16px; }
-  .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 240px; gap: 8px; }
+  .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 243px; gap: 4px; }
   .menu-list { grid-template-columns: 1fr; }
   .team-grid { grid-template-columns: repeat(2, 1fr); }
   .card-grid { grid-template-columns: 1fr; }

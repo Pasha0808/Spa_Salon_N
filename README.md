@@ -106,7 +106,8 @@ js/main.js                Hero video rules and the request forms
 assets/img/               neha-mark.svg (logo mark + favicon), leaf-line.svg
                           (leaf drawing for backgrounds), hero-poster.jpg, logo-original.png
 assets/img/products/      The four brand pictures in the home page strip
-assets/img/gallery/       The salon's eight photos in Fresh from the chair (replaced 2026-12-17)
+assets/img/gallery/       The salon's eight photos in Fresh from the chair (replaced 2026-12-17;
+                          square corners, 5 px gaps, 4 px on phones)
 assets/img/services/      Home "Our services" card photos (salon photos), 900 × 780 WebP
 assets/img/team/          Supplied real-team portraits, optimized to 800 × 1000 WebP
 assets/img/team/work/     Specialist portfolio photos
@@ -628,6 +629,7 @@ Earlier entries describe the site at the time. See the [current decisions](PROJE
 
 | Date | Change |
 | --- | --- |
+| 2026-12-17 | **Fresh from the chair: square corners, half the gap.** Gallery photos lost their rounded corners; gaps went from 10 to 5 px (8 to 4 px on phones) and the photos grew to fill the space, keeping the section's height. |
 | 2026-12-17 | **Salon photos on the Skin Care and Massage cards too.** An ultrasonic facial and a neck and shoulder massage replace the last two generated images, cropped to 900 × 780 under new file names. |
 | 2026-12-17 | **About: "Our story" aligned under the founder.** It moved from the centred narrow container to the full container, so on desktop its left edge matches the founder text and the cards below; line length is unchanged. |
 | 2026-12-17 | **Salon photos on three home service cards.** Hair Services (Alinah's layered auburn hair), Nail Care (Mariquita's pink almond set) and Brows & Lashes (the "after" half of a supplied brow before-and-after) replace the generated images, cropped to 900 × 780 under new file names. |
