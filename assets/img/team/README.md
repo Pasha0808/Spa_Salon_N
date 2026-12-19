@@ -79,6 +79,26 @@ the home page gallery.
 Destiny has no confirmed services, but her work still shows; her buttons
 say “Contact Us” instead of “Book with” until her services arrive.
 
+## Sandy’s portfolio
+
+Four photos supplied on December 19 show eyebrow threading, lash brushing,
+lip color application and finished eye makeup. The WebP files are
+`work/sandy-threading.webp`, `work/sandy-lashes.webp`,
+`work/sandy-lip-color.webp` and `work/sandy-eye-makeup.webp`.
+
+## Sara’s portfolio
+
+Four photos supplied on December 19 show upper lip threading, a brow
+shaping comparison, full lashes and brow pencil application. The WebP
+files are `work/sara-threading.webp`, `work/sara-brows.webp`,
+`work/sara-lashes.webp` and `work/sara-makeup.webp`.
+
+## Sushma’s portfolio
+
+Four brow photos supplied on December 19, including three comparisons.
+The WebP files are `work/sushma-brows.webp`, `work/sushma-brow-comparison.webp`,
+`work/sushma-defined-brows.webp` and `work/sushma-brow-shaping.webp`.
+
 For another portfolio, use the same `{ img, label }` entries. Check the 4:5
 thumbnail crop and full image, then bump the specialist script version
 on all pages. The eight homepage gallery images have a [separate manifest](../gallery/README.md).

@@ -44,7 +44,7 @@ agents are in [AGENTS.md](AGENTS.md).
 | Menu | **Home** · Services ▾ · **Our Specialists** · About Us ▾ (The Founder, Careers) · Contact Us · Buy Gift Card · **Book Now**. The gift link opens the existing shop. |
 | Services | 12 services, each with **its own page**. A service page describes the service and lists **the specialists who offer it** |
 | Prices | Regular menus appear on specialist profiles only, above the work gallery. Service pages show no prices. Specials may show promotional prices on the flyer and in the adjacent text. |
-| Team | 11 real profiles. Destiny and Rosemary have no bookable menus yet. **Six work photos each** for Alinah, Charles, Destiny, Mariquita and Olga; Destiny's show with "Contact Us" instead of "Book with". An Instagram button (only Alinah has an address) sits in the profile card and between the work photos and "Book with", not on Our Specialists. Neha appears first on About as founder, followed by Our story (aligned with her text) without a photo. |
+| Team | 11 real profiles. Destiny and Rosemary have no bookable menus yet. **Six work photos each** for Alinah, Charles, Destiny, Mariquita and Olga, plus four each for Sandy, Sara and Sushma. Destiny's show with "Contact Us" instead of "Book with". An Instagram button (only Alinah has an address) sits in the profile card and between the work photos and "Book with", not on Our Specialists. Neha appears first on About as founder, followed by Our story (aligned with her text) without a photo. |
 | Booking | **Email request form** on its own page, with service tick boxes and a **specialist dropdown**. The salon does not want an integrated booking service |
 | Cancellation policy | Free two or more calendar days before, 50% the previous calendar day, 100% same day or no-show. See Services and Booking. |
 | Old website | nehathreading.com is for **facts and prices only. No design inspiration**: the owner dislikes it |
@@ -61,6 +61,13 @@ Newest first. Several rounds on one day are numbered "update 1, 2, …" in
 the order they happened.
 
 “Dev” means the developer and “owner” means the salon owner.
+
+### 2026-12-19: Sandy’s, Sara’s and Sushma’s portfolios
+
+- Added the four supplied photos of Sandy’s eyebrow threading, lash work
+  and makeup to her specialist profile. Added four supplied photos of Sara’s
+  threading, brow shaping, lashes and makeup to her profile. Sushma’s
+  gallery shows four brow photos, including three comparisons.
 
 ### 2026-12-18: Neha Gupta’s founder bio
 
@@ -873,7 +880,7 @@ Waiting on the dev or the owner:
 | **Confirm the updated service descriptions and category names** derived from the owner-supplied menus | All 12 service pages now have substantive copy; prices remain on specialist profiles only |
 | ~~Product pictures~~ | ✅ Supplied by the dev on 2026-11-10 and in the strip |
 | **Approve the supplied hero video and confirm usage rights** | The latest 2026-12-07 review clip runs 15.3 seconds and weighs 5.00 MB |
-| Remaining portfolio photos | Alinah, Charles, Destiny, Mariquita and Olga have six photos each. Kyra, Rosemary, Pinal, Sandy, Sara and Sushma await material. |
+| Remaining portfolio photos | Alinah, Charles, Destiny, Mariquita and Olga have six photos each. Sandy, Sara and Sushma have four each. Kyra, Rosemary and Pinal await material. |
 | **Confirm the portfolio photos are each specialist's own work, with client consent** | Required before launch. Mariquita's two pink pedicures and pink almond set (white studio backgrounds) look like they may come from elsewhere online; confirm or replace them. See `assets/img/team/README.md` |
 | **Confirm the eight "Fresh from the chair" photos (replaced 2026-12-17) are the salon's own, and that the clients shown agreed to appear** | Required before public launch; see `assets/img/gallery/README.md` |
 | **Destiny and Rosemary:** services and price lists | Their roles are confirmed, but their cards say “Services and prices to follow” and remain unbookable |

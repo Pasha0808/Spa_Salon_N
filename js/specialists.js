@@ -441,7 +441,12 @@ const REAL_SPECIALISTS = [
       group("threading", SHARED_THREADING_PRICES),
       group("waxing", SHARED_WAXING_PRICES)
     ],
-    work: []
+    work: [
+      { img: "assets/img/team/work/sandy-threading.webp", label: "Eyebrow threading in progress" },
+      { img: "assets/img/team/work/sandy-lashes.webp", label: "Lashes being brushed with a pink spoolie" },
+      { img: "assets/img/team/work/sandy-lip-color.webp", label: "Lip color being applied with a makeup brush" },
+      { img: "assets/img/team/work/sandy-eye-makeup.webp", label: "Finished makeup with shimmering blue eyeshadow and full lashes" }
+    ]
   },
   {
     slug: "sara",
@@ -455,7 +460,12 @@ const REAL_SPECIALISTS = [
       group("threading", SHARED_THREADING_PRICES),
       group("waxing", SHARED_WAXING_PRICES)
     ],
-    work: []
+    work: [
+      { img: "assets/img/team/work/sara-threading.webp", label: "Upper lip threading in progress" },
+      { img: "assets/img/team/work/sara-brows.webp", label: "Before-and-after comparison of eyebrow shaping" },
+      { img: "assets/img/team/work/sara-lashes.webp", label: "Close-up of full lashes and defined brows" },
+      { img: "assets/img/team/work/sara-makeup.webp", label: "Brow pencil application with gold eyeshadow" }
+    ]
   },
   {
     slug: "sushma",
@@ -483,7 +493,12 @@ const REAL_SPECIALISTS = [
         item("Eyelash Tint", "$45", "", "", "Tinte de pestañas")
       ], "Eyelashes", "Pestañas")
     ],
-    work: []
+    work: [
+      { img: "assets/img/team/work/sushma-brows.webp", label: "Close-up of brushed and defined eyebrows" },
+      { img: "assets/img/team/work/sushma-brow-comparison.webp", label: "Side-by-side before-and-after photos of one eyebrow" },
+      { img: "assets/img/team/work/sushma-defined-brows.webp", label: "Before-and-after photos showing a more defined brow shape" },
+      { img: "assets/img/team/work/sushma-brow-shaping.webp", label: "Before-and-after brow photos of a client wearing a patterned mask" }
+    ]
   }
 ];
 
