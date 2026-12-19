@@ -62,6 +62,12 @@ the order they happened.
 
 “Dev” means the developer and “owner” means the salon owner.
 
+### 2026-12-19: Larger specialist portraits
+
+- Enlarged specialist portraits by about 30% where space allows. The team
+  grid has a wider container, individual profiles have more room for
+  portraits and the service pages have larger thumbnails.
+
 ### 2026-12-19: Tighter product carousel
 
 - Reduced the gap between product images by 80%, from 24 to 4.8 px on

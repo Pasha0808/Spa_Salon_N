@@ -650,7 +650,11 @@ h1 em, h2 em { font-style: italic; color: inherit; }
 .pro-portrait { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; }
 
 /* Our Specialists page: portrait cards */
-.pro-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 82px 34px; }
+.container:has(> .pro-grid) {
+  max-width: 1496px;
+  padding-inline: clamp(14px, 2vw, 28px);
+}
+.pro-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 82px 34px; }
 .pro-card { display: flex; flex-direction: column; text-align: center; }
 .pro-card .sample-note { align-self: center; }
 .pro-card h2 { font-size: 1.7rem; margin-top: 20px; }
@@ -665,11 +669,13 @@ h1 em, h2 em { font-style: italic; color: inherit; }
 .pros-title { margin-top: 44px; }
 .pro-rows { display: grid; gap: 28px; margin-top: 26px; }
 .pro-row {
-  display: grid; grid-template-columns: 96px 1fr auto; gap: 22px; align-items: center;
+  --portrait-width: 125px;
+  display: grid; grid-template-columns: var(--portrait-width) minmax(0, 1fr) auto;
+  gap: 22px; align-items: center;
   background: #fff; padding: 16px 22px 16px 16px;
   box-shadow: 0 6px 24px rgba(47, 52, 39, 0.07);
 }
-.pro-thumb { width: 96px; height: 120px; object-fit: cover; display: block; }
+.pro-thumb { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; }
 .pro-thumb.ph-photo::after { content: none; }
 .pro-row h3 { font-size: 1.6rem; }
 .pro-row-actions { display: flex; flex-direction: column; align-items: center; gap: 12px; }
@@ -677,6 +683,12 @@ h1 em, h2 em { font-style: italic; color: inherit; }
 .pro-row-actions .text-link { margin-top: 0; }
 
 /* A specialist's own page */
+@media (width > 1120px) {
+  [data-pro-page] .service-layout {
+    max-width: 1264px;
+    grid-template-columns: minmax(0, 1fr) clamp(340px, 30vw, 423px);
+  }
+}
 .price-group { margin-top: 34px; }
 .price-group + .price-group { padding-top: 30px; border-top: 1px solid var(--line); }
 .price-group-title { font-size: 1.9rem; }
@@ -1103,8 +1115,9 @@ body:has(#draft-preview[open]) { overflow: hidden; }
 
   .service-cards { grid-template-columns: repeat(2, 1fr); }
   .pro-grid { grid-template-columns: repeat(3, 1fr); }
-  .pro-aside { max-width: 420px; margin: 0 auto; }
+  .pro-aside { max-width: min(100%, 528px); margin: 0 auto; }
   .service-layout { grid-template-columns: 1fr; gap: 48px; }
+  [data-pro-page] .service-layout { grid-template-columns: minmax(0, 1fr); }
   .aside-card { position: static; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
 }
@@ -1188,8 +1201,8 @@ body:has(#draft-preview[open]) { overflow: hidden; }
   .pro-card h2 { font-size: 1.65rem; margin-top: 16px; }
   .pro-tags { font-size: 0.8rem; }
   .pro-actions .btn { width: 100%; padding: 10px 8px; font-size: 0.7rem; letter-spacing: 0.12em; }
-  .pro-row { grid-template-columns: 72px 1fr; gap: 14px; padding: 14px; }
-  .pro-thumb { width: 72px; height: 90px; }
+  .pro-row { --portrait-width: 94px; grid-template-columns: var(--portrait-width) minmax(0, 1fr); gap: 14px; padding: 14px; }
+  .pro-aside { padding-inline: 16px; }
   .pro-row h3 { font-size: 1.35rem; }
   .pro-row-actions { grid-column: 1 / -1; flex-direction: row; justify-content: space-between; }
   .work-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
@@ -1200,7 +1213,7 @@ body:has(#draft-preview[open]) { overflow: hidden; }
   .card { padding: 32px 26px; }
   .footer-grid { grid-template-columns: 1fr; gap: 36px; }
   .team-grid { grid-template-columns: 1fr; }
-  .menu-line h3 { font-size: 1.22rem; }
+  .menu-line h3 { font-size: 1.22rem; overflow-wrap: anywhere; }
 }
 
 @media (max-width: 420px) {
