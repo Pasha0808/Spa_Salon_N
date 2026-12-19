@@ -34,7 +34,7 @@ agents are in [AGENTS.md](AGENTS.md).
 | Topic | Decision |
 | --- | --- |
 | Name | **Neha Salon & Spa**. The logo reads NEHA / SALON & SPA. Web address, email and social accounts keep "nehathreading" |
-| Look | **Soft "botanical calm" style with crisp details** (§4). The hard-edged Craft-style version was tried and rejected |
+| Look | **Square corners throughout** with the warm palette, soft shadows and existing type (§4). |
 | Colour | **Warm khaki and olive green** inspired by the owner's 2026-11-11 reference image, with cream backgrounds and tiny orange accents |
 | Hero | Full-screen HD background video using the latest 2026-12-07 review clip. Launch approval and usage rights are pending |
 | Home page | Video hero → thin facts strip → **five wide photographic service cards** (all salon photos since 2026-12-17) → gallery of **eight salon photos** ("Fresh from the chair", square corners, 5 px gaps) → one slim row of reviews in italic serif, no boxes (gallery, reviews and products share one background) → product strip → **khaki “Give the Gift of Self Care” band** |
@@ -61,6 +61,15 @@ Newest first. Several rounds on one day are numbered "update 1, 2, …" in
 the order they happened.
 
 “Dev” means the developer and “owner” means the salon owner.
+
+### 2026-12-19: Larger portfolios and square corners
+
+- The developer asked to make the three-column work galleries larger and
+  use as much screen width as comfortably fits. Galleries with five or
+  more photos use narrow page margins, with three columns on desktop and
+  two on phones. Four-photo galleries use a 2×2 grid.
+- The developer requested square corners on all pictures, cards, buttons,
+  menus, tabs, forms and other site elements.
 
 ### 2026-12-19: Four-photo portfolios
 
@@ -757,13 +766,13 @@ be ported) and requests arrive by email without that extra step.
 
 ## 4. Design direction
 
-**"Botanical calm": the soft look, with crisp details.** This is the
-owner's settled preference after trying a harder-edged version.
+The current design combines square corners with the warm palette, mixed-case
+serif headings and soft shadows.
 
 **The style (keep this):**
 - Cream and warm khaki backgrounds, muted olive for the footer and page headings.
-- **Soft edges and contours:** gently rounded corners, soft shadows, no hard
-  black borders.
+- **Square corners throughout:** photos, buttons, cards, menus, tabs and
+  forms. Use soft shadows and the existing border colours.
 - Headings in *Cormorant Garamond*, mixed case with italic accents. Body
   text and the NEHA wordmark in *Jost*.
 - The home service showcase uses five landscape photographs with compact
@@ -785,7 +794,8 @@ restyled after craftsalonglendora.com: black-green and pure white, all-caps
 tiles, a dark leaf-pattern background. The dev liked the added sharpness
 but **strongly preferred the older, softer edging, contours and general
 style**, so it was reverted the same day. That version is in the git
-history at commit `b0d84ff`.
+history at commit `b0d84ff`. The December 19 request reinstated square
+corners within the current design.
 
 Logo notes: the owner's file is low resolution (434 × 116 px). The leaf
 mark was redrawn as a vector (`assets/img/neha-mark.svg`, and inline in

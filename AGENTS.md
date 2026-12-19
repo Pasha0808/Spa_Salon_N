@@ -77,13 +77,11 @@ login, permissions, storage or the public offer.
   save-data and reduced-motion rules in `js/main.js`.
 - **Logo:** the leaf mark exists in `assets/img/neha-mark.svg` and inline in
   `js/site.js` (`markSVG`). Keep both in sync.
-- **Design: soft, not hard-edged.** Use the tokens at the top of
-  `css/styles.css`: rounded corners, soft shadows, cream and sage, Cormorant
-  Garamond headings in mixed case. A hard-edged version (square corners,
-  black borders, all-caps Bodoni, boxed tiles) was tried and **rejected**;
-  see PROJECT_BRIEF.md §4. Keep the "sharpness": HD video, light hero
-  overlay, dark readable text. Lime is never text on light backgrounds;
-  orange is for tiny accents only.
+- **Design: square corners throughout.** Photos, cards, buttons, menus,
+  tabs and forms use square corners. Keep the warm palette, soft shadows,
+  mixed-case Cormorant Garamond headings, HD video, light overlay and dark
+  readable text. Lime is never text on light backgrounds. Use orange only
+  for small accents. See PROJECT_BRIEF.md §4.
 - **No phone number in the header menu bar.**
 - **Accessibility:** keep alt text, labels, keyboard support, visible focus,
   the product strip's pause button and reduced-motion handling.

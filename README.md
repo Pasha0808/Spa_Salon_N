@@ -273,7 +273,7 @@ Specials can include promotional prices on the flyer and in the accompanying tex
   button (coloured glyph, label and handle taken from the address) in their
   profile card and between their work photos and the booking button, and
   nowhere else (not on the Our Specialists cards). Her six photos appear three across on desktop
-  and two across on phones. [Olga](https://pasha0808.github.io/Spa_Salon_N/specialist.html?p=olga)
+  and two across on phones. Portfolios with five or more photos have narrow page margins. [Olga](https://pasha0808.github.io/Spa_Salon_N/specialist.html?p=olga)
   also has six work photos, as do Destiny, Mariquita and Charles. Pinal, Sandy, Sara and Sushma
   have four each in a larger 2×2 grid. Kyra and Rosemary have none yet. The shared `data-enlarge` dialog also opens
   the public specials flyer.
@@ -366,8 +366,8 @@ it that way.
 
 ## 6. Design system
 
-"Botanical calm": soft, with crisp details. The reasoning and the rejected
-hard-edged version are in the brief, §4.
+Square corners, warm colours and soft shadows. See the brief, §4, for the
+current design direction and its history.
 
 | Token (`css/styles.css`) | Value | Use |
 | --- | --- | --- |
@@ -377,7 +377,7 @@ hard-edged version are in the brief, §4.
 | `--sun` | `#a87849` | Muted bronze: stars and tiny accents |
 | `--cream` / `--mist` | `#f7f3ed` / `#ebe6d9` | Page background / alternating warm sections |
 | `--ink` / `--ink-soft` | `#282a22` / `#5b5b50` | Text |
-| `--radius`, `--shadow` | `6px`, soft | Rounded corners and soft shadows on cards |
+| `--shadow` | Soft shadow | Cards, forms and menus. The shared reset sets square corners. |
 
 - **Headings:** Cormorant Garamond, mixed case, weight 500, italic `<em>` accents.
 - **Body, menu, buttons, wordmark:** Jost, weight 400.
@@ -650,6 +650,7 @@ Earlier entries describe the site at the time. See the [current decisions](PROJE
 
 | Date | Change |
 | --- | --- |
+| 2026-12-19 | Widened the work galleries with five or more photos and made corners square across the site. |
 | 2026-12-19 | Added four supplied photos each to the work galleries for Pinal, Sandy, Sara and Sushma and gave them a larger 2×2 layout. |
 | 2026-12-18 | Updated Neha Gupta’s founder bio on About Us from the supplied profile and enlarged the portrait by up to 50% in width. |
 | 2026-12-17 | **Split Specials layout and staff editor.** Reproduced the supplied holiday flyer as selectable text alongside the full image. Added image rotation, fit or crop, heading and message formatting, and a full-page draft preview. Applied the guarded presentation migration and verified editor permissions. Preserved the recent homepage and portfolio decisions. |
