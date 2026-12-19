@@ -68,6 +68,9 @@ the order they happened.
   `Neha_Profile.docx`, including Neha’s 25+ years in the Baltimore community.
   The March 2013 opening now appears in the bio. Our story focuses on the
   Pikesville spa.
+- The developer asked to enlarge Neha’s portrait by about 50% where it
+  fits. On wide screens the portrait reaches about 638 px, up from 425 px.
+  It scales to fit on narrower screens.
 
 ### 2026-12-17 (update 14): split Specials page and staff preview
 

@@ -587,8 +587,16 @@ h1 em, h2 em { font-style: italic; color: inherit; }
 /* ---------- Content layouts ---------- */
 .split { display: grid; grid-template-columns: 1fr 1.05fr; gap: 64px; align-items: center; }
 .split-photo { aspect-ratio: 4 / 5; }
-.founder-photo { width: 100%; max-width: 425px; margin: auto; height: auto; object-fit: cover; border-radius: var(--radius); box-shadow: var(--shadow); }
+.founder-photo { width: 100%; max-width: 638px; margin: auto; height: auto; object-fit: cover; border-radius: var(--radius); box-shadow: var(--shadow); }
 .split-reverse .split-photo { order: 2; }
+@media (min-width: 861px) {
+  #founder .split {
+    max-width: calc(var(--maxw) + 100px);
+    padding-left: clamp(28px, calc((100vw - var(--maxw)) / 2 + 28px), 78px);
+    grid-template-columns: minmax(0, .77fr) minmax(0, 1fr);
+    gap: clamp(32px, 4vw, 48px);
+  }
+}
 .prose p { margin-top: 16px; color: var(--ink-soft); }
 .prose h2 + p { margin-top: 20px; }
 .prose .btn, .prose .text-link { margin-top: 30px; }
@@ -1116,7 +1124,7 @@ body:has(#draft-preview[open]) { overflow: hidden; }
   .gift-banner-title { grid-column: 1 / -1; }
   .gift-in-person { grid-template-columns: 1fr 1fr; }
   .gift-in-person .btn { justify-self: start; }
-  .founder-photo { aspect-ratio: 4 / 5; max-height: 620px; }
+  .founder-photo { max-width: 496px; }
   .review-grid { grid-template-columns: 1fr; }
   .gift-inner { grid-template-columns: 1fr; text-align: center; gap: 10px; padding-top: 44px; padding-bottom: 48px; }
   .gift-art { max-width: 320px; margin: 0 auto; }

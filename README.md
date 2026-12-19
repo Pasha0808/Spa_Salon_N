@@ -650,7 +650,7 @@ Earlier entries describe the site at the time. See the [current decisions](PROJE
 
 | Date | Change |
 | --- | --- |
-| 2026-12-18 | Updated Neha Gupta’s founder bio on About Us from the supplied profile. |
+| 2026-12-18 | Updated Neha Gupta’s founder bio on About Us from the supplied profile and enlarged the portrait by up to 50% in width. |
 | 2026-12-17 | **Split Specials layout and staff editor.** Reproduced the supplied holiday flyer as selectable text alongside the full image. Added image rotation, fit or crop, heading and message formatting, and a full-page draft preview. Applied the guarded presentation migration and verified editor permissions. Preserved the recent homepage and portfolio decisions. |
 | 2026-12-17 | **No repeated photos between the service cards and the gallery.** Nail Care now shows Destiny's lilac and pink set (the pink almond set stays in the gallery), and the gallery's massage is Olga's head and neck cradle (the knuckle massage stays on the Massage card). |
 | 2026-12-17 | **Less space between Our services and the gallery.** The gap from the service cards to "@nehathreading" is halved (130 → 65 px desktop, 102 → 51 px phones): `.services-showcase` bottom padding 30 → 15 px and `#gallery` top padding 100 → 50 px (76 → 38 px at 860 px and below). |
