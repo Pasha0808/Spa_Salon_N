@@ -406,19 +406,29 @@ h1 em, h2 em { font-style: italic; color: inherit; }
 .services-showcase-head .eyebrow { grid-column: 1 / -1; margin-bottom: 0; }
 .services-showcase-head h2 { font-size: clamp(1.9rem, 3.5vw, 3.3rem); text-wrap: balance; }
 .services-showcase-head .btn { justify-self: start; min-height: 44px; padding: 10px 20px; }
-.home-services-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(12px, 1.4vw, 22px); }
-.home-service-card {
-  display: flex; min-width: 0; flex-direction: column; overflow: hidden;
-  background: #fff; color: var(--ink);
-  box-shadow: 0 8px 28px rgba(47, 52, 39, 0.09);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+/* Arch-topped portrait tiles, the one deliberate exception to the square
+   corners used elsewhere (dev choice, 2026-12-19). Photos are 750 × 1050
+   (5:7) in assets/img/services/; the name, short line and underlined
+   "Learn more" sit inside the photo. Five across on wide screens; a
+   swipeable row at 860 px and below. */
+.home-services-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(16px, 2vw, 30px); }
+.home-service-arch {
+  position: relative; display: block; min-width: 0; overflow: hidden; aspect-ratio: 5 / 7;
+  border-radius: 999px 999px 0 0; background: var(--forest-ink); color: #fff; text-align: center;
 }
-.home-service-card:hover { color: var(--ink); transform: translateY(-3px); box-shadow: var(--shadow); }
-.home-service-card img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
-.home-service-card-body { display: flex; flex: 1; flex-direction: column; padding: 11px 16px 12px; }
-.home-service-card strong { font-family: var(--serif); font-size: 1.48rem; font-weight: 600; line-height: 1.08; }
-.home-service-card small { margin-top: 4px; color: var(--ink-soft); font-size: 0.76rem; }
-.home-service-card .text-link { align-self: flex-start; margin-top: 9px; font-size: 0.66rem; color: var(--forest-deep); }
+.home-service-arch:hover { color: #fff; }
+.home-service-arch img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+.home-service-arch:hover img, .home-service-arch:focus-visible img { transform: scale(1.04); }
+/* A soft dark fade at the bottom keeps the white words readable */
+.home-service-arch::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(30, 32, 24, 0) 46%, rgba(30, 32, 24, 0.5) 70%, rgba(30, 32, 24, 0.82) 100%);
+}
+.home-service-arch-text { position: absolute; z-index: 1; left: 12px; right: 12px; bottom: clamp(16px, 1.8vw, 26px); display: flex; flex-direction: column; align-items: center; }
+.home-service-arch strong { font-family: var(--serif); font-size: clamp(1.4rem, 1.9vw, 2rem); font-weight: 500; line-height: 1.05; text-shadow: 0 1px 12px rgba(0, 0, 0, 0.35); }
+.home-service-arch small { margin-top: 7px; color: rgba(255, 255, 255, 0.88); font-size: 0.62rem; letter-spacing: 0.15em; text-transform: uppercase; }
+.home-service-arch .text-link { margin-top: 12px; font-size: 0.64rem; color: #fff; }
+@media (prefers-reduced-motion: reduce) { .home-service-arch img { transition: none; } .home-service-arch:hover img, .home-service-arch:focus-visible img { transform: none; } }
 
 /* Gift certificate banner: a warm, editorial echo of the approved reference. */
 .gift-banner-wrap { padding: 0 0 70px; background: var(--cream); }
@@ -554,7 +564,7 @@ h1 em, h2 em { font-style: italic; color: inherit; }
 .review blockquote { margin-top: 12px; color: var(--ink-soft); }
 
 /* ---------- Gallery ---------- */
-#gallery { padding-top: 50px; } /* half the usual section top; see .services-showcase */
+#gallery { padding-top: 50px; } /* half the usual top; the reviews row above shares its background */
 #gallery > .container { max-width: none; padding-inline: 0; }
 #gallery .section-head { padding-inline: 28px; }
 /* Square corners and half the old gap (10 → 5 px, phones 8 → 4 px); the photos
@@ -1135,7 +1145,7 @@ body:has(#draft-preview[open]) { overflow: hidden; }
 }
 
 @media (max-width: 860px) {
-  #gallery { padding-top: 38px; } /* half of 76px, see .services-showcase */
+  #gallery { padding-top: 38px; } /* half of 76px, see #gallery above */
   .services-showcase-head h2 { font-size: clamp(1.4rem, 3.7vw, 1.9rem); }
   .section { padding: 76px 0; }
   .products-section { padding: 36px 0 32px; }
@@ -1145,7 +1155,14 @@ body:has(#draft-preview[open]) { overflow: hidden; }
   .split-photo:not(.founder-photo) { aspect-ratio: 16 / 10; }
   .split-reverse .split-photo { order: 0; }
   .needs-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .home-services-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  /* Arches become a swipeable row that bleeds to the screen edges */
+  .home-services-grid {
+    grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 30%;
+    overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    margin-inline: -28px; padding: 0 28px 6px; scroll-padding-inline: 28px;
+  }
+  .home-services-grid::-webkit-scrollbar { display: none; }
+  .home-service-arch { scroll-snap-align: start; }
   .gift-banner { grid-template-columns: 1fr 1fr; }
   .gift-banner-title { grid-column: 1 / -1; }
   .gift-in-person { grid-template-columns: 1fr 1fr; }
@@ -1190,11 +1207,9 @@ body:has(#draft-preview[open]) { overflow: hidden; }
   .services-showcase-head { grid-template-columns: minmax(0, 1fr); margin-bottom: 16px; }
   .services-showcase-head h2 { font-size: clamp(1.4rem, 5.8vw, 1.9rem); }
   .services-showcase-head .btn { margin-top: 6px; }
-  .home-services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  .home-service-card-body { padding: 9px 12px 10px; }
-  .home-service-card strong { font-size: 1.25rem; }
-  .home-service-card small { font-size: 0.7rem; }
-  .home-service-card .text-link { margin-top: 7px; font-size: 0.59rem; letter-spacing: 0.13em; }
+  .home-services-grid { grid-auto-columns: 58%; gap: 14px; margin-inline: -20px; padding-inline: 20px; scroll-padding-inline: 20px; }
+  .home-service-arch strong { font-size: 1.45rem; }
+  .home-service-arch small { font-size: 0.58rem; }
   .gift-band { padding: 48px 0; }
   .gift-banner { grid-template-columns: 1fr; gap: 28px; padding: 38px 26px; }
   .gift-banner-title { grid-column: auto; }

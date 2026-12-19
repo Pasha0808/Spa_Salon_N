@@ -34,10 +34,10 @@ agents are in [AGENTS.md](AGENTS.md).
 | Topic | Decision |
 | --- | --- |
 | Name | **Neha Salon & Spa**. The logo reads NEHA / SALON & SPA. Web address, email and social accounts keep "nehathreading" |
-| Look | **Square corners throughout** with the warm palette, soft shadows and existing type (§4). |
+| Look | **Square corners throughout** with the warm palette, soft shadows and existing type (§4). The one exception: the arch-topped home service photos. |
 | Colour | **Warm khaki and olive green** inspired by the owner's 2026-11-11 reference image, with cream backgrounds and tiny orange accents |
 | Hero | Full-screen HD background video using the latest 2026-12-07 review clip. Launch approval and usage rights are pending |
-| Home page | Video hero → thin facts strip → **five wide photographic service cards** (all salon photos since 2026-12-17) → gallery of **eight salon photos** ("Fresh from the chair", square corners, 5 px gaps) → one slim row of reviews in italic serif, no boxes (gallery, reviews and products share one background) → product strip → **khaki “Give the Gift of Self Care” band** |
+| Home page | Video hero → thin facts strip → **five arch-topped service photos** with the name and an underlined "Learn more" inside (swipeable on phones) → one slim row of reviews in italic serif, no boxes → gallery of **eight salon photos** ("Fresh from the chair", square corners, 5 px gaps) → product strip (reviews, gallery and products share one background) → **khaki “Give the Gift of Self Care” band** |
 | Header | **No phone number in the menu bar.** Phone is in the footer and on the Contact and Booking pages |
 | Languages | **English only.** The EN / ES switch was removed on 2026-11-11. The Spanish text is kept in the code, switched off (`languageSwitch` in `js/config.js`) |
 | Locations | **One: Pikesville.** Canton is closed. No "two locations" wording anywhere |
@@ -61,6 +61,27 @@ Newest first. Several rounds on one day are numbered "update 1, 2, …" in
 the order they happened.
 
 “Dev” means the developer and “owner” means the salon owner.
+
+### 2026-12-19: Arched service photos; reviews between services and gallery
+
+- The dev disliked how "Our services · Everything you need, all in one
+  place" looked ("very practical, so we do need to keep it") and asked for
+  layout ideas. Claude mocked up four layouts, then four variations of the
+  chosen photo strip with different shapes. The dev chose **arches** and
+  asked to **move the reviews row between Our services and the gallery**,
+  so the two photo sections are no longer side by side. Done.
+- Then: "move the words inside the pictures and have Learn more underlined
+  as before, but without an arrow." Done: each arch shows the photo with
+  the service name, short line and an underlined "Learn more" over a soft
+  dark fade at the bottom; the whole tile is the link.
+- Photos are new 750 × 1050 portrait crops from the supplied originals
+  (the landscape 900 × 780 files were removed). The brow photo's original
+  is small, so that arch is 429 × 601 and may look slightly soft on
+  high-resolution screens; a larger brow photo would fix it.
+- Five arches sit across on wide screens; at 860 px and below they become a
+  swipeable row that runs to the screen edges.
+- The arches are the only rounded shape on a site that otherwise uses
+  square corners; AGENTS.md records the exception.
 
 ### 2026-12-19: Faster opening for Specials
 
@@ -793,8 +814,10 @@ serif headings and soft shadows.
   forms. Use soft shadows and the existing border colours.
 - Headings in *Cormorant Garamond*, mixed case with italic accents. Body
   text and the NEHA wordmark in *Jost*.
-- The home service showcase uses five landscape photographs with compact
-  white descriptions; the full Services page keeps the complete 12-service
+- The home service showcase uses five **arch-topped portrait photos** with
+  the name, a short line and an underlined "Learn more" inside each photo.
+  The arches are the one deliberate exception to square corners (dev
+  choice, 2026-12-19). The full Services page keeps the complete 12-service
   list.
 - The current core palette is olive `#626548`, deep olive `#4c5038`, cream
   `#f7f3ed` and warm mist `#ebe6d9`. Orange remains a tiny accent only;

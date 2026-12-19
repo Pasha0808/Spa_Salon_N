@@ -78,7 +78,9 @@ login, permissions, storage or the public offer.
 - **Logo:** the leaf mark exists in `assets/img/neha-mark.svg` and inline in
   `js/site.js` (`markSVG`). Keep both in sync.
 - **Design: square corners throughout.** Photos, cards, buttons, menus,
-  tabs and forms use square corners. Keep the warm palette, soft shadows,
+  tabs and forms use square corners. **One deliberate exception:** the five
+  home "Our services" photos have arch tops (dev choice, 2026-12-19); keep
+  them arched. Keep the warm palette, soft shadows,
   mixed-case Cormorant Garamond headings, HD video, light overlay and dark
   readable text. Lime is never text on light backgrounds. Use orange only
   for small accents. See PROJECT_BRIEF.md §4.

@@ -109,7 +109,7 @@ assets/img/               neha-mark.svg (logo mark + favicon), leaf-line.svg
 assets/img/products/      The four brand pictures in the home page strip
 assets/img/gallery/       The salon's eight photos in Fresh from the chair (replaced 2026-12-17;
                           square corners, 5 px gaps, 4 px on phones)
-assets/img/services/      Home "Our services" card photos (salon photos), 900 × 780 WebP
+assets/img/services/      Home "Our services" arch photos (salon photos), 750 × 1050 WebP
 assets/img/team/          Supplied real-team portraits, optimized to 800 × 1000 WebP
 assets/img/team/work/     Specialist portfolio photos
 assets/img/holiday-specials.webp    Initial flyer from Special.PNG
@@ -282,22 +282,27 @@ Specials can include promotional prices on the flyer and in the accompanying tex
 
 ### Home page sections
 
-The video hero is followed by the facts strip (`.info-strip`), "Our services" photo cards
-(`.services-showcase`), the gallery, one slim row of reviews
-(`.reviews-slim`: full screen width, no boxes, set in the italic serif),
-the product strip.
-The gallery, reviews and product strip all carry `section-mist`, so the
+The video hero is followed by the facts strip (`.info-strip`), "Our services"
+arches (`.services-showcase`), one slim row of reviews (`.reviews-slim`: full
+screen width, no boxes, set in the italic serif), the gallery and the product
+strip. The reviews sit between the services and the gallery so the two photo
+sections are not side by side (2026-12-19).
+The reviews, gallery and product strip all carry `section-mist`, so the
 three share one background. The "Give the Gift of Self Care" band
 (`.gift-band` + `.gift-banner`, generated in `js/site.js`) sits above the
 footer on every page except Booking, Gift Certificates, Specials and Staff Login.
 The bottom footer links to the policy on `services.html#cancellation-policy`.
 
-The five "Our services" cards come from `homeServiceHighlights` in
-`js/config.js`. To change a card's photo, update its `img` and `alt` fields.
-All five cards use salon photos supplied on 2026-12-17 (the generated
-images they replaced were removed). Cards show
-the middle 4:3 of a 900 × 780 image, so crop with that window in mind, and
-give a replacement a new file name so browsers don't show a cached copy.
+The five "Our services" tiles come from `homeServiceHighlights` in
+`js/config.js` and are built in `js/site.js` (`.home-service-arch`). Each is
+a portrait photo with an **arch top**, the only rounded shape on a site
+that otherwise uses square corners, with the name, short line and an
+underlined "Learn more" (no arrow) inside the photo over a soft dark fade.
+The whole tile is the link. Five sit across on wide screens; at 860 px and
+below they become a swipeable row that runs to the screen edges. To change
+a photo, update its `img` and `alt` fields: use a 750 × 1050 (5:7) crop,
+keep the subject below the curved top corners, and give it a new file name
+so browsers don't show a cached copy.
 On wider screens, the heading and "View All Services" share a row. On
 phones, the button sits below the heading, which can wrap on narrow screens.
 
@@ -665,6 +670,7 @@ Earlier entries describe the site at the time. See the [current decisions](PROJE
 
 | Date | Change |
 | --- | --- |
+| 2026-12-19 | **Arched service photos; reviews above the gallery.** Home "Our services" now shows five arch-topped portrait photos (750 × 1050, re-cropped from the supplied originals) with the name, short line and underlined "Learn more" inside each photo; a swipeable row at 860 px and below. The reviews row moved between Our services and the gallery. The arches are the one exception to square corners (AGENTS.md). |
 | 2026-12-19 | Prefetch Specials on the homepage, recheck the live offer on open and replace the loading message with a short fade. |
 | 2026-12-19 | Enlarged portraits on Our Specialists, individual profiles and service pages. |
 | 2026-12-19 | Reduced the gap between homepage product images by 80% at desktop and phone widths. |

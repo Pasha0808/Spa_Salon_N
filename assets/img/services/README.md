@@ -1,18 +1,23 @@
 # Home service images
 
-Since 2026-12-17 all five cards use real salon photos supplied by the dev,
-cropped to the same 900 × 780 WebP (the card shows the middle 4:3 of it):
+Since 2026-12-19 the home "Our services" tiles are **arch-topped portrait
+photos**. Each file is a 750 × 1050 (5:7) WebP at quality 82, re-cropped
+from the supplied originals. The arch clips the two top corners, so keep
+the subject in the middle and lower part of the frame.
 
 | File | Source |
 | --- | --- |
-| `skin-ultrasonic-facial.webp` | Facial with an ultrasonic skin scrubber, gloved esthetician |
-| `hair-layered-auburn.webp` | “Alina2”: Alinah’s layered auburn hair with copper highlights (also her first work photo) |
-| `nails-lilac-pink.webp` | Destiny’s lilac and hot-pink set (also her third work photo), upper hand only. Replaced Mariquita’s pink almond set, which repeated the gallery photo below |
-| `brows-shaped.webp` | The supplied brow before-and-after; only the “after” half is used, as a split picture reads poorly at card size |
-| `massage-neck-shoulder.webp` | Knuckles at the neck and shoulder (also Olga’s fourth work photo) |
+| `skin-care-arch.webp` | Facial with an ultrasonic skin scrubber, gloved esthetician |
+| `hair-services-arch.webp` | “Alina2”: Alinah’s layered auburn hair with copper highlights (also her first work photo) |
+| `nail-care-arch.webp` | Destiny’s lilac and hot-pink set (also her third work photo) |
+| `massage-arch.webp` | Knuckles at the neck and shoulder (also Olga’s fourth work photo) |
+| `brows-lashes-arch.webp` | The “after” half of the supplied brow before-and-after. Its original is small, so this file is 429 × 601; a larger brow photo would look sharper |
 
-The AI-generated originals described below were all removed; their rows
-are kept as history.
+From 2026-12-17 to 2026-12-19 the same photos were 900 × 780 landscape
+crops for the earlier white-card layout (`skin-ultrasonic-facial.webp`,
+`hair-layered-auburn.webp`, `nails-lilac-pink.webp`, `massage-neck-shoulder.webp`,
+`brows-shaped.webp`; removed). The AI-generated originals described below
+were removed earlier; their rows are kept as history.
 
 Originally: five AI-generated editorial photographs for the home-page service row. They
 were generated with OpenAI's built-in image generation tool on 2026-11-11,
