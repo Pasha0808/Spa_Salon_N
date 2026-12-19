@@ -383,7 +383,12 @@ const REAL_SPECIALISTS = [
       group("threading", SHARED_THREADING_PRICES),
       group("waxing", SHARED_WAXING_PRICES)
     ],
-    work: []
+    work: [
+      { img: "assets/img/team/work/pinal-brows.webp", label: "Close-up of defined brows and lashes" },
+      { img: "assets/img/team/work/pinal-brow-comparison.webp", label: "Before-and-after comparison of shaped eyebrows" },
+      { img: "assets/img/team/work/pinal-lashes.webp", label: "Close-up of full lashes and a brushed brow" },
+      { img: "assets/img/team/work/pinal-brow-shaping.webp", label: "Shaped eyebrows on a client wearing a black mask" }
+    ]
   },
   {
     slug: "rosemary",

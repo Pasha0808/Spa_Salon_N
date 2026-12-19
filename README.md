@@ -140,7 +140,7 @@ HTML for the latest version numbers.
 <main id="main"> … </main>
 <div id="neha-footer"></div>
 <script src="js/config.js?v=22"></script>
-<script src="js/specialists.js?v=11"></script>
+<script src="js/specialists.js?v=12"></script>
 <script src="js/i18n.js?v=8"></script>
 <script src="js/site.js?v=25"></script>
 <script src="js/main.js?v=6"></script>
@@ -274,8 +274,8 @@ Specials can include promotional prices on the flyer and in the accompanying tex
   profile card and between their work photos and the booking button, and
   nowhere else (not on the Our Specialists cards). Her six photos appear three across on desktop
   and two across on phones. [Olga](https://pasha0808.github.io/Spa_Salon_N/specialist.html?p=olga)
-  also has six work photos, as do Destiny, Mariquita and Charles. Sandy, Sara and Sushma have four each.
-  Kyra, Rosemary and Pinal have none yet. The shared `data-enlarge` dialog also opens
+  also has six work photos, as do Destiny, Mariquita and Charles. Pinal, Sandy, Sara and Sushma
+  have four each in a larger 2×2 grid. Kyra and Rosemary have none yet. The shared `data-enlarge` dialog also opens
   the public specials flyer.
 - The Our Specialists grid is limited to three columns on wide screens,
   two on tablets and one on phones.
@@ -650,7 +650,7 @@ Earlier entries describe the site at the time. See the [current decisions](PROJE
 
 | Date | Change |
 | --- | --- |
-| 2026-12-19 | Added four supplied photos each to the work galleries for Sandy, Sara and Sushma. |
+| 2026-12-19 | Added four supplied photos each to the work galleries for Pinal, Sandy, Sara and Sushma and gave them a larger 2×2 layout. |
 | 2026-12-18 | Updated Neha Gupta’s founder bio on About Us from the supplied profile and enlarged the portrait by up to 50% in width. |
 | 2026-12-17 | **Split Specials layout and staff editor.** Reproduced the supplied holiday flyer as selectable text alongside the full image. Added image rotation, fit or crop, heading and message formatting, and a full-page draft preview. Applied the guarded presentation migration and verified editor permissions. Preserved the recent homepage and portfolio decisions. |
 | 2026-12-17 | **No repeated photos between the service cards and the gallery.** Nail Care now shows Destiny's lilac and pink set (the pink almond set stays in the gallery), and the gallery's massage is Olga's head and neck cradle (the knuckle massage stays on the Massage card). |

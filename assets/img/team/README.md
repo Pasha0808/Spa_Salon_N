@@ -99,6 +99,13 @@ Four brow photos supplied on December 19, including three comparisons.
 The WebP files are `work/sushma-brows.webp`, `work/sushma-brow-comparison.webp`,
 `work/sushma-defined-brows.webp` and `work/sushma-brow-shaping.webp`.
 
+## Pinal’s portfolio
+
+Four supplied photos show brows, lashes and a brow shaping comparison.
+The WebP files are `work/pinal-brows.webp`, `work/pinal-brow-comparison.webp`,
+`work/pinal-lashes.webp` and `work/pinal-brow-shaping.webp`. Galleries with
+four photos use a 2×2 grid.
+
 For another portfolio, use the same `{ img, label }` entries. Check the 4:5
 thumbnail crop and full image, then bump the specialist script version
 on all pages. The eight homepage gallery images have a [separate manifest](../gallery/README.md).
