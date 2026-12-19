@@ -62,6 +62,11 @@ the order they happened.
 
 “Dev” means the developer and “owner” means the salon owner.
 
+### 2026-12-19: Tighter product carousel
+
+- Reduced the gap between product images by 80%, from 24 to 4.8 px on
+  desktop and from 14 to 2.8 px on phones.
+
 ### 2026-12-19: Larger portfolios and square corners
 
 - The developer asked to make the three-column work galleries larger and

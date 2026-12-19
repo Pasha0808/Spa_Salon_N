@@ -650,6 +650,7 @@ Earlier entries describe the site at the time. See the [current decisions](PROJE
 
 | Date | Change |
 | --- | --- |
+| 2026-12-19 | Reduced the gap between homepage product images by 80% at desktop and phone widths. |
 | 2026-12-19 | Widened the work galleries with five or more photos and made corners square across the site. |
 | 2026-12-19 | Added four supplied photos each to the work galleries for Pinal, Sandy, Sara and Sushma and gave them a larger 2×2 layout. |
 | 2026-12-18 | Updated Neha Gupta’s founder bio on About Us from the supplied profile and enlarged the portrait by up to 50% in width. |
