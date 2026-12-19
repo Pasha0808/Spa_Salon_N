@@ -62,7 +62,14 @@ the order they happened.
 
 “Dev” means the developer and “owner” means the salon owner.
 
-### 2026-12-17 (update 14, newest): split Specials page and staff preview
+### 2026-12-18: Neha Gupta’s founder bio
+
+- Updated The Founder on About Us with the five paragraphs supplied in
+  `Neha_Profile.docx`, including Neha’s 25+ years in the Baltimore community.
+  The March 2013 opening now appears in the bio. Our story focuses on the
+  Pikesville spa.
+
+### 2026-12-17 (update 14): split Specials page and staff preview
 
 - The developer asked to fill the screen with the image on the left and
   the exact flyer text on the right. The initial heading, five offers,
@@ -820,10 +827,9 @@ owner on 2026-11-10. Do not mention it.
 <https://www.nehathreading.com/gift-cards> ("Select your design, preview it,
 and send or print it immediately").
 
-**Story:** Neha Gupta has been part of the Baltimore community for "over 18
-years" (the old site's wording; it is out of date, see §7). She worked in
-several salons before opening her own and is known throughout Maryland for
-threading. The 6,000+ sq ft Pikesville spa was formally opened in March 2013
+**Story:** Neha Gupta has been part of the Baltimore community for over 25
+years (per the supplied `Neha_Profile.docx`, December 18, 2026) and is
+known throughout Maryland for her threading artistry. The 6,000+ sq ft Pikesville spa was formally opened in March 2013
 by Baltimore Mayor Stephanie Rawlings-Blake. It has a hair salon and
 treatment rooms for facials, massages and body treatments. Highlights:
 Vichy showers and Ayurvedic face and body treatments. Old-site tagline:
@@ -872,7 +878,6 @@ Waiting on the dev or the owner:
 | **Confirm all supplied portraits are approved for public use** | Neha has no services for now and remains only in The Founder section |
 | Optional short biographies and Instagram links for the real team | Current bios are concise factual summaries of each supplied menu; no social handles were invented |
 | **Careers wording**: which roles, how to apply | `careers.html` |
-| **How many years** Neha has been in Baltimore (the old site's "over 18" is out of date; a client review says 19 as a customer) | `about.html` |
 | **Gift certificates** | Confirm a working checkout before switching domains or disabling the old site. Test the navigation, gift band and Gift Certificates page. |
 | **Staff publishing check** | Have the editor sign in, check the seasonal wording and dates, preview the image fit and verify the next approved publication on the public page. Local and review pages use the same live Supabase data. |
 | **Where form emails should go** and a server to send them (`formEndpoint`). The prototype opens the visitor's email app, which is unreliable for visitors without one configured | Booking, contact and careers forms |
