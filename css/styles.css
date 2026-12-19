@@ -850,6 +850,18 @@ fieldset.service-field { border: 0; min-width: 0; }
   background: radial-gradient(ellipse at 70% 32%, #fffefb, var(--cream));
 }
 .specials-sheet:has(.special-art[hidden]) { grid-template-columns: 1fr; }
+.special-art.pending { visibility: hidden; }
+/* On a slow connection the heading and contact link remain available. */
+@media (scripting: enabled) {
+  .specials-sheet[aria-busy="true"] .special-copy { animation: special-wait 600ms step-end; }
+  .specials-sheet[aria-busy="true"] #special-note { display: none; }
+  @keyframes special-wait { from { visibility: hidden; } to { visibility: visible; } }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .specials-sheet[aria-busy="false"] .special-copy,
+  .specials-page .special-art:not(.pending) { animation: special-reveal 180ms ease-out; }
+  @keyframes special-reveal { from { opacity: 0; } to { opacity: 1; } }
+}
 [data-enlarge] { cursor: zoom-in; }
 .special-art {
   display: block;

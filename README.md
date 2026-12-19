@@ -90,7 +90,7 @@ careers.html              Careers (with enquiry form)
 gift-certificates.html    Gift Certificates (linked by the facts strip and footer)
 specials.html             Current offer and contact link
 login.html                Staff sign-in and specials editor
-js/specials.js            Public display, sign-in, upload and publishing
+js/specials.js            Homepage prefetch, public display, sign-in, upload and publishing
 supabase/specials.sql     Initial database and Storage policies
 supabase/specials-presentation.sql   Rotation, image fit and text formatting
 contact.html              Contact Us (details, form, map, FAQ)
@@ -154,8 +154,8 @@ one place**, `js/site.js`.
   dark page heading and turn solid white on scroll. Specials and Login use a solid header.
 - `data-no-cta` on `<body>` omits the gift band on Booking, Gift Certificates,
   Specials and Staff login. All four keep the bottom footer links.
-- Only `specials.html` and `login.html` load `js/specials.js` after `js/main.js`.
-  The editor and public flyer share rendering logic.
+- `index.html` loads `js/specials.js` asynchronously for background prefetch.
+  `specials.html` and `login.html` load it after `js/main.js` to share rendering logic.
 - The `?v=N` on CSS and JS addresses is a cache-buster. **Raise it on every
   page when that file changes**, or returning visitors see the old version.
 
@@ -327,7 +327,7 @@ an `img` shows the picture; without one it shows the brand name.
 | `formEndpoint` | Where forms are sent. Empty = open the visitor's email app (see §5) |
 | `giftCardUrl` | Gift banner, menu and gift certificates shop links |
 | `cancellationPolicy` | Shared policy headings and terms rendered on Services and Booking |
-| `specialsUrl` | Supabase project origin for both specials pages. See [editor setup](#staff-specials-editor). |
+| `specialsUrl` | Supabase project origin for homepage prefetch, Specials and staff login. See [editor setup](#staff-specials-editor). |
 | `initialSpecial` | Initial heading, message, image description and flyer used at revision zero. A saved text-only edit can still use that image. |
 | `socials` | Footer and Contact page links. An empty `url` hides that network |
 | `announcement`, `announcementShort`, `announcementTag`, `announcementCta` | The specials bar: main line, the shorter phone line, the optional small tag (empty = no tag; currently off) and the button text. Keep them evergreen (no dates or prices): staff change the offer itself. `newClientOffer` controls the home hero discount |
@@ -559,6 +559,21 @@ files. Publishing an offer needs no Git push.
    previous database revision. To restore a prior offer, republish its
    saved text and artwork through the editor.
 
+#### Opening Specials
+
+The homepage requests the public offer and flyer at low priority unless
+the browser reports Save Data. Only the public row and fetch time go in
+`sessionStorage`. The browser caches the image normally. The next Specials
+visit in that tab consumes the row if it is under 60 seconds old and
+checks Supabase for a new revision immediately. A staff publish clears
+any pending preview in that tab. The editor always reads from Supabase.
+
+Direct visits, expired previews and blocked storage use the live request.
+If it fails without a recent preview, visitors see the contact prompt.
+If only the image fails, the offer text remains available. Check both
+the homepage link and a direct reload when testing. The short fade skips
+visitors who prefer reduced motion.
+
 #### Troubleshooting and testing
 
 | Symptom | What to check |
@@ -650,6 +665,7 @@ Earlier entries describe the site at the time. See the [current decisions](PROJE
 
 | Date | Change |
 | --- | --- |
+| 2026-12-19 | Prefetch Specials on the homepage, recheck the live offer on open and replace the loading message with a short fade. |
 | 2026-12-19 | Enlarged portraits on Our Specialists, individual profiles and service pages. |
 | 2026-12-19 | Reduced the gap between homepage product images by 80% at desktop and phone widths. |
 | 2026-12-19 | Widened the work galleries with five or more photos and made corners square across the site. |

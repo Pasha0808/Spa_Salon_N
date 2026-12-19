@@ -62,6 +62,13 @@ the order they happened.
 
 “Dev” means the developer and “owner” means the salon owner.
 
+### 2026-12-19: Faster opening for Specials
+
+- The developer noticed a delay and a loading message after clicking
+  “See the offers”. The homepage now fetches the offer and flyer in the
+  background. Specials uses that preview for up to one minute while it
+  checks for staff edits. The content fades in unless reduced motion is on.
+
 ### 2026-12-19: Larger specialist portraits
 
 - Enlarged specialist portraits by about 30% where space allows. The team

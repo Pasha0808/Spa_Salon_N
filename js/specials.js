@@ -8,7 +8,7 @@
   let key;
   let token;
 
-  const art = image.parentElement;
+  const art = image?.parentElement;
   const typeOptions = {
     color: ["Pine", "Olive", "Ink", "Berry", "Plum", "Navy", "Clay", "Teal"],
     size: ["Small", "Medium", "Large", "Extra large"],
@@ -102,18 +102,27 @@
     return response;
   }
 
-  async function loadKey() {
-    const response = await fetch(origin + "/storage/v1/object/public/site-config/publishable.txt");
+  async function loadKey(options) {
+    const response = await fetch(origin + "/storage/v1/object/public/site-config/publishable.txt", options);
     const value = (await response.text()).trim();
     if (!response.ok || !value.startsWith("sb_publishable_")) throw new Error("Missing public configuration");
     return value;
   }
 
   const row = "/rest/v1/salon_special?id=eq.1";
-  async function readSpecial() {
-    const response = await request(row);
+  async function readRecord(options) {
+    const response = await request(row, options);
     const [record] = await response.json();
+    return record;
+  }
+
+  function toSpecial(record) {
     if (record.revision === 0) return { ...initialSpecial, revision: 0, path: null };
+    if (!Number.isInteger(record.revision) || typeof record.message !== "string" ||
+        typeof record.heading !== "string" || typeof record.description !== "string" ||
+        (record.image && !/^[0-9a-f-]{36}\.(jpg|png|webp)$/.test(record.image))) {
+      throw new Error("Invalid special");
+    }
     return {
       ...record,
       path: record.image,
@@ -121,24 +130,64 @@
     };
   }
 
+  // Pass only public content to the next Specials visit in this tab.
+  const cacheKey = "neha:special:" + origin;
+  if (document.body.classList.contains("home-page")) {
+    if (!origin || navigator.connection?.saveData) return;
+    try {
+      const options = { priority: "low", signal: AbortSignal.timeout?.(10000) };
+      key = await loadKey(options);
+      const record = await readRecord(options);
+      const flyer = new Image();
+      flyer.fetchPriority = "low";
+      flyer.src = toSpecial(record).image;
+      sessionStorage.setItem(cacheKey, JSON.stringify({ time: Date.now(), record }));
+    } catch {
+      // Direct loading still works if prefetch or tab storage is unavailable.
+    }
+    return;
+  }
+
+  function takePrefetch() {
+    try {
+      const saved = sessionStorage.getItem(cacheKey);
+      sessionStorage.removeItem(cacheKey);
+      if (!saved) return;
+      const { time, record } = JSON.parse(saved);
+      const age = Date.now() - time;
+      if (age >= 0 && age < 60000) return toSpecial(record);
+    } catch {
+      // Storage can be disabled in private browsing.
+    }
+  }
+
   if (!login) {
+    const sheet = document.querySelector(".specials-sheet");
+    function display(special) {
+      if (image.getAttribute("src") !== special.image) {
+        art.classList.add("pending");
+        art.hidden = false;
+        image.onload = () => art.classList.remove("pending");
+        image.onerror = () => { art.hidden = true; };
+      }
+      show(special);
+      sheet.setAttribute("aria-busy", "false");
+    }
+
     if (!origin) {
-      show(initialSpecial);
-      art.hidden = false;
+      display(initialSpecial);
       return;
     }
-    // Avoid displaying a past promotion while retrieving the current one.
-    note.textContent = "";
-    heading.textContent = "Loading specials…";
+    const prefetched = takePrefetch();
+    if (prefetched) display(prefetched);
+    // Always recheck for a staff update, even after an instant first render.
     try {
-      key = await loadKey();
-      const special = await readSpecial();
-      show(special);
-      await image.decode();
-      art.hidden = false;
+      const options = { signal: AbortSignal.timeout?.(10000) };
+      key = await loadKey(options);
+      const current = toSpecial(await readRecord(options));
+      if (current.revision !== prefetched?.revision) display(current);
     } catch {
-      heading.textContent = "Current specials";
-      note.textContent = "Please contact us for this week’s offers.";
+      sheet.setAttribute("aria-busy", "false");
     }
     return;
   }
@@ -282,7 +331,7 @@
         token = null;
         return;
       }
-      openEditor(await readSpecial());
+      openEditor(toSpecial(await readRecord()));
     } catch (error) {
       token = null;
       loginStatus.textContent = error.status === 400 ? "Check your email and password and try again." :
@@ -370,6 +419,8 @@
       }
       const savedImage = path ? origin + "/storage/v1/object/public/specials/" + path : initialSpecial.image;
       published = { ...changes, revision, path, image: savedImage };
+      // Discard any earlier homepage visit before the editor checks the result.
+      try { sessionStorage.removeItem(cacheKey); } catch { /* Storage is optional. */ }
       showArt(editArt, editImage, published);
       if (previewUrl) URL.revokeObjectURL(previewUrl);
       previewUrl = null;
