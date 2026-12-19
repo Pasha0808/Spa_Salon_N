@@ -34,10 +34,10 @@ agents are in [AGENTS.md](AGENTS.md).
 | Topic | Decision |
 | --- | --- |
 | Name | **Neha Salon & Spa**. The logo reads NEHA / SALON & SPA. Web address, email and social accounts keep "nehathreading" |
-| Look | **Square corners throughout** with the warm palette, soft shadows and existing type (§4). The one exception: the arch-topped home service photos. |
+| Look | **Square corners throughout** with the warm palette, soft shadows and existing type (§4). The one exception: the pointed Mughal-arch home service photos. |
 | Colour | **Warm khaki and olive green** inspired by the owner's 2026-11-11 reference image, with cream backgrounds and tiny orange accents |
 | Hero | Full-screen HD background video using the latest 2026-12-07 review clip. Launch approval and usage rights are pending |
-| Home page | Video hero → thin facts strip → **five arch-topped service photos** with the name and an underlined "Learn more" inside (swipeable on phones) → one slim row of reviews in italic serif, no boxes → gallery of **eight salon photos** ("Fresh from the chair", square corners, 5 px gaps) → product strip (reviews, gallery and products share one background) → **khaki “Give the Gift of Self Care” band** |
+| Home page | Video hero → thin facts strip → **five pointed Mughal-arch service photos** with the name and an underlined "Learn more" inside (swipeable on phones) → one slim row of reviews in italic serif, no boxes → gallery of **eight salon photos** ("Fresh from the chair", square corners, 5 px gaps) → product strip (reviews, gallery and products share one background) → **khaki “Give the Gift of Self Care” band** |
 | Header | **No phone number in the menu bar.** Phone is in the footer and on the Contact and Booking pages |
 | Languages | **English only.** The EN / ES switch was removed on 2026-11-11. The Spanish text is kept in the code, switched off (`languageSwitch` in `js/config.js`) |
 | Locations | **One: Pikesville.** Canton is closed. No "two locations" wording anywhere |
@@ -61,6 +61,17 @@ Newest first. Several rounds on one day are numbered "update 1, 2, …" in
 the order they happened.
 
 “Dev” means the developer and “owner” means the salon owner.
+
+### 2026-12-19 (later): Pointed Mughal arches
+
+- The dev liked the arches but asked for more creative shapes. Claude
+  mocked up five: leaf petals, pointed Mughal arches, arches with an
+  offset doorway frame, capsules in a wave and interlocking up-and-down
+  arches. The dev chose **pointed Mughal arches** (a nod to Neha's roots
+  and the salon's threading and henna). Done: the shape is an SVG mask
+  (`assets/img/arch-mughal.svg`) on the photo layer only, so the keyboard
+  focus ring on each tile is not clipped. Words and "Learn more" stay
+  inside the photo; phones keep the swipeable row.
 
 ### 2026-12-19: Arched service photos; reviews between services and gallery
 
@@ -814,7 +825,7 @@ serif headings and soft shadows.
   forms. Use soft shadows and the existing border colours.
 - Headings in *Cormorant Garamond*, mixed case with italic accents. Body
   text and the NEHA wordmark in *Jost*.
-- The home service showcase uses five **arch-topped portrait photos** with
+- The home service showcase uses five **pointed Mughal-arch portrait photos** with
   the name, a short line and an underlined "Learn more" inside each photo.
   The arches are the one deliberate exception to square corners (dev
   choice, 2026-12-19). The full Services page keeps the complete 12-service

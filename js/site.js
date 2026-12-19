@@ -279,13 +279,13 @@
     const detailed = wrap.dataset.serviceTiles === "detailed";
     const featured = wrap.dataset.serviceTiles === "featured";
     if (featured) {
-      // Home "Our services": arch-topped portrait photos with the name, short
-      // line and an underlined "Learn more" (no arrow) inside the photo (dev
-      // choice, 2026-12-19; the one exception to the square-corner rule).
+      // Home "Our services": pointed Mughal-arch portrait photos with the name,
+      // short line and an underlined "Learn more" (no arrow) inside the photo
+      // (dev choice, 2026-12-19; the one exception to the square-corner rule).
       // The whole tile is the link.
       wrap.innerHTML = featuredServices.map(s => `
       <a class="home-service-arch" href="${esc(s.href)}">
-        <img src="${esc(s.img)}" alt="${esc(serviceText(s, "alt"))}" width="750" height="1050" loading="lazy" decoding="async">
+        <span class="home-service-arch-photo"><img src="${esc(s.img)}" alt="${esc(serviceText(s, "alt"))}" width="750" height="1050" loading="lazy" decoding="async"></span>
         <span class="home-service-arch-text">
           <strong>${esc(serviceText(s, "name"))}</strong>
           <small>${esc(serviceText(s, "blurb"))}</small>

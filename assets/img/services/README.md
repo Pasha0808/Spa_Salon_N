@@ -1,9 +1,10 @@
 # Home service images
 
 Since 2026-12-19 the home "Our services" tiles are **arch-topped portrait
-photos**. Each file is a 750 × 1050 (5:7) WebP at quality 82, re-cropped
-from the supplied originals. The arch clips the two top corners, so keep
-the subject in the middle and lower part of the frame.
+photos** with a pointed Mughal-arch top (mask: `../arch-mughal.svg`).
+Each file is a 750 × 1050 (5:7) WebP at quality 82, re-cropped from the
+supplied originals. The pointed top hides the upper corners and about a
+third of the top edge, so keep the subject in the middle and lower part.
 
 | File | Source |
 | --- | --- |
