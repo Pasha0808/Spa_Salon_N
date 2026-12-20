@@ -398,49 +398,84 @@ h1 em, h2 em { font-style: italic; color: inherit; }
 /* Bottom padding halved (30 → 15 px) with the gallery's top padding, so the
    space between the service cards and "@nehathreading" is half what it was
    (130 → 65 px; dev request, 2026-12-17) */
-.services-showcase { padding: 28px 0 15px; background: var(--cream); }
-.services-showcase-head {
-  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center;
-  gap: 4px 20px; margin-bottom: 18px;
+.services-showcase { padding: clamp(28px, 3.3vw, 52px) 0 15px; background: var(--cream); }
+#services > .container { max-width: 1700px; padding-inline: clamp(12px, 1.2vw, 20px); }
+.services-showcase-head { text-align: center; margin-bottom: clamp(18px, 2.4vw, 38px); }
+.services-showcase-head .eyebrow {
+  display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 8px;
 }
-.services-showcase-head .eyebrow { grid-column: 1 / -1; margin-bottom: 0; }
-.services-showcase-head h2 { font-size: clamp(1.9rem, 3.5vw, 3.3rem); text-wrap: balance; }
-.services-showcase-head .btn { justify-self: start; min-height: 44px; padding: 10px 20px; }
-/* Round-arch portrait tiles with a thin olive "doorway" frame set up and to
-   the right, the one deliberate exception to the square corners used
-   elsewhere (dev choice, 2026-12-20, after round and pointed arches). The
-   frame is a two-layer box-shadow that follows the arch: a cream layer 1 px
-   smaller sits over an olive one, leaving a 1 px olive line.
-   Photos are 750 × 1050 (5:7) in assets/img/services/; the name, short line
-   and underlined "Learn more" sit inside the photo. Five across on wide
-   screens; a swipeable row at 860 px and below. */
-.home-services-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(20px, 1.6vw, 30px); padding: 14px 14px 0 0; }
-/* The row fills the screen with thin side margins; at 1700 px it stops, so an
-   arch is at most about 20% wider than in the earlier 1500 px row (dev request,
-   2026-12-20). Phones and tablets keep the swipeable row below. */
-@media (min-width: 861px) { #services > .container { max-width: 1700px; padding-inline: clamp(12px, 1.2vw, 20px); } }
-.home-service-arch {
-  position: relative; display: block; min-width: 0; aspect-ratio: 5 / 7;
-  color: #fff; text-align: center;
+.services-showcase-head .eyebrow::before,
+.services-showcase-head .eyebrow::after {
+  content: ""; width: 32px; height: 1px; background: currentColor; opacity: 0.6;
 }
-.home-service-arch-photo {
-  position: absolute; inset: 0; overflow: hidden; background: var(--forest-ink);
-  border-radius: 999px 999px 0 0;
-  box-shadow: 12px -12px 0 -1px var(--cream), 12px -12px 0 0 var(--forest);
+.services-showcase-head h2 { font-size: clamp(2rem, 3.6vw, 3.45rem); text-wrap: balance; }
+.services-showcase-action { text-align: center; margin-top: clamp(12px, 1.8vw, 24px); }
+.services-showcase-action .text-link { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 0; }
+.services-showcase-action .text-link span { font-size: 1.3em; }
+
+/* Let the panels' bounding boxes overlap so only a narrow diagonal seam
+   separates them. The clip also keeps clicks off the neighboring panel. */
+.home-services-grid {
+  --service-cut: clamp(22px, 3vw, 44px);
+  --service-seam: 4px;
+  display: flex;
 }
-.home-service-arch:hover { color: #fff; }
-.home-service-arch img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
-.home-service-arch:hover img, .home-service-arch:focus-visible img { transform: scale(1.04); }
-/* A soft dark fade at the bottom keeps the white words readable */
-.home-service-arch-photo::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(180deg, rgba(30, 32, 24, 0) 46%, rgba(30, 32, 24, 0.5) 70%, rgba(30, 32, 24, 0.82) 100%);
+.home-service-panel {
+  --top-start: var(--service-cut);
+  --bottom-end: calc(100% - var(--service-cut));
+  position: relative; isolation: isolate;
+  display: flex; flex: 1 1 0; min-width: 0; min-height: clamp(300px, 32vw, 510px);
+  align-items: flex-end; justify-content: center; text-align: center;
+  padding: clamp(14px, 2vw, 32px) calc(var(--service-cut) + 4px);
+  clip-path: polygon(var(--top-start) 0, 100% 0, var(--bottom-end) 100%, 0 100%);
+  background: var(--forest-ink); color: #fffdf5;
 }
-.home-service-arch-text { position: absolute; z-index: 1; left: 12px; right: 12px; bottom: clamp(16px, 1.8vw, 26px); display: flex; flex-direction: column; align-items: center; }
-.home-service-arch strong { font-family: var(--serif); font-size: clamp(1.4rem, 1.9vw, 2rem); font-weight: 500; line-height: 1.05; text-shadow: 0 1px 12px rgba(0, 0, 0, 0.35); }
-.home-service-arch small { margin-top: 7px; color: rgba(255, 255, 255, 0.88); font-size: 0.62rem; letter-spacing: 0.15em; text-transform: uppercase; }
-.home-service-arch .text-link { margin-top: 12px; font-size: 0.64rem; color: #fff; }
-@media (prefers-reduced-motion: reduce) { .home-service-arch img { transition: none; } .home-service-arch:hover img, .home-service-arch:focus-visible img { transform: none; } }
+.home-service-panel + .home-service-panel { margin-inline-start: calc(var(--service-seam) - var(--service-cut)); }
+.home-service-panel:first-child { --top-start: 0%; padding-inline-start: 12px; }
+.home-service-panel:last-child { --bottom-end: 100%; padding-inline-end: 12px; }
+.home-service-panel:hover { color: #fffdf5; }
+.home-service-panel img {
+  position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%;
+  object-fit: cover; object-position: center 45%; transition: transform 0.45s ease;
+}
+.home-service-panel::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(0deg, rgb(20 21 13 / 90%) 0%, rgb(20 21 13 / 66%) 27%, transparent 72%);
+}
+.home-service-panel-copy { display: grid; justify-items: center; gap: 5px; }
+.home-service-panel strong { font: 600 clamp(1.35rem, 2.25vw, 2.4rem)/1.02 var(--serif); }
+.home-service-panel small { font-size: clamp(0.78rem, 1vw, 1rem); line-height: 1.35; }
+.home-service-panel .text-link { margin-top: 5px; color: inherit; font-size: 0.65rem; }
+/* The default outer outline is clipped by the panel shape. */
+.home-service-panel:focus-visible .home-service-panel-copy { outline: 2px solid #fffdf5; outline-offset: 5px; }
+@media (min-width: 861px) and (hover: hover) and (pointer: fine) {
+  .home-service-panel { transition: flex-grow 0.35s ease; }
+  .home-service-panel:hover { flex-grow: 1.28; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .home-service-panel:hover img { transform: scale(1.04); }
+}
+@media (max-width: 860px) {
+  .home-services-grid { flex-direction: column; --service-cut: 14px; }
+  .home-service-panel {
+    --top-start: var(--service-cut);
+    --bottom-end: calc(100% - var(--service-cut));
+    flex: auto; min-height: clamp(124px, 25vw, 172px);
+    align-items: center; justify-content: flex-start; text-align: left;
+    padding: 24px clamp(20px, 6vw, 48px);
+    clip-path: polygon(0 var(--top-start), 100% 0, 100% var(--bottom-end), 0 100%);
+  }
+  .home-service-panel + .home-service-panel { margin: calc(var(--service-seam) - var(--service-cut)) 0 0; }
+  .home-service-panel:first-child { padding-inline-start: clamp(20px, 6vw, 48px); }
+  .home-service-panel:last-child { padding-inline-end: clamp(20px, 6vw, 48px); }
+  .home-service-panel::before {
+    background: linear-gradient(90deg, rgb(20 21 13 / 90%), rgb(20 21 13 / 62%) 52%, rgb(20 21 13 / 8%));
+  }
+  .home-service-panel-copy { justify-items: start; }
+  .home-service-panel strong { font-size: clamp(1.52rem, 4.6vw, 2.2rem); }
+  .home-service-panel:nth-child(3) img { object-position: center 28%; }
+  .home-service-panel:last-child img { object-position: center 32%; }
+}
 
 /* Gift certificate banner: a warm, editorial echo of the approved reference. */
 .gift-banner-wrap { padding: 0 0 70px; background: var(--cream); }
@@ -1158,7 +1193,6 @@ body:has(#draft-preview[open]) { overflow: hidden; }
 
 @media (max-width: 860px) {
   #gallery { padding-top: 38px; } /* half of 76px, see #gallery above */
-  .services-showcase-head h2 { font-size: clamp(1.4rem, 3.7vw, 1.9rem); }
   .section { padding: 76px 0; }
   .products-section { padding: 36px 0 32px; }
   .products-section .section-head { margin-bottom: 18px; }
@@ -1167,14 +1201,6 @@ body:has(#draft-preview[open]) { overflow: hidden; }
   .split-photo:not(.founder-photo) { aspect-ratio: 16 / 10; }
   .split-reverse .split-photo { order: 0; }
   .needs-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  /* Arches become a swipeable row that bleeds to the screen edges */
-  .home-services-grid {
-    grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 30%;
-    overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
-    margin-inline: -28px; padding: 14px 28px 6px; scroll-padding-inline: 28px;
-  }
-  .home-services-grid::-webkit-scrollbar { display: none; }
-  .home-service-arch { scroll-snap-align: start; }
   .gift-banner { grid-template-columns: 1fr 1fr; }
   .gift-banner-title { grid-column: 1 / -1; }
   .gift-in-person { grid-template-columns: 1fr 1fr; }
@@ -1215,13 +1241,6 @@ body:has(#draft-preview[open]) { overflow: hidden; }
   .reviews-slim .review { flex: 0 0 82%; scroll-snap-align: center; padding: 4px 20px; }
   .reviews-slim .review:nth-child(odd) { border-left: 1px solid var(--line); }
   .reviews-slim .review:first-child { border-left: 0; }
-  .services-showcase { padding: 24px 0 13px; }
-  .services-showcase-head { grid-template-columns: minmax(0, 1fr); margin-bottom: 16px; }
-  .services-showcase-head h2 { font-size: clamp(1.4rem, 5.8vw, 1.9rem); }
-  .services-showcase-head .btn { margin-top: 6px; }
-  .home-services-grid { grid-auto-columns: 58%; gap: 26px; margin-inline: -20px; padding-inline: 20px; scroll-padding-inline: 20px; }
-  .home-service-arch strong { font-size: 1.45rem; }
-  .home-service-arch small { font-size: 0.58rem; }
   .gift-band { padding: 48px 0; }
   .gift-banner { grid-template-columns: 1fr; gap: 28px; padding: 38px 26px; }
   .gift-banner-title { grid-column: auto; }

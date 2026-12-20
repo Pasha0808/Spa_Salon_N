@@ -1,10 +1,10 @@
 # Home service images
 
-Since 2026-12-19 the home "Our services" tiles are **arch-topped portrait
-photos** with a round arch top and an offset "doorway" frame (drawn in
-CSS). Each file is a 750 × 1050 (5:7) WebP at quality 82, re-cropped from
-the supplied originals. The arch clips the two top corners, so keep the
-subject in the middle and lower part of the frame.
+The home "Our services" strip uses portrait WebP crops from the supplied
+originals, mostly 750 × 1050 (5:7) at quality 82. These files were prepared
+for the earlier arches and still use the same filenames. CSS clips the
+panels at a diagonal and crops them into wide banners on smaller screens.
+Check both layouts when replacing a photo.
 
 | File | Source |
 | --- | --- |

@@ -109,7 +109,7 @@ assets/img/               neha-mark.svg (logo mark + favicon), leaf-line.svg
 assets/img/products/      The four brand pictures in the home page strip
 assets/img/gallery/       The salon's eight photos in Fresh from the chair (replaced 2026-12-17;
                           square corners, 5 px gaps, 4 px on phones)
-assets/img/services/      Home "Our services" arch photos (salon photos), 750 × 1050 WebP
+assets/img/services/      Home "Our services" portrait crops (salon photos), 750 × 1050 WebP
 assets/img/team/          Supplied real-team portraits, optimized to 800 × 1000 WebP
 assets/img/team/work/     Specialist portfolio photos
 assets/img/holiday-specials.webp    Initial flyer from Special.PNG
@@ -283,7 +283,7 @@ Specials can include promotional prices on the flyer and in the accompanying tex
 ### Home page sections
 
 The video hero is followed by the facts strip (`.info-strip`), "Our services"
-arches (`.services-showcase`), one slim row of reviews (`.reviews-slim`: full
+photo strip (`.services-showcase`), one slim row of reviews (`.reviews-slim`: full
 screen width, no boxes, set in the italic serif), the gallery and the product
 strip. The reviews sit between the services and the gallery so the two photo
 sections are not side by side (2026-12-19).
@@ -293,22 +293,15 @@ three share one background. The "Give the Gift of Self Care" band
 footer on every page except Booking, Gift Certificates, Specials and Staff Login.
 The bottom footer links to the policy on `services.html#cancellation-policy`.
 
-The five "Our services" tiles come from `homeServiceHighlights` in
-`js/config.js` and are built in `js/site.js` (`.home-service-arch`). Each is
-a portrait photo with a **round arch top and a thin olive "doorway" frame**
-set 12 px up and to the right (a two-layer `box-shadow` on
-`.home-service-arch-photo`), the only rounded element on a site that
-otherwise uses square corners, with the name, short line and an
-underlined "Learn more" (no arrow) inside the photo over a soft dark fade.
-The whole tile is the link. Five sit across on wide screens, in a row that
-fills the screen with thin side margins up to 1700 px (each arch at most
-about 20% wider than in the earlier 1500 px row); at 860 px and
-below they become a swipeable row that runs to the screen edges. To change
-a photo, update its `img` and `alt` fields: use a 750 × 1050 (5:7) crop,
-keep the subject below the curved top, and give it a new file name
-so browsers don't show a cached copy.
-On wider screens, the heading and "View All Services" share a row. On
-phones, the button sits below the heading, which can wrap on narrow screens.
+The five "Our services" panels come from `homeServiceHighlights` in
+`js/config.js` and are built in `js/site.js` (`.home-service-panel`). Each
+photo links to its service and shows the name, short description and an
+underlined "Learn more" over a dark fade. On wide screens the panels form
+a single strip with diagonal joins and thin margins. At 860 px and below
+they stack as full-width banners with diagonals between them. The heading
+is centered above the photos, with "View All Services" below. To replace
+a photo, update its `img` and `alt` fields, use a new filename and check the
+portrait and banner crops at both widths.
 
 **Backup:** the earlier "What brings you in today?" icon row is saved in
 `backups/what-brings-you-in.html`, with restore instructions at the top.
@@ -398,7 +391,7 @@ current design direction and its history.
 - Service icons are small line drawings in `js/site.js` (`ICONS`), keyed by
   the service's slug. A service without one gets a leaf.
 - Useful classes: `.section`, `.section-mist`, `.page-hero`,
-  `.home-services-grid` / `.home-service-card` (photo-led home services),
+  `.home-services-grid` / `.home-service-panel` (photo-led home services),
   `.gift-banner` (home and Gift Certificates page), `.service-cards`
   (Services page), `.split`
   (photo + text), `.card`, `.service-layout` (content + side panel),
@@ -674,6 +667,7 @@ Earlier entries describe the site at the time. See the [current decisions](PROJE
 
 | Date | Change |
 | --- | --- |
+| 2026-12-20 | **Diagonal service strip.** Five linked photos with diagonal joins sit below the centered Our Services heading. Phones and small tablets stack the panels, with View All Services below. |
 | 2026-12-20 | **Wider service arches.** On screens wider than 860 px the row fills the screen with thin margins (12–20 px) up to 1700 px and the gaps are a little tighter: arches are about 6–7% wider at 1024–1440 px (the row already nearly filled those screens) and about 20% wider from 1680 px up. |
 | 2026-12-20 | **Doorway arches for the service photos.** Round arches with a thin olive frame offset up and to the right (B3) replace the pointed Mughal arches; the mask file was removed. |
 | 2026-12-19 | **Pointed Mughal arches for the service photos.** After five more shape mockups, the dev chose pointed arches. The shape is an SVG mask on the photo layer only, so the link's focus ring stays visible. |

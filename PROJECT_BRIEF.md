@@ -34,10 +34,10 @@ agents are in [AGENTS.md](AGENTS.md).
 | Topic | Decision |
 | --- | --- |
 | Name | **Neha Salon & Spa**. The logo reads NEHA / SALON & SPA. Web address, email and social accounts keep "nehathreading" |
-| Look | **Square corners throughout** with the warm palette, soft shadows and existing type (§4). The one exception: the arched home service photos with their offset "doorway" frames. |
+| Look | **Square corners throughout** with the warm palette, soft shadows and existing type (§4). |
 | Colour | **Warm khaki and olive green** inspired by the owner's 2026-11-11 reference image, with cream backgrounds and tiny orange accents |
 | Hero | Full-screen HD background video using the latest 2026-12-07 review clip. Launch approval and usage rights are pending |
-| Home page | Video hero → thin facts strip → **five round-arch service photos with offset "doorway" frames** with the name and an underlined "Learn more" inside (swipeable on phones) → one slim row of reviews in italic serif, no boxes → gallery of **eight salon photos** ("Fresh from the chair", square corners, 5 px gaps) → product strip (reviews, gallery and products share one background) → **khaki “Give the Gift of Self Care” band** |
+| Home page | Video hero → thin facts strip → **five service photos in a diagonal strip** with the name and an underlined "Learn more" inside (stacked on phones and small tablets) → one slim row of reviews in italic serif, no boxes → gallery of **eight salon photos** ("Fresh from the chair", square corners, 5 px gaps) → product strip (reviews, gallery and products share one background) → **khaki “Give the Gift of Self Care” band** |
 | Header | **No phone number in the menu bar.** Phone is in the footer and on the Contact and Booking pages |
 | Languages | **English only.** The EN / ES switch was removed on 2026-11-11. The Spanish text is kept in the code, switched off (`languageSwitch` in `js/config.js`) |
 | Locations | **One: Pikesville.** Canton is closed. No "two locations" wording anywhere |
@@ -61,6 +61,14 @@ Newest first. Several rounds on one day are numbered "update 1, 2, …" in
 the order they happened.
 
 “Dev” means the developer and “owner” means the salon owner.
+
+### 2026-12-20: Diagonal strip for Our services
+
+- The dev chose the Diagonal strip mockup. The existing five photos form
+  a wide row with narrow diagonal joins. At widths up to 860 px they
+  stack as wide banners. The heading is centered above the photos, and
+  View All Services sits below them. The links and underlined Learn more
+  cues stay in each photo.
 
 ### 2026-12-20 (later): wider service arches
 
@@ -843,12 +851,9 @@ serif headings and soft shadows.
   forms. Use soft shadows and the existing border colours.
 - Headings in *Cormorant Garamond*, mixed case with italic accents. Body
   text and the NEHA wordmark in *Jost*.
-- The home service showcase uses five **round-arch portrait photos with a
-  thin offset olive "doorway" frame** with
+- The home service showcase uses five photos with **diagonal joins** and
   the name, a short line and an underlined "Learn more" inside each photo.
-  The arches are the one deliberate exception to square corners (dev
-  choice, 2026-12-19). The full Services page keeps the complete 12-service
-  list.
+  The full Services page keeps the complete 12-service list.
 - The current core palette is olive `#626548`, deep olive `#4c5038`, cream
   `#f7f3ed` and warm mist `#ebe6d9`. Orange remains a tiny accent only;
   pale lime/khaki is never used as text on a light background.
