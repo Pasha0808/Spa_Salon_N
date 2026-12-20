@@ -62,6 +62,15 @@ the order they happened.
 
 “Dev” means the developer and “owner” means the salon owner.
 
+### 2026-12-20 (later): wider service arches
+
+- "Make them 20% wider; I want them to fill the screen horizontally. If 20%
+  is too much, do less." Done: the row now fills the screen with thin
+  side margins (12–20 px) and slightly tighter gaps, up to 1700 px wide.
+  At 1024–1440 px the row already nearly filled the screen, so the arches
+  are about 6–7% wider there; from about 1680 px up they are 20% wider
+  (and stop there). Phones and tablets keep the swipeable row.
+
 ### 2026-12-20: Doorway arches (B3)
 
 - "Let's try B3 arches." Done: the service photos are round arches again,

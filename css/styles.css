@@ -414,7 +414,11 @@ h1 em, h2 em { font-style: italic; color: inherit; }
    Photos are 750 × 1050 (5:7) in assets/img/services/; the name, short line
    and underlined "Learn more" sit inside the photo. Five across on wide
    screens; a swipeable row at 860 px and below. */
-.home-services-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(26px, 2.6vw, 40px); padding: 14px 14px 0 0; }
+.home-services-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(20px, 1.6vw, 30px); padding: 14px 14px 0 0; }
+/* The row fills the screen with thin side margins; at 1700 px it stops, so an
+   arch is at most about 20% wider than in the earlier 1500 px row (dev request,
+   2026-12-20). Phones and tablets keep the swipeable row below. */
+@media (min-width: 861px) { #services > .container { max-width: 1700px; padding-inline: clamp(12px, 1.2vw, 20px); } }
 .home-service-arch {
   position: relative; display: block; min-width: 0; aspect-ratio: 5 / 7;
   color: #fff; text-align: center;

@@ -300,7 +300,9 @@ set 12 px up and to the right (a two-layer `box-shadow` on
 `.home-service-arch-photo`), the only rounded element on a site that
 otherwise uses square corners, with the name, short line and an
 underlined "Learn more" (no arrow) inside the photo over a soft dark fade.
-The whole tile is the link. Five sit across on wide screens; at 860 px and
+The whole tile is the link. Five sit across on wide screens, in a row that
+fills the screen with thin side margins up to 1700 px (each arch at most
+about 20% wider than in the earlier 1500 px row); at 860 px and
 below they become a swipeable row that runs to the screen edges. To change
 a photo, update its `img` and `alt` fields: use a 750 × 1050 (5:7) crop,
 keep the subject below the curved top, and give it a new file name
@@ -672,6 +674,7 @@ Earlier entries describe the site at the time. See the [current decisions](PROJE
 
 | Date | Change |
 | --- | --- |
+| 2026-12-20 | **Wider service arches.** On screens wider than 860 px the row fills the screen with thin margins (12–20 px) up to 1700 px and the gaps are a little tighter: arches are about 6–7% wider at 1024–1440 px (the row already nearly filled those screens) and about 20% wider from 1680 px up. |
 | 2026-12-20 | **Doorway arches for the service photos.** Round arches with a thin olive frame offset up and to the right (B3) replace the pointed Mughal arches; the mask file was removed. |
 | 2026-12-19 | **Pointed Mughal arches for the service photos.** After five more shape mockups, the dev chose pointed arches. The shape is an SVG mask on the photo layer only, so the link's focus ring stays visible. |
 | 2026-12-19 | **Arched service photos; reviews above the gallery.** Home "Our services" now shows five arch-topped portrait photos (750 × 1050, re-cropped from the supplied originals) with the name, short line and underlined "Learn more" inside each photo; a swipeable row at 860 px and below. The reviews row moved between Our services and the gallery. The arches are the one exception to square corners (AGENTS.md). |
