@@ -406,22 +406,23 @@ h1 em, h2 em { font-style: italic; color: inherit; }
 .services-showcase-head .eyebrow { grid-column: 1 / -1; margin-bottom: 0; }
 .services-showcase-head h2 { font-size: clamp(1.9rem, 3.5vw, 3.3rem); text-wrap: balance; }
 .services-showcase-head .btn { justify-self: start; min-height: 44px; padding: 10px 20px; }
-/* Pointed Mughal-arch portrait tiles, the one deliberate exception to the
-   square corners used elsewhere (dev choice, 2026-12-19: round arches first,
-   then this shape). The shape is a mask, assets/img/arch-mughal.svg, on the
-   photo layer only, so the keyboard focus ring on the link is not clipped.
+/* Round-arch portrait tiles with a thin olive "doorway" frame set up and to
+   the right, the one deliberate exception to the square corners used
+   elsewhere (dev choice, 2026-12-20, after round and pointed arches). The
+   frame is a two-layer box-shadow that follows the arch: a cream layer 1 px
+   smaller sits over an olive one, leaving a 1 px olive line.
    Photos are 750 × 1050 (5:7) in assets/img/services/; the name, short line
    and underlined "Learn more" sit inside the photo. Five across on wide
    screens; a swipeable row at 860 px and below. */
-.home-services-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(16px, 2vw, 30px); }
+.home-services-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(26px, 2.6vw, 40px); padding: 14px 14px 0 0; }
 .home-service-arch {
   position: relative; display: block; min-width: 0; aspect-ratio: 5 / 7;
   color: #fff; text-align: center;
 }
 .home-service-arch-photo {
   position: absolute; inset: 0; overflow: hidden; background: var(--forest-ink);
-  -webkit-mask: url("../assets/img/arch-mughal.svg") center / 100% 100% no-repeat;
-  mask: url("../assets/img/arch-mughal.svg") center / 100% 100% no-repeat;
+  border-radius: 999px 999px 0 0;
+  box-shadow: 12px -12px 0 -1px var(--cream), 12px -12px 0 0 var(--forest);
 }
 .home-service-arch:hover { color: #fff; }
 .home-service-arch img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
@@ -1166,7 +1167,7 @@ body:has(#draft-preview[open]) { overflow: hidden; }
   .home-services-grid {
     grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 30%;
     overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
-    margin-inline: -28px; padding: 0 28px 6px; scroll-padding-inline: 28px;
+    margin-inline: -28px; padding: 14px 28px 6px; scroll-padding-inline: 28px;
   }
   .home-services-grid::-webkit-scrollbar { display: none; }
   .home-service-arch { scroll-snap-align: start; }
@@ -1214,7 +1215,7 @@ body:has(#draft-preview[open]) { overflow: hidden; }
   .services-showcase-head { grid-template-columns: minmax(0, 1fr); margin-bottom: 16px; }
   .services-showcase-head h2 { font-size: clamp(1.4rem, 5.8vw, 1.9rem); }
   .services-showcase-head .btn { margin-top: 6px; }
-  .home-services-grid { grid-auto-columns: 58%; gap: 14px; margin-inline: -20px; padding-inline: 20px; scroll-padding-inline: 20px; }
+  .home-services-grid { grid-auto-columns: 58%; gap: 26px; margin-inline: -20px; padding-inline: 20px; scroll-padding-inline: 20px; }
   .home-service-arch strong { font-size: 1.45rem; }
   .home-service-arch small { font-size: 0.58rem; }
   .gift-band { padding: 48px 0; }

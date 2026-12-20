@@ -295,14 +295,15 @@ The bottom footer links to the policy on `services.html#cancellation-policy`.
 
 The five "Our services" tiles come from `homeServiceHighlights` in
 `js/config.js` and are built in `js/site.js` (`.home-service-arch`). Each is
-a portrait photo with a **pointed Mughal-arch top** (a CSS mask,
-`assets/img/arch-mughal.svg`, on `.home-service-arch-photo`), the only
-shaped element on a site that otherwise uses square corners, with the name, short line and an
+a portrait photo with a **round arch top and a thin olive "doorway" frame**
+set 12 px up and to the right (a two-layer `box-shadow` on
+`.home-service-arch-photo`), the only rounded element on a site that
+otherwise uses square corners, with the name, short line and an
 underlined "Learn more" (no arrow) inside the photo over a soft dark fade.
 The whole tile is the link. Five sit across on wide screens; at 860 px and
 below they become a swipeable row that runs to the screen edges. To change
 a photo, update its `img` and `alt` fields: use a 750 × 1050 (5:7) crop,
-keep the subject below the pointed top, and give it a new file name
+keep the subject below the curved top, and give it a new file name
 so browsers don't show a cached copy.
 On wider screens, the heading and "View All Services" share a row. On
 phones, the button sits below the heading, which can wrap on narrow screens.
@@ -671,6 +672,7 @@ Earlier entries describe the site at the time. See the [current decisions](PROJE
 
 | Date | Change |
 | --- | --- |
+| 2026-12-20 | **Doorway arches for the service photos.** Round arches with a thin olive frame offset up and to the right (B3) replace the pointed Mughal arches; the mask file was removed. |
 | 2026-12-19 | **Pointed Mughal arches for the service photos.** After five more shape mockups, the dev chose pointed arches. The shape is an SVG mask on the photo layer only, so the link's focus ring stays visible. |
 | 2026-12-19 | **Arched service photos; reviews above the gallery.** Home "Our services" now shows five arch-topped portrait photos (750 × 1050, re-cropped from the supplied originals) with the name, short line and underlined "Learn more" inside each photo; a swipeable row at 860 px and below. The reviews row moved between Our services and the gallery. The arches are the one exception to square corners (AGENTS.md). |
 | 2026-12-19 | Prefetch Specials on the homepage, recheck the live offer on open and replace the loading message with a short fade. |

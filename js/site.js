@@ -279,7 +279,8 @@
     const detailed = wrap.dataset.serviceTiles === "detailed";
     const featured = wrap.dataset.serviceTiles === "featured";
     if (featured) {
-      // Home "Our services": pointed Mughal-arch portrait photos with the name,
+      // Home "Our services": round-arch portrait photos with an offset doorway
+      // frame (see .home-service-arch-photo in css/styles.css), the name,
       // short line and an underlined "Learn more" (no arrow) inside the photo
       // (dev choice, 2026-12-19; the one exception to the square-corner rule).
       // The whole tile is the link.

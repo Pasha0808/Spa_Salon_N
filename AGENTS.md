@@ -79,8 +79,8 @@ login, permissions, storage or the public offer.
   `js/site.js` (`markSVG`). Keep both in sync.
 - **Design: square corners throughout.** Photos, cards, buttons, menus,
   tabs and forms use square corners. **One deliberate exception:** the five
-  home "Our services" photos have pointed Mughal-arch tops (dev choice,
-  2026-12-19; mask `assets/img/arch-mughal.svg`); keep them that shape. Keep the warm palette, soft shadows,
+  home "Our services" photos are round arches with a thin offset olive
+  "doorway" frame (dev choice, 2026-12-20); keep them that shape. Keep the warm palette, soft shadows,
   mixed-case Cormorant Garamond headings, HD video, light overlay and dark
   readable text. Lime is never text on light backgrounds. Use orange only
   for small accents. See PROJECT_BRIEF.md §4.
