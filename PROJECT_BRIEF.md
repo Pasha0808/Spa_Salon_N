@@ -62,6 +62,11 @@ the order they happened.
 
 “Dev” means the developer and “owner” means the salon owner.
 
+### 2026-12-20: Less space above the product heading
+
+- Halved the gap between the last gallery row and “Take the glow home,”
+  from 140 to 70 px on desktop and from 112 to 56 px at 860 px and below.
+
 ### 2026-12-20: Shorter homepage services section
 
 - Removed the small “Our services” label and tightened the space above

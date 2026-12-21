@@ -521,7 +521,7 @@ h1 em, h2 em { font-style: italic; color: inherit; }
 .service-card .text-link { color: var(--forest); margin-top: 8px; }
 
 /* ---------- Product strip ---------- */
-.products-section { padding: 40px 0 36px; }
+.products-section { padding: 20px 0 36px; }
 .products-section .section-head {
   max-width: 700px;
   margin-bottom: 20px;
@@ -603,7 +603,8 @@ h1 em, h2 em { font-style: italic; color: inherit; }
 .review blockquote { margin-top: 12px; color: var(--ink-soft); }
 
 /* ---------- Gallery ---------- */
-#gallery { padding-top: 50px; } /* half the usual top; the reviews row above shares its background */
+/* Half the usual section padding because the reviews and products share the gallery background. */
+#gallery { padding-block: 50px; }
 #gallery > .container { max-width: none; padding-inline: 0; }
 #gallery .section-head { padding-inline: 28px; }
 /* Square corners and half the old gap (10 → 5 px, phones 8 → 4 px); the photos
@@ -1184,9 +1185,9 @@ body:has(#draft-preview[open]) { overflow: hidden; }
 }
 
 @media (max-width: 860px) {
-  #gallery { padding-top: 38px; } /* half of 76px, see #gallery above */
+  #gallery { padding-block: 38px; }
   .section { padding: 76px 0; }
-  .products-section { padding: 36px 0 32px; }
+  .products-section { padding: 18px 0 32px; }
   .products-section .section-head { margin-bottom: 18px; }
   .split, .visit-grid { grid-template-columns: 1fr; gap: 44px; }
   .pro-grid { grid-template-columns: repeat(2, 1fr); }

@@ -310,6 +310,10 @@ still in place, so restoring it is a paste.
 
 ### Product strip (home page)
 
+The gap from the last gallery row to “Take the glow home” is 70 px on
+desktop and 56 px at 860 px and below. Gallery bottom padding and product
+section top padding both contribute to this gap.
+
 A row of square tiles that scrolls sideways on its own (pure CSS animation).
 The full animation takes 67.5 seconds, 50% longer than the previous
 45-second cycle for a noticeably calmer pace.
@@ -667,6 +671,7 @@ Earlier entries describe the site at the time. See the [current decisions](PROJE
 
 | Date | Change |
 | --- | --- |
+| 2026-12-20 | **Less space above products.** Halved the gap from the last gallery row to “Take the glow home,” from 140 to 70 px on desktop and from 112 to 56 px on smaller screens. |
 | 2026-12-20 | **Shorter services section.** Removed the “Our services” label, reduced top padding above the headline and removed the arrow from View All Services. |
 | 2026-12-20 | **Diagonal service strip.** Five linked photos with diagonal joins sit below the centered homepage services headline. Phones and small tablets stack the panels, with View All Services below. |
 | 2026-12-20 | **Wider service arches.** On screens wider than 860 px the row fills the screen with thin margins (12–20 px) up to 1700 px and the gaps are a little tighter: arches are about 6–7% wider at 1024–1440 px (the row already nearly filled those screens) and about 20% wider from 1680 px up. |
