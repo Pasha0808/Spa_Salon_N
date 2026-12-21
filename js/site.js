@@ -167,21 +167,20 @@
      parties band. Left out on pages with data-no-cta on <body>. */
   const giftBand = document.body.hasAttribute("data-no-cta") ? "" : `
   <section class="gift-band" aria-labelledby="gift-title">
-    <div class="container container-wide">
-      <div class="gift-banner">
-        <div class="gift-banner-title">
-          <p class="eyebrow">A thoughtful way to care</p>
-          <h2 id="gift-title">Give the Gift<br>of <em>Self Care</em></h2>
+    <div class="container container-wide gift-band-inner">
+      <div class="gift-band-copy">
+        <p class="eyebrow">A thoughtful way to care</p>
+        <h2 id="gift-title">Give the Gift<br>of <em>Self Care</em></h2>
+        <p>Neha Salon &amp; Spa gift certificates are a lovely way to show someone you care. Choose a design, then send or print it today.</p>
+        <p class="gift-band-occasions">Birthdays · Holidays · Thank-yous · Bridal parties</p>
+        <div class="gift-band-actions">
+          <a class="btn btn-outline" data-gift-shop href="gift-certificates.html">Buy Gift Card</a>
+          <a class="text-link" data-gift-shop href="gift-certificates.html">Last-minute? Send it by email</a>
         </div>
-        <div class="gift-card-preview" aria-hidden="true">
-          ${markSVG()}
-          <span>Neha Salon &amp; Spa</span>
-          <small>Gift Certificate</small>
-        </div>
-        <div class="gift-banner-copy">
-          <p>Neha Salon &amp; Spa gift certificates are a lovely way to show someone you care. Choose a design, then send or print it today.</p>
-          <a class="btn btn-outline-light" data-gift-shop href="gift-certificates.html">Buy Gift Card</a>
-        </div>
+      </div>
+      <div class="gift-band-cards" aria-hidden="true">
+        <div class="gift-band-card gift-band-card-back">${markSVG()}<span class="gift-band-card-kind">Gift certificate</span><span class="gift-band-card-name">Neha Salon &amp; Spa</span></div>
+        <div class="gift-band-card">${markSVG()}<span class="gift-band-card-kind">Gift certificate</span><span class="gift-band-card-name">Neha Salon &amp; Spa</span><span class="gift-band-card-lines"><span>To</span><span>From</span></span></div>
       </div>
     </div>
   </section>`;

@@ -37,7 +37,7 @@ agents are in [AGENTS.md](AGENTS.md).
 | Look | **Square corners throughout** with the warm palette, soft shadows and existing type (§4). |
 | Colour | **Warm khaki and olive green** inspired by the owner's 2026-11-11 reference image, with cream backgrounds and tiny orange accents |
 | Hero | Full-screen HD background video using the latest 2026-12-07 review clip. Launch approval and usage rights are pending |
-| Home page | Video hero → thin facts strip → **five service photos in a diagonal strip** with the name and an underlined "Learn more" inside (stacked on phones and small tablets) → one slim row of reviews in italic serif, no boxes → gallery of **eight salon photos** ("Fresh from the chair", square corners, 5 px gaps) → product strip (reviews, gallery and products share one background) → **khaki “Give the Gift of Self Care” band** |
+| Home page | Video hero → thin facts strip → **five service photos in a diagonal strip** with the name and an underlined "Learn more" inside (stacked on phones and small tablets) → one slim row of reviews in italic serif, no boxes → gallery of **eight salon photos** ("Fresh from the chair", square corners, 5 px gaps) → product strip (reviews, gallery and products share one background) → **light “Give the Gift of Self Care” section** (edge to edge, no inner box, two gift certificates) |
 | Header | **No phone number in the menu bar.** Phone is in the footer and on the Contact and Booking pages |
 | Languages | **English only.** The EN / ES switch was removed on 2026-11-11. The Spanish text is kept in the code, switched off (`languageSwitch` in `js/config.js`) |
 | Locations | **One: Pikesville.** Canton is closed. No "two locations" wording anywhere |
@@ -61,6 +61,23 @@ Newest first. Several rounds on one day are numbered "update 1, 2, …" in
 the order they happened.
 
 “Dev” means the developer and “owner” means the salon owner.
+
+### 2026-12-21: Light gift section above the footer
+
+- The dev asked for ideas to make "A thoughtful way to care · Give the
+  Gift of Self Care" more interesting. Claude mocked up four (photo + gift
+  card, dark olive with a card stack, gift ideas by occasion, wrapped
+  present). The dev liked the dark card stack (G2) but noted the footer
+  uses the same dark colour, so Claude showed G2 in khaki and light; the
+  dev chose **light**.
+- "I don't want a box within a box … I want all G2 light." Done: the
+  whole band is the design, edge to edge (warm cream glow, thin top
+  line), with the heading, the existing copy, an italic occasions line
+  (Birthdays · Holidays · Thank-yous · Bridal parties), "Buy Gift Card",
+  "Last-minute? Send it by email" and two overlapping gift certificates
+  (cream with the colour logo and To/From lines, and olive behind). Both
+  links open the existing gift shop. It shows on every page that had the
+  band; the Gift Certificates page keeps its own banner.
 
 ### 2026-12-20: Less space above the product heading
 

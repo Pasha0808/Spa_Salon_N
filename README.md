@@ -289,8 +289,13 @@ strip. The reviews sit between the services and the gallery so the two photo
 sections are not side by side (2026-12-19).
 The reviews, gallery and product strip all carry `section-mist`, so the
 three share one background. The "Give the Gift of Self Care" band
-(`.gift-band` + `.gift-banner`, generated in `js/site.js`) sits above the
-footer on every page except Booking, Gift Certificates, Specials and Staff Login.
+(`.gift-band`, generated in `js/site.js`) sits above the footer on every
+page except Booking, Gift Certificates, Specials and Staff Login. Since
+2026-12-21 the whole section is one light, edge-to-edge design with no
+inner box: a warm cream glow, the copy, an italic line of occasions, "Buy
+Gift Card" and "Last-minute? Send it by email" (both open `giftCardUrl`),
+and two overlapping gift certificates drawn in CSS (`.gift-band-card`).
+The Gift Certificates page keeps its own khaki `.gift-banner`.
 The bottom footer links to the policy on `services.html#cancellation-policy`.
 
 The five "Our services" panels come from `homeServiceHighlights` in
@@ -671,6 +676,7 @@ Earlier entries describe the site at the time. See the [current decisions](PROJE
 
 | Date | Change |
 | --- | --- |
+| 2026-12-21 | **Light gift section above the footer.** "Give the Gift of Self Care" is now one light, edge-to-edge section (no khaki box inside a cream band) with two cream and olive gift certificates, an occasions line and a "Last-minute? Send it by email" link. The Gift Certificates page banner is unchanged. |
 | 2026-12-20 | **Less space above products.** Halved the gap from the last gallery row to “Take the glow home,” from 140 to 70 px on desktop and from 112 to 56 px on smaller screens. |
 | 2026-12-20 | **Shorter services section.** Removed the “Our services” label, reduced top padding above the headline and removed the arrow from View All Services. |
 | 2026-12-20 | **Diagonal service strip.** Five linked photos with diagonal joins sit below the centered homepage services headline. Phones and small tablets stack the panels, with View All Services below. |
