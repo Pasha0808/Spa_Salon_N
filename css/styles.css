@@ -864,12 +864,12 @@ fieldset.service-field { border: 0; min-width: 0; }
 
 /* ---------- Gift card band + footer ---------- */
 /* "Give the Gift of Self Care" above the footer (dev choice, 2026-12-21:
-   "G2 light"). The whole section is the design, edge to edge: a warm cream
-   glow, the copy on the left and two gift certificates on the right. No
+   "G2 light"). The whole section is the design, edge to edge: plain cream
+   like Our services, the copy on the left and two gift certificates on the right. No
    inner box. The Gift Certificates page keeps its own .gift-banner. */
 .gift-band {
   padding: clamp(56px, 6vw, 88px) 0; color: var(--ink); overflow: hidden;
-  background: radial-gradient(ellipse at 72% 50%, #fdfbf6 0%, #f4efe4 45%, var(--mist) 100%);
+  background: var(--cream); /* same as Our services (dev request, 2026-12-21) */
   border-top: 1px solid var(--line);
 }
 .gift-band-inner { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 40px; }

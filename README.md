@@ -292,7 +292,7 @@ three share one background. The "Give the Gift of Self Care" band
 (`.gift-band`, generated in `js/site.js`) sits above the footer on every
 page except Booking, Gift Certificates, Specials and Staff Login. Since
 2026-12-21 the whole section is one light, edge-to-edge design with no
-inner box: a warm cream glow, the copy, an italic line of occasions, "Buy
+inner box: plain cream (`--cream`, as in Our services), the copy, an italic line of occasions, "Buy
 Gift Card" and "Last-minute? Send it by email" (both open `giftCardUrl`),
 and two overlapping gift certificates drawn in CSS (`.gift-band-card`).
 The Gift Certificates page keeps its own khaki `.gift-banner`.

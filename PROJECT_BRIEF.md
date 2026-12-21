@@ -78,6 +78,8 @@ the order they happened.
   (cream with the colour logo and To/From lines, and olive behind). Both
   links open the existing gift shop. It shows on every page that had the
   band; the Gift Certificates page keeps its own banner.
+- Then: "make background same as Everything you need, all in one place."
+  Done: plain cream (`--cream`) instead of the cream glow.
 
 ### 2026-12-20: Less space above the product heading
 
