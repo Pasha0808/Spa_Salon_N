@@ -170,7 +170,7 @@
     <div class="container container-wide gift-band-inner">
       <div class="gift-band-copy">
         <p class="eyebrow">A thoughtful way to care</p>
-        <h2 id="gift-title">Give the Gift<br>of <em>Self Care</em></h2>
+        <h2 id="gift-title">Give the Gift <br>of <em>Self Care</em></h2>
         <p>Neha Salon &amp; Spa gift certificates are a lovely way to show someone you care. Choose a design, then send or print it today.</p>
         <p class="gift-band-occasions">Birthdays · Holidays · Thank-yous · Bridal parties</p>
         <div class="gift-band-actions">

@@ -868,20 +868,21 @@ fieldset.service-field { border: 0; min-width: 0; }
    like Our services, the copy on the left and two gift certificates on the right. No
    inner box. The Gift Certificates page keeps its own .gift-banner. */
 .gift-band {
-  padding: clamp(56px, 6vw, 88px) 0; color: var(--ink); overflow: hidden;
+  padding: clamp(30px, 3.4vw, 54px) 0; color: var(--ink); overflow: hidden; /* about 30% shorter (dev request, 2026-12-21) */
   background: var(--cream); /* same as Our services (dev request, 2026-12-21) */
   border-top: 1px solid var(--line);
 }
-.gift-band-inner { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 40px; }
-.gift-band .eyebrow { color: var(--forest); margin-bottom: 8px; }
-.gift-band h2 { color: var(--ink); font-size: clamp(2.35rem, 3.6vw, 3.65rem); }
-.gift-band-copy > p:not(.eyebrow) { margin-top: 14px; max-width: 46ch; color: var(--ink-soft); }
-.gift-band .gift-band-occasions { font-family: var(--serif); font-style: italic; font-size: 1.3rem; color: var(--forest-deep); }
-.gift-band-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; margin-top: 26px; }
+.gift-band-inner { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: center; gap: 32px; }
+.gift-band .eyebrow { color: var(--forest); margin-bottom: 6px; }
+.gift-band h2 { color: var(--ink); font-size: clamp(2.1rem, 3vw, 3.1rem); }
+@media (min-width: 641px) { .gift-band h2 br { display: none; } } /* one line where it fits */
+.gift-band-copy > p:not(.eyebrow) { margin-top: 10px; max-width: 46ch; color: var(--ink-soft); }
+.gift-band .gift-band-occasions { font-family: var(--serif); font-style: italic; font-size: 1.2rem; color: var(--forest-deep); }
+.gift-band-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-top: 18px; }
 .gift-band-actions .text-link { color: var(--forest-deep); }
-.gift-band-cards { position: relative; height: 300px; }
+.gift-band-cards { position: relative; height: 250px; }
 .gift-band-card {
-  position: absolute; left: 50%; top: 50%; width: 300px; aspect-ratio: 1.6; overflow: hidden;
+  position: absolute; left: 50%; top: 50%; width: 270px; aspect-ratio: 1.6; overflow: hidden;
   display: grid; grid-template-columns: 50px 1fr; grid-template-rows: auto 1fr auto; column-gap: 12px;
   padding: 20px 22px; background: linear-gradient(135deg, #fbf8f2, #efe8da); color: var(--forest-ink);
   box-shadow: 0 26px 50px rgba(30, 32, 24, 0.28); transform: translate(-58%, -42%) rotate(-5deg);
@@ -1226,9 +1227,13 @@ body:has(#draft-preview[open]) { overflow: hidden; }
   .split-reverse .split-photo { order: 0; }
   .needs-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .gift-banner { grid-template-columns: 1fr 1fr; }
-  .gift-band-card { width: 240px; padding: 16px 18px; grid-template-columns: 42px 1fr; }
-  .gift-band-card > .mark, .gift-band-card > svg { width: 38px; }
-  .gift-band-card-name { font-size: 1.05rem; }
+  .gift-band-card { width: 210px; padding: 13px 14px; grid-template-columns: 36px 1fr; }
+  .gift-band { padding: 26px 0; }
+  .gift-band-inner { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 20px; }
+  .gift-band-cards { height: 210px; }
+  .gift-band h2 { font-size: 2rem; }
+  .gift-band-card > .mark, .gift-band-card > svg { width: 32px; }
+  .gift-band-card-name { font-size: 0.95rem; }
   .gift-banner-title { grid-column: 1 / -1; }
   .gift-in-person { grid-template-columns: 1fr 1fr; }
   .gift-in-person .btn { justify-self: start; }
@@ -1268,12 +1273,19 @@ body:has(#draft-preview[open]) { overflow: hidden; }
   .reviews-slim .review { flex: 0 0 82%; scroll-snap-align: center; padding: 4px 20px; }
   .reviews-slim .review:nth-child(odd) { border-left: 1px solid var(--line); }
   .reviews-slim .review:first-child { border-left: 0; }
-  .gift-band { padding: 44px 0 40px; }
-  .gift-band-inner { grid-template-columns: 1fr; gap: 10px; }
-  .gift-band-cards { order: -1; height: 220px; }
-  .gift-band-card { width: 230px; padding: 15px 16px; grid-template-columns: 40px 1fr; }
-  .gift-band-card > .mark, .gift-band-card > svg { width: 36px; }
-  .gift-band-card-name { font-size: 1.02rem; }
+  .gift-band { padding: 22px 0 28px; }
+  .gift-band-inner { grid-template-columns: 1fr; gap: 0; }
+  .gift-band-cards { order: -1; height: 150px; }
+  .gift-band-card { width: 170px; padding: 10px 11px; grid-template-columns: 30px 1fr; column-gap: 8px; }
+  .gift-band-card > .mark, .gift-band-card > svg { width: 26px; }
+  .gift-band-card-name { font-size: 0.8rem; padding-right: 16px; }
+  .gift-band-card-kind { font-size: 0.44rem; }
+  .gift-band-card-lines { font-size: 0.44rem; padding-right: 16px; gap: 10px; }
+  .gift-band-card::after { right: 10px; width: 7px; }
+  .gift-band h2 { font-size: 1.95rem; }
+  .gift-band-copy > p:not(.eyebrow) { margin-top: 8px; }
+  .gift-band .gift-band-occasions { font-size: 1.05rem; }
+  .gift-band-actions { margin-top: 14px; gap: 12px 22px; }
   .gift-banner { grid-template-columns: 1fr; gap: 28px; padding: 38px 26px; }
   .gift-banner-title { grid-column: auto; }
   .gift-card-preview { justify-self: start; width: min(88%, 285px); }

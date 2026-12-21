@@ -80,6 +80,10 @@ the order they happened.
   band; the Gift Certificates page keeps its own banner.
 - Then: "make background same as Everything you need, all in one place."
   Done: plain cream (`--cream`) instead of the cream glow.
+- Then: "shrink that section 30% vertically." Done: about 30% shorter at
+  every width (1440 px: 516 → 353 px; phones: 732 → 529 px) with less
+  padding, the heading on one line from 641 px up, a wider text column
+  and smaller gift cards. Text and links are unchanged.
 
 ### 2026-12-20: Less space above the product heading
 

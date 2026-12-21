@@ -676,6 +676,7 @@ Earlier entries describe the site at the time. See the [current decisions](PROJE
 
 | Date | Change |
 | --- | --- |
+| 2026-12-21 | **Shorter gift section.** About 30% less tall at every width (1440 px: 516 → 353; 1024: 477 → 321; 768: 530 → 361; 390: 732 → 529): less padding, the heading on one line from 641 px up, a wider text column and smaller gift cards. |
 | 2026-12-21 | **Light gift section above the footer.** "Give the Gift of Self Care" is now one light, edge-to-edge section (no khaki box inside a cream band) with two cream and olive gift certificates, an occasions line and a "Last-minute? Send it by email" link. The Gift Certificates page banner is unchanged. |
 | 2026-12-20 | **Less space above products.** Halved the gap from the last gallery row to “Take the glow home,” from 140 to 70 px on desktop and from 112 to 56 px on smaller screens. |
 | 2026-12-20 | **Shorter services section.** Removed the “Our services” label, reduced top padding above the headline and removed the arrow from View All Services. |
