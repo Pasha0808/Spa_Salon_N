@@ -299,7 +299,7 @@ photo links to its service and shows the name, short description and an
 underlined "Learn more" over a dark fade. On wide screens the panels form
 a single strip with diagonal joins and thin margins. At 860 px and below
 they stack as full-width banners with diagonals between them. The heading
-is centered above the photos, with "View All Services" below. To replace
+is centered close above the photos, with a plain "View All Services" link below. To replace
 a photo, update its `img` and `alt` fields, use a new filename and check the
 portrait and banner crops at both widths.
 
@@ -667,7 +667,8 @@ Earlier entries describe the site at the time. See the [current decisions](PROJE
 
 | Date | Change |
 | --- | --- |
-| 2026-12-20 | **Diagonal service strip.** Five linked photos with diagonal joins sit below the centered Our Services heading. Phones and small tablets stack the panels, with View All Services below. |
+| 2026-12-20 | **Shorter services section.** Removed the “Our services” label, reduced top padding above the headline and removed the arrow from View All Services. |
+| 2026-12-20 | **Diagonal service strip.** Five linked photos with diagonal joins sit below the centered homepage services headline. Phones and small tablets stack the panels, with View All Services below. |
 | 2026-12-20 | **Wider service arches.** On screens wider than 860 px the row fills the screen with thin margins (12–20 px) up to 1700 px and the gaps are a little tighter: arches are about 6–7% wider at 1024–1440 px (the row already nearly filled those screens) and about 20% wider from 1680 px up. |
 | 2026-12-20 | **Doorway arches for the service photos.** Round arches with a thin olive frame offset up and to the right (B3) replace the pointed Mughal arches; the mask file was removed. |
 | 2026-12-19 | **Pointed Mughal arches for the service photos.** After five more shape mockups, the dev chose pointed arches. The shape is an SVG mask on the photo layer only, so the link's focus ring stays visible. |

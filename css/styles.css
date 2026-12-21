@@ -398,20 +398,12 @@ h1 em, h2 em { font-style: italic; color: inherit; }
 /* Bottom padding halved (30 → 15 px) with the gallery's top padding, so the
    space between the service cards and "@nehathreading" is half what it was
    (130 → 65 px; dev request, 2026-12-17) */
-.services-showcase { padding: clamp(28px, 3.3vw, 52px) 0 15px; background: var(--cream); }
+.services-showcase { padding: clamp(12px, 1.6vw, 24px) 0 15px; background: var(--cream); }
 #services > .container { max-width: 1700px; padding-inline: clamp(12px, 1.2vw, 20px); }
 .services-showcase-head { text-align: center; margin-bottom: clamp(18px, 2.4vw, 38px); }
-.services-showcase-head .eyebrow {
-  display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 8px;
-}
-.services-showcase-head .eyebrow::before,
-.services-showcase-head .eyebrow::after {
-  content: ""; width: 32px; height: 1px; background: currentColor; opacity: 0.6;
-}
 .services-showcase-head h2 { font-size: clamp(2rem, 3.6vw, 3.45rem); text-wrap: balance; }
 .services-showcase-action { text-align: center; margin-top: clamp(12px, 1.8vw, 24px); }
-.services-showcase-action .text-link { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 0; }
-.services-showcase-action .text-link span { font-size: 1.3em; }
+.services-showcase-action .text-link { display: inline-flex; align-items: center; min-height: 44px; }
 
 /* Let the panels' bounding boxes overlap so only a narrow diagonal seam
    separates them. The clip also keeps clicks off the neighboring panel. */

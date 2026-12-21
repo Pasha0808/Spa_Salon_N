@@ -62,6 +62,12 @@ the order they happened.
 
 “Dev” means the developer and “owner” means the salon owner.
 
+### 2026-12-20: Shorter homepage services section
+
+- Removed the small “Our services” label and tightened the space above
+  “Everything you need, all in one place.” Removed the arrow from
+  “View All Services.”
+
 ### 2026-12-20: Diagonal strip for Our services
 
 - The dev chose the Diagonal strip mockup. The existing five photos form
