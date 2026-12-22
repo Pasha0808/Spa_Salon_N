@@ -322,8 +322,9 @@ section top padding both contribute to this gap.
 A row of square tiles that scrolls sideways on its own (pure CSS animation).
 The full animation takes 67.5 seconds, 50% longer than the previous
 45-second cycle for a noticeably calmer pace.
-It pauses on hover and with its pause button. For visitors who ask their
-device to reduce motion, it does not move and can be swiped. A product with
+It pauses on hover and with the play/pause button at the lower right.
+For visitors who ask their device to reduce motion, it does not move and
+can be swiped. A product with
 an `img` shows the picture; without one it shows the brand name.
 
 ---
@@ -676,6 +677,7 @@ Earlier entries describe the site at the time. See the [current decisions](PROJE
 
 | Date | Change |
 | --- | --- |
+| 2026-12-21 | **Product carousel control.** Aligned the play/pause button to the right, 28 px from the edge like the hero video control. |
 | 2026-12-21 | **Shorter gift section.** About 30% less tall at every width (1440 px: 516 → 353; 1024: 477 → 321; 768: 530 → 361; 390: 732 → 529): less padding, the heading on one line from 641 px up, a wider text column and smaller gift cards. |
 | 2026-12-21 | **Light gift section above the footer.** "Give the Gift of Self Care" is now one light, edge-to-edge section (no khaki box inside a cream band) with two cream and olive gift certificates, an occasions line and a "Last-minute? Send it by email" link. The Gift Certificates page banner is unchanged. |
 | 2026-12-20 | **Less space above products.** Halved the gap from the last gallery row to “Take the glow home,” from 140 to 70 px on desktop and from 112 to 56 px on smaller screens. |

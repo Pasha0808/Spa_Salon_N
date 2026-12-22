@@ -62,6 +62,11 @@ the order they happened.
 
 “Dev” means the developer and “owner” means the salon owner.
 
+### 2026-12-21: Right-aligned product carousel control
+
+- Moved the play/pause button below the product carousel to the right,
+  using the hero video control’s 28 px right inset.
+
 ### 2026-12-21: Light gift section above the footer
 
 - The dev asked for ideas to make "A thoughtful way to care · Give the
