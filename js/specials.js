@@ -80,7 +80,27 @@
     }
   }
 
+  // A date is inclusive, in the salon's time zone, even for visitors elsewhere.
+  const localDate = new Intl.DateTimeFormat("sv-SE", {
+    timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit"
+  });
+  function isCurrent(special) {
+    const end = special.presentation?.expiresOn;
+    return !end || end >= localDate.format(new Date());
+  }
+
   function show(specials) {
+    specials = specials.filter(isCurrent);
+    if (!specials.length) {
+      const empty = sheet.cloneNode(true);
+      empty.removeAttribute("aria-busy");
+      empty.className = "specials-empty";
+      empty.querySelector(".special-art").remove();
+      empty.querySelector(".special-heading").textContent = "No current specials";
+      empty.querySelector(".special-note").textContent = "Please check back soon or contact us about upcoming offers.";
+      sheets.replaceChildren(empty);
+      return;
+    }
     sheets.replaceChildren(...specials.map((special, index) => {
       const section = sheet.cloneNode(true);
       let heading = section.querySelector(".special-heading");
@@ -171,9 +191,12 @@
       const options = { priority: "low", signal: AbortSignal.timeout?.(10000) };
       key = await loadKey(options);
       const record = await readRecord(options);
-      const flyer = new Image();
-      flyer.fetchPriority = "low";
-      flyer.src = toPage(record).specials[0].image;
+      const first = toPage(record).specials.find(isCurrent);
+      if (first) {
+        const flyer = new Image();
+        flyer.fetchPriority = "low";
+        flyer.src = first.image;
+      }
       sessionStorage.setItem(cacheKey, JSON.stringify({ time: Date.now(), record }));
     } catch {
       // Direct loading still works if prefetch or tab storage is unavailable.
@@ -200,13 +223,30 @@
       return;
     }
     const prefetched = takePrefetch();
-    if (prefetched) show(prefetched.specials);
+    let page = prefetched;
+    let today = localDate.format(new Date());
+    if (page) show(page.specials);
+    function checkDate() {
+      const date = localDate.format(new Date());
+      if (page && date !== today) {
+        today = date;
+        document.querySelector(".image-viewer[open]")?.close();
+        show(page.specials);
+      }
+    }
+    window.addEventListener("pageshow", checkDate);
+    document.addEventListener("visibilitychange", checkDate);
+    // Eastern midnight always falls on a whole UTC hour, including DST.
+    function nextHour() {
+      setTimeout(() => { checkDate(); nextHour(); }, 3600000 - Date.now() % 3600000);
+    }
+    nextHour();
     // Always recheck for a staff update, even after an instant first render.
     try {
       const options = { signal: AbortSignal.timeout?.(10000) };
       key = await loadKey(options);
-      const current = toPage(await readRecord(options));
-      if (current.revision !== prefetched?.revision) show(current.specials);
+      page = toPage(await readRecord(options));
+      if (page.revision !== prefetched?.revision) show(page.specials);
     } catch {
       sheet.setAttribute("aria-busy", "false");
     }
@@ -235,6 +275,16 @@
   let publishing = false;
   const formats = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" };
 
+  const order = window.NehaEditor.orderList(blocks, updateControls);
+  const drafts = window.NehaEditor.draftStore(request, toSpecial, formats);
+  const saveDraft = document.querySelector("#save-draft");
+  const draftBanner = document.querySelector("#saved-draft");
+  const resumeDraft = document.querySelector("#resume-draft");
+  const discardDraft = document.querySelector("#discard-draft");
+  const summary = document.querySelector("#draft-summary");
+  let draftsAvailable = false;
+  let livePage;
+
   function showPassword(visible) {
     password.type = visible ? "text" : "password";
     reveal.textContent = visible ? "Hide" : "Show";
@@ -261,7 +311,7 @@
   }
   function showTip(event) {
     const target = event.target.closest("[data-help]") || event.target.closest("label")?.control;
-    if (!tips.checked || !target?.dataset.help || target === active) return;
+    if (!tips.checked || !target?.dataset.help || target === active || event.buttons) return;
     hideTip();
     active = target;
     tip.textContent = target.dataset.help;
@@ -271,6 +321,9 @@
     tip.hidden = false;
   }
   editor.addEventListener("pointerover", showTip);
+  editor.addEventListener("pointerdown", event => {
+    if (event.target.closest("#special-order")) hideTip();
+  });
   editor.addEventListener("focusin", showTip);
   editor.addEventListener("pointerout", event => {
     if (event.pointerType === "mouse" && (event.target === active || event.target.closest("label")?.control === active)) hideTip();
@@ -290,6 +343,7 @@
   };
 
   function updateControls() {
+    hideTip();
     blocks.forEach(({ root }, index) => {
       const title = "Special " + (index + 1);
       root.querySelector("h2").textContent = title;
@@ -297,9 +351,22 @@
       remove.hidden = blocks.length === 1;
       remove.setAttribute("aria-label", "Remove " + title);
     });
+    order();
+    document.querySelector("#reorder-link").hidden = blocks.length < 2;
     document.querySelector("#offer-count").textContent = blocks.length + " of " + maxOffers + " specials";
     add.disabled = publishing || blocks.length >= maxOffers;
-    submit.disabled = seeDraft.disabled = publishing || blocks.some(block => block.pending);
+    const busy = publishing || blocks.some(block => block.pending);
+    submit.disabled = seeDraft.disabled = resumeDraft.disabled = discardDraft.disabled = busy;
+    saveDraft.disabled = busy || !draftsAvailable;
+    saveDraft.hidden = !origin;
+    draftBanner.hidden = !drafts.saved;
+    if (drafts.saved) {
+      const when = new Date(drafts.saved.saved_at).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" });
+      const older = drafts.saved.base_revision !== revision;
+      summary.textContent = (drafts.editing ? "Editing your draft" : "Private draft") + " · Saved " + when +
+        (older ? ". The public page has changed since this draft was saved." : ".");
+      resumeDraft.hidden = drafts.editing;
+    }
   }
 
   function createBlock(special = {}) {
@@ -312,9 +379,10 @@
     const art = root.querySelector(".edit-art");
     const image = art.querySelector(".edit-image");
     let turn = validTurn(special.presentation?.turn);
-    let previewUrl;
-    let upload;
-    const block = { root, draft, release, pending: false, file: () => upload, path: special.path };
+    let upload = special.upload;
+    let previewUrl = upload && URL.createObjectURL(upload);
+    const block = { root, draft, release, pending: false, file: () => upload, path: special.path,
+      draftImage: special.draftImage };
     for (const group of root.querySelectorAll(".type-tools")) {
       const name = group.dataset.for;
       for (const [key, choices] of Object.entries(typeOptions)) {
@@ -356,16 +424,20 @@
         heading: fields.heading.value.trim().replace(/\n+/g, " "),
         description: fields.description.value.trim(),
         message: fields.message.value.trim(),
-        presentation: { turn, fit: fields.fit.value, heading: readType("heading"), message: readType("message") }
+        presentation: { turn, fit: fields.fit.value, expiresOn: fields.expires.value || null, heading: readType("heading"), message: readType("message") }
       };
     }
 
     function refresh() {
       const current = draft();
+      const hint = root.querySelector(".expiration-hint");
+      hint.classList.toggle("expired", !isCurrent(current));
+      hint.textContent = !isCurrent(current) ? "Expired. Hidden from visitors and the preview. Change or clear the date to show it again." :
+        fields.expires.value ? "Visible through this date in Eastern time." : "Leave blank to keep this special running.";
       art.hidden = !current.image;
       if (current.image) showArt(art, image, current);
       for (const name of ["heading", "message"]) applyType(fields[name], current.presentation[name]);
-      if (origin) status.textContent = "";
+      if (draftsAvailable) status.textContent = "";
     }
 
     function release() {
@@ -392,7 +464,14 @@
       field.dataset.hint = hint.id;
       field.setAttribute("aria-describedby", hint.id);
     }
-    fields.flyer.required = !special.image;
+    const expirationHint = root.querySelector(".expiration-hint");
+    expirationHint.id = id + "-expiration";
+    fields.expires.value = special.presentation?.expiresOn || "";
+    fields.expires.dataset.hint = expirationHint.id;
+    fields.expires.setAttribute("aria-describedby", expirationHint.id);
+    fields.heading.addEventListener("input", order);
+    fields.expires.addEventListener("change", order);
+    fields.flyer.required = !special.image && !upload;
     if (!special.image) {
       root.querySelector("label span").textContent = "Choose image";
       root.querySelector(".file-hint").textContent = "JPG, PNG or WebP up to 6 MB.";
@@ -408,7 +487,6 @@
 
     fields.flyer.addEventListener("change", async () => {
       const file = fields.flyer.files[0];
-      release();
       fields.flyer.setCustomValidity("");
       block.pending = !!file;
       updateControls();
@@ -420,8 +498,11 @@
           test.src = url;
           await test.decode();
           if (!root.isConnected || file !== fields.flyer.files[0]) return URL.revokeObjectURL(url);
+          release();
+          block.draftImage = null;
           previewUrl = url;
           upload = file;
+          fields.flyer.required = false;
           fields.description.value = "";
           turn = 0;
           fields.fit.value = "contain";
@@ -432,12 +513,7 @@
           fields.flyer.reportValidity();
         }
       }
-      if (!upload) {
-        fields.description.value = special.description || "";
-        turn = validTurn(special.presentation?.turn);
-        fields.fit.value = special.presentation?.fit === "cover" ? "cover" : "contain";
-      }
-      fields.description.setCustomValidity("");
+      if (upload) fields.description.setCustomValidity("");
       block.pending = false;
       refresh();
       updateControls();
@@ -489,7 +565,76 @@
     updateControls();
   }
 
+  // Keep the currently published version separate until the editor chooses
+  // to resume. A saved draft can contain blank fields and missing photos.
+  async function withLockedEditor(action) {
+    if (publishing) return;
+    hideTip();
+    publishing = true;
+    form.inert = true;
+    signOut.disabled = true;
+    try {
+      await action();
+    } finally {
+      form.inert = false;
+      signOut.disabled = publishing = false;
+      updateControls();
+    }
+  }
+
+  const conflictMessage = "Your saved draft changed on another device. Sign in again to see the latest copy.";
+  saveDraft.addEventListener("click", () => {
+    if (drafts.saved && !drafts.editing && !confirm("Replace your existing private draft with the changes on this page?")) return;
+    for (const { root } of blocks) {
+      const input = root.querySelector('[name="flyer"]');
+      if (input.validity.customError && !input.reportValidity()) return;
+      if (!root.querySelector('[name="expires"]').reportValidity()) return;
+    }
+    withLockedEditor(async () => {
+      status.textContent = "Saving your draft…";
+      try {
+        const saved = await drafts.save(blocks, revision);
+        status.textContent = saved ? "Draft saved. Visitors still see the published page." : conflictMessage;
+      } catch (error) {
+        status.textContent = error.status === 409 ? conflictMessage :
+          "Couldn’t confirm the save. Keep this tab open and check your connection or sign in again in another tab.";
+      }
+    });
+  });
+
+  resumeDraft.addEventListener("click", () => {
+    const changed = drafts.saved.base_revision !== revision;
+    const warning = changed ? "The live page has changed. Review it before publishing this older draft. " : "";
+    if (!confirm(warning + "Resume your saved draft? This replaces any unsaved edits in this tab.")) return;
+    withLockedEditor(async () => {
+      summary.textContent = "Opening your draft…";
+      try {
+        const specials = await drafts.resume();
+        loadBlocks({ revision, specials });
+        status.textContent = warning + "Draft loaded. Publish when you’re ready.";
+      } catch {
+        alert("Couldn’t open the draft and all of its photos. Try signing in again. Your saved copy is unchanged.");
+      }
+    });
+  });
+
+  discardDraft.addEventListener("click", () => {
+    if (!confirm("Delete your private draft and its photos? The published page will stay the same." +
+      (drafts.editing ? " You’ll return to the published version and lose unsaved edits." : ""))) return;
+    withLockedEditor(async () => {
+      const wasEditing = drafts.editing;
+      try {
+        if (!await drafts.discard()) return alert(conflictMessage);
+        if (wasEditing) loadBlocks(livePage);
+        status.textContent = "Draft discarded.";
+      } catch {
+        alert("Couldn’t confirm deletion. Sign in again to check your draft.");
+      }
+    });
+  });
+
   function openEditor(page) {
+    livePage = page;
     login.hidden = true;
     editor.hidden = false;
     loadBlocks(page);
@@ -537,7 +682,14 @@
         token = null;
         return;
       }
-      openEditor(toPage(await readRecord()));
+      const page = toPage(await readRecord());
+      try {
+        await drafts.read();
+        draftsAvailable = true;
+      } catch {
+        status.textContent = "Private drafts are unavailable. Sign in again to load them.";
+      }
+      openEditor(page);
       if (remember) {
         try {
           await navigator.credentials.store(new PasswordCredential({ id: credentials.email, password: credentials.password }));
@@ -570,46 +722,52 @@
   form.addEventListener("submit", async event => {
     event.preventDefault();
     if (!token || submit.disabled) return;
-    hideTip();
-    publishing = true;
-    const controls = [...form.elements, signOut];
-    controls.forEach(control => { control.disabled = true; });
-    status.textContent = "Publishing…";
-    try {
-      const changes = [];
-      for (const block of blocks) {
-        const upload = block.file();
-        let path = block.path;
-        if (upload) {
-          path = crypto.randomUUID() + "." + formats[upload.type];
-          await request("/storage/v1/object/specials/" + path, {
-            method: "POST", headers: { "Content-Type": upload.type }, body: upload
-          });
+    if (drafts.editing && drafts.saved.base_revision !== revision &&
+        !confirm("This draft is older than the public page. Replace the current specials with this version?")) return;
+    if (!blocks.some(block => isCurrent(block.draft())) &&
+        !confirm("All dates have passed. Visitors will see no current specials. Publish anyway?")) return;
+    await withLockedEditor(async () => {
+      status.textContent = "Publishing…";
+      try {
+        const changes = [];
+        for (const block of blocks) {
+          const upload = block.file();
+          let path = block.path;
+          if (upload) {
+            path = crypto.randomUUID() + "." + formats[upload.type];
+            await request("/storage/v1/object/specials/" + path, {
+              method: "POST", headers: { "Content-Type": upload.type }, body: upload
+            });
+          }
+          changes.push({ ...block.draft(), image: path });
         }
-        changes.push({ ...block.draft(), image: path });
+        // A stale tab must never replace another editor’s newer version.
+        const [first, ...additional_specials] = changes;
+        const response = await request(row + "&revision=eq." + revision, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json", Prefer: "return=representation" },
+          body: JSON.stringify({ ...first, additional_specials, revision: revision + 1 })
+        });
+        const [saved] = await response.json();
+        if (!saved) {
+          status.textContent = "The page changed or access was removed. Reload and sign in to check the latest version.";
+          return;
+        }
+        try { sessionStorage.removeItem(cacheKey); } catch { /* Storage is optional. */ }
+        livePage = toPage(saved);
+        loadBlocks(livePage);
+        status.textContent = "Published. Your changes are live.";
+        if (drafts.editing) {
+          try {
+            if (!await drafts.discard()) status.textContent += " A newer draft is still saved.";
+          } catch {
+            status.textContent += " Your saved draft may still be available.";
+          }
+        }
+      } catch (error) {
+        status.textContent = [401, 403].includes(error.status) ? "Please sign in again to publish." :
+          "Couldn’t confirm publication. Check the public page before retrying.";
       }
-      // A stale tab must never replace another editor’s newer version.
-      const [first, ...additional_specials] = changes;
-      const response = await request(row + "&revision=eq." + revision, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json", Prefer: "return=representation" },
-        body: JSON.stringify({ ...first, additional_specials, revision: revision + 1 })
-      });
-      const [saved] = await response.json();
-      if (!saved) {
-        status.textContent = "The page changed or access was removed. Reload and sign in to check the latest version.";
-        return;
-      }
-      try { sessionStorage.removeItem(cacheKey); } catch { /* Storage is optional. */ }
-      loadBlocks(toPage(saved));
-      status.textContent = "Published. Your changes are live.";
-    } catch (error) {
-      status.textContent = [401, 403].includes(error.status) ? "Please sign in again to publish." :
-        "Couldn’t confirm publication. Check the public page before retrying.";
-    } finally {
-      publishing = false;
-      controls.forEach(control => { control.disabled = false; });
-      updateControls();
-    }
+    });
   });
 })();

@@ -10,7 +10,7 @@ versions too. Keep later decisions when an older entry differs.
 | Request | Start here |
 | --- | --- |
 | Change the current specials | [Staff login](https://pasha0808.github.io/Spa_Salon_N/login.html) in the bottom footer beside Cancellation Policy. Check the [public result](https://pasha0808.github.io/Spa_Salon_N/specials.html). |
-| Change how specials or login work | [README §11](README.md#staff-specials-editor), `login.html`, `specials.html`, `js/specials.js`, `css/styles.css` |
+| Change how specials or login work | [README §11](README.md#staff-specials-editor), `login.html`, `specials.html`, `js/specials.js`, `js/specials-editor.js`, `css/styles.css` |
 | Change navigation, footer, announcement or shared markup | `js/site.js` uses settings from `js/config.js`. The 15% offer is below the hero buttons in `index.html`. |
 | Update a service or policy | `js/config.js` and the matching service HTML. Services and Booking share `cancellationPolicy`. |
 | Update prices, portraits, Instagram or portfolios | `js/specialists.js` feeds `specialist.html?p=<slug>`. Follow the `alinah` example and [team asset notes](assets/img/team/README.md). |
@@ -21,7 +21,9 @@ versions too. Keep later decisions when an older entry differs.
 
 - The static review site and local preview share the **live Supabase project**.
   Publish changes only when requested. A test publish would reach visitors.
-  The three migrations in `supabase/` are installed, including `specials-multiple.sql`.
+  All four SQL files in `supabase/` are installed. Keep `specials_drafts` and
+  photos in `specials-drafts` private to the signed-in editor. Expiration uses
+  `presentation.expiresOn` through the end of the selected Eastern day.
   Keep one to five specials in a single revision. The original columns hold
   the first offer and `additional_specials` holds the rest in order. Keep the two-column
   layout, full flyer option and matching staff preview. Leave existing

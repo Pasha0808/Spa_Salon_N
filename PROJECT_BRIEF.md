@@ -49,7 +49,7 @@ agents are in [AGENTS.md](AGENTS.md).
 | Cancellation policy | Free two or more calendar days before, 50% the previous calendar day, 100% same day or no-show. See Services and Booking. |
 | Old website | nehathreading.com is for **facts and prices only. No design inspiration**: the owner dislikes it |
 | New-client offer | The 15% first-visit offer and Book today appear below the home hero buttons. The specials bar at the top of every page opens Specials. |
-| Specials | The top specials bar ("This season’s spa specials are here" and a bold white, khaki-underlined "See the offers") links here on every page. Its wording stays evergreen. Staff login is beside Cancellation Policy in the bottom footer on every page. One to five specials appear in order with space between them. Each has a larger image panel on the left and its heading and offer text on the right. Phones stack the image above the text. The designated editor can change the image, rotation, fit, description, copy and text formatting, then preview and publish all specials together. Show tips starts on. Contact us links to Contact. |
+| Specials | The top specials bar ("This season’s spa specials are here" and a bold white, khaki-underlined "See the offers") links here on every page. Its wording stays evergreen. Staff login is beside Cancellation Policy in the bottom footer on every page. One to five specials appear in order with space between them. Each has a larger image panel on the left and its heading and offer text on the right. Phones stack the image above the text. The designated editor can change the image, rotation, fit, description, copy and text formatting, then preview and publish all specials together. Show tips starts on. Staff can reorder offers, set optional inclusive Eastern expiration dates and save one private draft per login across devices. Expired offers stay editable. If none are active, show a contact link. Contact us links to Contact. |
 | Gift cards | The navigation and gift band open the old checkout. The facts strip and footer open Gift Certificates. The launch checkout destination remains open. |
 | Tech | Static HTML/CSS/JS on GitHub Pages with Supabase for specials |
 
@@ -61,6 +61,18 @@ Newest first. Several rounds on one day are numbered "update 1, 2, …" in
 the order they happened.
 
 “Dev” means the developer and “owner” means the salon owner.
+
+### 2026-12-30 — Expiration, ordering and private drafts
+
+- The dev approved automatic expiration dates, drag-and-drop ordering and
+  saving work for later. Staff choose the last visible day in Eastern time
+  or leave it blank. The preview and public page omit expired offers.
+- The order list supports dragging, touch and keyboard-accessible arrows.
+  The order becomes public only when staff publish.
+- Save draft keeps unfinished text, photos, formatting, dates and order
+  private to the staff account. Staff can resume on another device or
+  discard the draft. Newer draft saves and publications have separate
+  conflict checks. See [the staff instructions](README.md#staff-specials-editor).
 
 ### 2026-12-30 — Multiple specials and staff login help
 
@@ -861,7 +873,7 @@ the old site's addresses where possible, which helps with redirects at launch.
 | A specialist's page | `specialist.html?p=<slug>` | One template for everyone. **Top: their services and prices. Bottom: photos of their work.** Arriving from a service page (`&service=<slug>`) lists that service first |
 | Careers | `careers.html` | Short text and an enquiry form |
 | Gift Certificates | `gift-certificates.html` | Linked from the facts strip and footer. The menu opens the shop directly. |
-| Specials | `specials.html` | One to five image and text pairs, stacked on phones, each with a contact link |
+| Specials | `specials.html` | Up to five active image and text pairs, or a contact prompt when all have expired |
 | Staff login | `login.html` | Link beside Cancellation Policy in the last footer row. Sign-in and editor share one page. |
 | Contact Us | `contact.html` | Address, phone, email, hours, social links, message form, map, FAQ |
 | Book a Visit | `booking.html` | The booking request form plus the cancellation policy. `booking.html?service=massages&pro=<slug>` ticks the service and selects the specialist |
@@ -1028,7 +1040,7 @@ Waiting on the dev or the owner:
 | Optional short biographies and Instagram links for the real team | Current bios are concise factual summaries of each supplied menu; no social handles were invented |
 | **Careers wording**: which roles, how to apply | `careers.html` |
 | **Gift certificates** | Confirm a working checkout before switching domains or disabling the old site. Test the navigation, gift band and Gift Certificates page. |
-| **Staff publishing check** | Have the editor sign in, check the seasonal wording and dates, preview each image and message together and verify the next approved publication on the public page. Local and review pages use the same live Supabase data. |
+| **Staff publishing check** | Have the editor sign in, check the seasonal wording and dates, check the draft on a second device, preview the active offers in order and verify the next approved publication on the public page. Local and review pages use the same live Supabase data. |
 | **Where form emails should go** and a server to send them (`formEndpoint`). The prototype opens the visitor's email app, which is unreliable for visitors without one configured | Booking, contact and careers forms |
 | **Confirm the threading FAQ claims** about discomfort and how long results last. They are not identified as owner-supplied or old-site facts | `contact.html` |
 | ~~Strengthen the keyboard focus indicator~~ | ✅ Replaced with a dual light/dark focus ring on 2026-11-11 |

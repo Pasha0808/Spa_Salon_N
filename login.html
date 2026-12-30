@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Jost:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=56">
+<link rel="stylesheet" href="css/styles.css?v=57">
 </head>
 <body data-no-cta>
 <div id="neha-header"></div>
@@ -48,9 +48,28 @@
     <div class="editor-title container">
       <h1 id="editor-heading" tabindex="-1">Edit specials</h1>
       <label class="check-option"><input type="checkbox" id="show-tips" checked data-help="Turn tips on or off. Hover over a control or move to it with the Tab key for help.">Show tips</label>
-      <button class="text-link" data-help="Leave the editor. Any changes you haven’t published will be lost." id="sign-out" type="button">Sign out</button>
+      <button class="text-link" data-help="Leave the editor. Save a draft first if you want to keep unpublished changes." id="sign-out" type="button">Sign out</button>
     </div>
     <form id="edit-special" class="container">
+      <div id="saved-draft" hidden>
+        <p id="draft-summary"></p>
+        <button class="btn btn-outline" id="resume-draft" type="button" data-help="Load your last saved images and text to continue editing.">Resume draft</button>
+        <button class="text-link" id="discard-draft" type="button" data-help="Delete your saved draft. The public page stays the same.">Discard draft</button>
+      </div>
+      <section id="special-order" aria-labelledby="order-title" hidden>
+        <h2 id="order-title" tabindex="-1">Order of specials</h2>
+        <p>Drag the handles or use the arrows. Select a title to edit that special.</p>
+        <ol></ol>
+        <div class="sr-only" role="status"></div>
+      </section>
+      <template id="order-template">
+        <li>
+          <span class="drag-handle" aria-hidden="true" data-help="Hold here and drag this special to its new position.">⠿</span>
+          <button type="button" class="jump-special" data-help="Go to this special to edit it."></button>
+          <button type="button" data-move="-1" data-help="Move this special up one place.">↑</button>
+          <button type="button" data-move="1" data-help="Move this special down one place.">↓</button>
+        </li>
+      </template>
       <div id="offers"></div>
       <template id="special-template">
         <section class="special-editor">
@@ -84,6 +103,10 @@
               <div class="type-tools" data-for="message" role="group" aria-label="Message formatting"></div>
               <textarea data-help="Write the offer, dates and conditions. Press Enter to start a new line." name="message" maxlength="500" rows="10" required></textarea>
               <p class="message-hint form-small">Up to 500 characters. For a price list, end each line with a duration and price, like 60 MIN $99. Other text appears as typed.</p>
+              <label>Expiration date (optional)
+                <input type="date" name="expires" max="9999-12-31" data-help="Choose the last day customers can see this offer. Clear the date to keep it running.">
+              </label>
+              <p class="form-small expiration-hint"></p>
             </div>
           </div>
         </section>
@@ -91,8 +114,10 @@
       <div class="add-row">
         <button class="btn btn-outline" type="button" id="add-special" data-help="Add a blank image and message below the last special. You can have up to five.">+ Add another special</button>
         <span id="offer-count" role="status"></span>
+        <a href="#order-title" class="text-link" id="reorder-link" data-help="Go to the list at the top to change which special appears first." hidden>Reorder specials ↑</a>
       </div>
       <div class="editor-actions">
+        <button class="btn btn-outline" type="button" id="save-draft" data-help="Keep a private copy of all specials, even unfinished ones. Sign in with this account to resume on any device.">Save draft</button>
         <button class="btn btn-outline" type="button" id="see-draft" data-help="Check all your specials together before visitors see them.">Preview page</button>
         <button class="btn btn-ink" type="submit" data-help="Make all changes, including removals, visible to visitors now.">Publish changes</button>
         <a class="text-link" data-help="Open the live page in a new tab. Unpublished edits won’t appear there." href="specials.html" target="_blank" rel="noopener">View public page ↗</a>
@@ -126,6 +151,7 @@
 <script src="js/i18n.js?v=8"></script>
 <script src="js/site.js?v=32"></script>
 <script src="js/main.js?v=6"></script>
-<script src="js/specials.js?v=4"></script>
+<script src="js/specials-editor.js?v=1"></script>
+<script src="js/specials.js?v=5"></script>
 </body>
 </html>

@@ -17,7 +17,10 @@ Policy**, or [open Staff login directly](https://pasha0808.github.io/Spa_Salon_N
 Sign in with the website staff email and password. Leave **Show tips** on for
 help. Set the image and rotation on the left. Edit the heading and message
 on the right. Use **Add another special** for up to five offers in all.
-Select **Preview page** to check the whole page,
+Pick an optional last day for each special. Drag the handles under **Order
+of specials** or use the arrows to reorder them. Choose **Save draft** to
+finish later. Sign in with the same account and choose **Resume draft**.
+Select **Preview page** to check the active offers,
 then **Back to editing**. Click **Publish changes** then [check the public Specials page](https://pasha0808.github.io/Spa_Salon_N/specials.html).
 Sign out on shared devices. See [editor help](#staff-specials-editor) for
 file limits, access and troubleshooting.
@@ -90,12 +93,14 @@ specialists.html          Our Specialists (booking for those with a menu)
 specialist.html           One template for every specialist: ?p=<slug>
 careers.html              Careers (with enquiry form)
 gift-certificates.html    Gift Certificates (linked by the facts strip and footer)
-specials.html             One to five offers with contact links
+specials.html             Active offers or a contact prompt
 login.html                Staff sign-in and specials editor
 js/specials.js            Homepage prefetch, public display, sign-in, upload and publishing
+js/specials-editor.js     Staff-only order list and private draft storage
 supabase/specials.sql     Initial database and Storage policies
 supabase/specials-presentation.sql   Rotation, image fit and text formatting
 supabase/specials-multiple.sql       Additional offers in the same publication
+supabase/specials-drafts.sql         Editor-only draft records and private photos
 contact.html              Contact Us (details, form, map, FAQ)
 booking.html              Book a Visit (booking request form + cancellation policy)
 
@@ -535,12 +540,26 @@ files. Publishing an offer needs no Git push.
   `60 MIN $99` or `75MIN $149`. Each row aligns the service, time and price.
   The original holiday booking, numeric phone and website lines link to the
   booking page, salon phone and homepage. Other copy stays plain text.
-- **Preview page** shows all specials in order at your screen width. Return with
+- **Expiration date** is the last day on which the special appears, through
+  the end of that day in Pikesville (Eastern time). A blank date leaves it
+  running. Expired specials stay in the editor and count toward the five
+  slots. Remove them to free space, or change the date to reuse an offer.
+  If all dates pass, visitors see **No current specials** and a contact link.
+- **Order of specials** appears above the editor when there are two or more.
+  Drag the dotted handles or use the up and down arrows. Select a title to
+  jump to its editor. **Reorder specials** at the bottom takes you back.
+- **Save draft** stores one private working copy per staff login, including
+  unfinished sections and photos. Wait for confirmation before leaving.
+  Sign in on any device with the same account and select **Resume draft**.
+  Check for newer live changes before publishing an older draft. **Discard
+  draft** asks first and leaves the live page alone. Publishing a working
+  draft clears its saved copy. Publishing without resuming leaves it intact.
+- **Preview page** shows active specials in order at your screen width. Return with
   **Back to editing** or Escape. Review the image, spelling, dates and prices.
 - For a text change, leave the file field alone. The preview stays in the
   browser until **Publish changes**. Wait for confirmation and reload the
-  public page. There is no autosave, scheduled expiry or version history.
-- If another editor published first, save your draft text separately,
+  public page. Draft saving is manual. There is no version history.
+- If another editor published first, save a draft,
   reload, sign in again and check the current offer before reapplying it.
 
 #### Access and configuration
@@ -562,12 +581,28 @@ files. Publishing an offer needs no Git push.
 - [supabase/specials.sql](supabase/specials.sql) is the initial schema for a
   **new, empty project only**. It has already run on the salon project.
   For a new environment, run it once, then apply
-  [specials-presentation.sql](supabase/specials-presentation.sql) followed by
-  [specials-multiple.sql](supabase/specials-multiple.sql). All three scripts
+  [specials-presentation.sql](supabase/specials-presentation.sql),
+  [specials-multiple.sql](supabase/specials-multiple.sql) and
+  [specials-drafts.sql](supabase/specials-drafts.sql) in order. All four scripts
   are already applied to Neha. Configure the public key file and
   staff access as above, then set the HTTPS origin without a trailing slash.
   Match the origin in every page's image and connection policies and
   bump the config version. Use a separate migration for later schema changes.
+
+#### Private draft storage
+
+`login.html` loads `js/specials-editor.js` before `js/specials.js`. The
+`specials_drafts` table stores one ordered list per editor and the public
+revision it started from. Row-level security checks membership and the
+signed-in user ID. Saves and deletes check the draft version so an older tab
+cannot silently overwrite another save. Only the logged-in editor can read
+their new images from the private `specials-drafts` bucket. Previously
+published images keep their public paths. Reopening a draft downloads
+private photos with the staff session. Only publishing uploads those photos
+to the public bucket. Cleanup runs after a confirmed save or deletion.
+Interrupted uploads or cleanup can leave unused private files. Check the
+draft references before manual cleanup. Never put private drafts in the
+public row or homepage cache.
 
 #### How publishing works
 
@@ -596,7 +631,13 @@ files. Publishing an offer needs no Git push.
 
 #### Opening Specials
 
-The homepage requests the public row and first image at low priority unless
+Each offer stores its optional ISO calendar date in `presentation.expiresOn`.
+The public page and preview filter expired offers using the browser clock in
+`America/New_York`. The public page also rechecks at the hour and on return
+to the tab. Expiration hides the offer from the layout. It does not remove
+published data or revoke a public image link.
+
+The homepage requests the public row and first active image at low priority unless
 the browser reports Save Data. Only the public row and fetch time go in
 `sessionStorage`. Later images load lazily. The next Specials
 visit in that tab consumes the row if it is under 60 seconds old and
@@ -623,7 +664,9 @@ public flyer, enlarged view and Contact us link. Use an isolated project
 for test publications. The December 17 database check exercised editor and
 non-editor roles in a rolled-back transaction, including the Storage upload
 permission check. A second rolled-back check confirmed the new formatting column allows updates by the designated editor only. A complete staff sign-in and publish with the real
-password remains a separate check.
+password remains a separate check. On December 30 a rolled-back test
+verified editor draft creation, updates and isolation. Anonymous REST reads
+of the draft table were denied. Browser tests used simulated writes.
 
 ### Site content and assets
 
@@ -700,6 +743,7 @@ Earlier entries describe the site at the time. See the [current decisions](PROJE
 
 | Date | Change |
 | --- | --- |
+| 2026-12-30 | Added per-offer Eastern expiration dates, drag handles and arrow controls, private draft saving and recovery across devices. Applied the draft table and private Storage policies. |
 | 2026-12-30 | Enlarged Specials images and added up to five independently formatted offers, one shared preview and publication, optional editor tips, password visibility and browser password saving. Applied the additive Supabase migration. |
 | 2026-12-21 | **Product carousel control.** Aligned the play/pause button to the right, 28 px from the edge like the hero video control. |
 | 2026-12-21 | **Shorter gift section.** About 30% less tall at every width (1440 px: 516 → 353; 1024: 477 → 321; 768: 530 → 361; 390: 732 → 529): less padding, the heading on one line from 641 px up, a wider text column and smaller gift cards. |
