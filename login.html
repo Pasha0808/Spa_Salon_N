@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Jost:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=55">
+<link rel="stylesheet" href="css/styles.css?v=56">
 </head>
 <body data-no-cta>
 <div id="neha-header"></div>
@@ -29,8 +29,16 @@
     <form id="staff-login" class="request-form" method="post">
       <h1>Staff login</h1>
       <p>Sign in to update the specials page.</p>
-      <label>Email address<input type="email" autocomplete="username" required></label>
-      <label>Password<input type="password" autocomplete="current-password" required></label>
+      <label>Email address<input type="email" name="email" autocomplete="username" required></label>
+      <div class="password-field">
+        <label for="staff-password">Password</label>
+        <div class="password-row">
+          <input id="staff-password" name="password" type="password" autocomplete="current-password" required>
+          <button type="button" id="show-password" aria-controls="staff-password" aria-label="Show password">Show</button>
+        </div>
+      </div>
+      <label class="check-option" hidden><input type="checkbox" id="save-password">Save password in this browser</label>
+      <p class="form-small">On a private device, you can save your password with your browser’s password manager.</p>
       <button class="btn btn-ink" type="submit" disabled>Sign in</button>
       <div id="login-status" role="status"></div>
       <button type="button" class="text-link" id="try-preview" hidden>Try the editor preview</button>
@@ -39,57 +47,74 @@
   <section id="editor" hidden aria-labelledby="editor-heading">
     <div class="editor-title container">
       <h1 id="editor-heading" tabindex="-1">Edit specials</h1>
-      <button class="text-link" id="sign-out" type="button">Sign out</button>
+      <label class="check-option"><input type="checkbox" id="show-tips" checked data-help="Turn tips on or off. Hover over a control or move to it with the Tab key for help.">Show tips</label>
+      <button class="text-link" data-help="Leave the editor. Any changes you haven’t published will be lost." id="sign-out" type="button">Sign out</button>
     </div>
     <form id="edit-special" class="container">
-      <div class="editor-layout">
-        <div class="request-form">
-          <label>Replace image<input name="flyer" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="file-hint"></label>
-          <p class="form-small" id="file-hint">JPG, PNG or WebP up to 6 MB. Leave empty to keep the current image.</p>
-          <div class="special-art" id="edit-art">
-            <img class="art-backdrop" alt="" aria-hidden="true">
-            <img class="edit-image" alt="">
+      <div id="offers"></div>
+      <template id="special-template">
+        <section class="special-editor">
+          <div class="offer-title">
+            <h2 tabindex="-1"></h2>
+            <button type="button" class="text-link remove-special" data-help="Take this special out of the draft. It stays on the website until you publish.">Remove special</button>
           </div>
-          <div class="image-tools">
-            <button type="button" data-step="-90" aria-label="Rotate left 90 degrees">↶ Left</button>
-            <button type="button" data-step="90" aria-label="Rotate right 90 degrees">↷ Right</button>
-            <select name="fit" aria-label="Image fit">
-              <option value="contain">Fit whole image</option>
-              <option value="cover">Fill and crop</option>
-            </select>
+          <div class="editor-layout">
+            <div class="request-form">
+              <label><span>Replace image</span><input name="flyer" type="file" accept="image/jpeg,image/png,image/webp" data-help="Choose a photo or flyer from your device. You can check it here before publishing."></label>
+              <p class="file-hint form-small">JPG, PNG or WebP up to 6 MB. Leave empty to keep the current image.</p>
+              <div class="special-art edit-art">
+                <img class="art-backdrop" alt="" aria-hidden="true">
+                <img class="edit-image" alt="">
+              </div>
+              <div class="image-tools">
+                <button type="button" data-step="-90" data-help="Turn this image a quarter turn to the left." aria-label="Rotate left 90 degrees">↶ Left</button>
+                <button type="button" data-step="90" data-help="Turn this image a quarter turn to the right." aria-label="Rotate right 90 degrees">↷ Right</button>
+                <select name="fit" data-help="Fit shows the entire image. Fill covers the panel and may cut off edges or words." aria-label="Image fit">
+                  <option value="contain">Fit whole image</option>
+                  <option value="cover">Fill and crop</option>
+                </select>
+              </div>
+              <label>Image description<textarea name="description" data-help="Describe the picture for people using screen readers. Include any offer details missing from the message. This isn’t a visible caption." maxlength="1500" rows="3" required></textarea></label>
+            </div>
+            <div class="request-form">
+              <label data-label="heading">Heading</label>
+              <div class="type-tools" data-for="heading" role="group" aria-label="Heading formatting"></div>
+              <textarea data-help="Write a short title for this special, like Spring spa day." name="heading" rows="2" maxlength="120" required></textarea>
+              <label data-label="message">Message</label>
+              <div class="type-tools" data-for="message" role="group" aria-label="Message formatting"></div>
+              <textarea data-help="Write the offer, dates and conditions. Press Enter to start a new line." name="message" maxlength="500" rows="10" required></textarea>
+              <p class="message-hint form-small">Up to 500 characters. For a price list, end each line with a duration and price, like 60 MIN $99. Other text appears as typed.</p>
+            </div>
           </div>
-          <label>Image description<textarea name="description" maxlength="1500" rows="3" required></textarea></label>
-        </div>
-        <div class="request-form">
-          <label for="edit-heading">Heading</label>
-          <div class="type-tools" data-for="heading" role="group" aria-label="Heading formatting"></div>
-          <input id="edit-heading" name="heading" type="text" maxlength="120" required>
-          <label for="edit-message">Message</label>
-          <div class="type-tools" data-for="message" role="group" aria-label="Message formatting"></div>
-          <textarea id="edit-message" name="message" maxlength="500" rows="10" required aria-describedby="message-hint"></textarea>
-          <p id="message-hint" class="form-small">Up to 500 characters. For a price list, end each line with a duration and price, like 60 MIN $99. Other text appears as typed.</p>
-        </div>
+        </section>
+      </template>
+      <div class="add-row">
+        <button class="btn btn-outline" type="button" id="add-special" data-help="Add a blank image and message below the last special. You can have up to five.">+ Add another special</button>
+        <span id="offer-count" role="status"></span>
       </div>
       <div class="editor-actions">
-        <button class="btn btn-outline" type="button" id="see-draft">Preview page</button>
-        <button class="btn btn-ink" type="submit">Publish changes</button>
-        <a class="text-link" href="specials.html" target="_blank" rel="noopener">View public page ↗</a>
+        <button class="btn btn-outline" type="button" id="see-draft" data-help="Check all your specials together before visitors see them.">Preview page</button>
+        <button class="btn btn-ink" type="submit" data-help="Make all changes, including removals, visible to visitors now.">Publish changes</button>
+        <a class="text-link" data-help="Open the live page in a new tab. Unpublished edits won’t appear there." href="specials.html" target="_blank" rel="noopener">View public page ↗</a>
       </div>
       <div id="editor-status" role="status"></div>
     </form>
+    <div id="editor-tip" role="tooltip" hidden></div>
     <dialog id="draft-preview" aria-label="Specials preview">
       <button type="button" class="btn btn-ink" id="close-draft">Back to editing</button>
-      <section class="specials-sheet">
-        <div class="special-art">
-          <img class="art-backdrop" alt="" aria-hidden="true">
-          <img id="special-image" alt="">
-        </div>
-        <div class="special-copy">
-          <h2 id="special-heading"></h2>
-          <div id="special-note"></div>
-          <span class="text-link">Contact us <span aria-hidden="true">→</span></span>
-        </div>
-      </section>
+      <div class="preview-sheets">
+        <section class="specials-sheet">
+          <div class="special-art">
+            <img class="art-backdrop" alt="" aria-hidden="true">
+            <img class="special-image" alt="">
+          </div>
+          <div class="special-copy">
+            <h2 class="special-heading"></h2>
+            <div class="special-note"></div>
+            <span class="text-link">Contact us <span aria-hidden="true">→</span></span>
+          </div>
+        </section>
+      </div>
     </dialog>
   </section>
 </main>
@@ -99,8 +124,8 @@
 <script src="js/config.js?v=23"></script>
 <script src="js/specialists.js?v=12"></script>
 <script src="js/i18n.js?v=8"></script>
-<script src="js/site.js?v=31"></script>
+<script src="js/site.js?v=32"></script>
 <script src="js/main.js?v=6"></script>
-<script src="js/specials.js?v=3"></script>
+<script src="js/specials.js?v=4"></script>
 </body>
 </html>

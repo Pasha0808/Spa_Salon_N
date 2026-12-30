@@ -14,8 +14,10 @@ Supabase provides authentication, database and image storage for specials.
 
 Scroll to the bottom of any page. Choose **Staff login** beside **Cancellation
 Policy**, or [open Staff login directly](https://pasha0808.github.io/Spa_Salon_N/login.html).
-Sign in with the website staff email and password. Set the image and rotation
-on the left. Edit the heading and message on the right. Select **Preview page**,
+Sign in with the website staff email and password. Leave **Show tips** on for
+help. Set the image and rotation on the left. Edit the heading and message
+on the right. Use **Add another special** for up to five offers in all.
+Select **Preview page** to check the whole page,
 then **Back to editing**. Click **Publish changes** then [check the public Specials page](https://pasha0808.github.io/Spa_Salon_N/specials.html).
 Sign out on shared devices. See [editor help](#staff-specials-editor) for
 file limits, access and troubleshooting.
@@ -88,11 +90,12 @@ specialists.html          Our Specialists (booking for those with a menu)
 specialist.html           One template for every specialist: ?p=<slug>
 careers.html              Careers (with enquiry form)
 gift-certificates.html    Gift Certificates (linked by the facts strip and footer)
-specials.html             Current offer and contact link
+specials.html             One to five offers with contact links
 login.html                Staff sign-in and specials editor
 js/specials.js            Homepage prefetch, public display, sign-in, upload and publishing
 supabase/specials.sql     Initial database and Storage policies
 supabase/specials-presentation.sql   Rotation, image fit and text formatting
+supabase/specials-multiple.sql       Additional offers in the same publication
 contact.html              Contact Us (details, form, map, FAQ)
 booking.html              Book a Visit (booking request form + cancellation policy)
 
@@ -496,19 +499,34 @@ LocalBusiness data (as Elite has), and redirect the old site's addresses
 
 **Already configured.** The review site uses the Neha Salon & Spa
 Supabase project in Northern Virginia. One designated editor was enabled on
-December 17. The image and text fill the space below the header in two
-columns. At 850 px and below the image comes first, followed by the copy.
+December 17. Each special has its own image and text in two columns.
+The desktop image panel is about 20% larger than the original and takes
+up to 55% of the page width. At 850 px and below each image comes first,
+followed by its copy. A gap separates consecutive specials.
 The announcement, first-visit offer and Contact us link stay in the site
 files. Publishing an offer needs no Git push.
 
-#### Editing an offer
+#### Editing one or more specials
 
+- **Show** and **Hide** reveal or mask the password. On supported browsers,
+  **Save password in this browser** asks the browser’s password manager
+  to save it after a successful editor login. Other browsers may offer
+  to save it automatically. Only save passwords on private devices.
+  Signing out leaves any saved browser passwords in place.
+- **Show tips** starts on. Hover over a control or use Tab to see help.
+  Press Escape to dismiss a tip. Uncheck **Show tips** to turn off the bubbles.
+- **Add another special** above **Preview page** adds an empty section at
+  the bottom. Each needs its own image, description, heading and message.
+  **Remove special** asks for confirmation and affects only the draft until
+  publication. At least one special stays on the page. To replace the last
+  offer, edit it directly or add its replacement before removing it.
 - Follow the [staff instructions](#for-salon-staff). Choose a JPG, PNG or
   WebP up to 6 MB. Rotate left or right in 90° steps. **Fit whole image**
   preserves every edge of a flyer. **Fill and crop** suits photos without
   text at the edges. Visitors can open the full image in either mode.
 - A new image resets rotation and fit and clears the description. Describe
-  any information missing from the adjacent text. Limits are 120 characters
+  the image for screen readers, including details missing from the message.
+  Visitors won’t see the description as a caption. Limits are 120 characters
   for the heading, 1,500 for the description and 500 for the message.
 - Type the message yourself. Changing the artwork does not extract its text.
   Set color, size, font, alignment, bold, italic and underline separately
@@ -517,7 +535,7 @@ files. Publishing an offer needs no Git push.
   `60 MIN $99` or `75MIN $149`. Each row aligns the service, time and price.
   The original holiday booking, numeric phone and website lines link to the
   booking page, salon phone and homepage. Other copy stays plain text.
-- **Preview page** shows the draft at your screen width. Return with
+- **Preview page** shows all specials in order at your screen width. Return with
   **Back to editing** or Escape. Review the image, spelling, dates and prices.
 - For a text change, leave the file field alone. The preview stays in the
   browser until **Publish changes**. Wait for confirmation and reload the
@@ -544,8 +562,9 @@ files. Publishing an offer needs no Git push.
 - [supabase/specials.sql](supabase/specials.sql) is the initial schema for a
   **new, empty project only**. It has already run on the salon project.
   For a new environment, run it once, then apply
-  [specials-presentation.sql](supabase/specials-presentation.sql). Both
-  scripts are already applied to Neha. Configure the public key file and
+  [specials-presentation.sql](supabase/specials-presentation.sql) followed by
+  [specials-multiple.sql](supabase/specials-multiple.sql). All three scripts
+  are already applied to Neha. Configure the public key file and
   staff access as above, then set the HTTPS origin without a trailing slash.
   Match the origin in every page's image and connection policies and
   bump the config version. Use a separate migration for later schema changes.
@@ -562,20 +581,24 @@ files. Publishing an offer needs no Git push.
    and `message` formatting choices. An empty object uses the defaults
    in `js/specials.js`. Only known choices map to CSS. Staff text is rendered
    with textContent and never interpreted as markup.
-2. A replacement uploads to the public `specials` bucket with a unique
-   filename. Only upload images intended for visitors. The editor updates
-   the heading, message, description, presentation and image path together when the
-   previous revision still matches. Each successful publish increments it.
-3. Old and unreferenced uploads remain in Storage. Check the current row
-   before considering cleanup. Reverting a Git commit will not restore a
+   The first special uses the original columns. The ordered JSON array
+   `additional_specials` holds zero to four objects with the same heading,
+   message, description, presentation and image path fields. The database
+   limits this array to 64 KiB. The existing editor policy covers the new column.
+2. Each new image uploads to the public `specials` bucket with a unique
+   filename. Only upload images intended for visitors. After all uploads finish,
+   a single update publishes the entire page if the previous revision still
+   matches. Each successful publish increments it once.
+3. Old and unreferenced uploads remain in Storage. Check every image path in the row,
+   including additional specials, before considering cleanup. Reverting a Git commit will not restore a
    previous database revision. To restore a prior offer, republish its
    saved text and artwork through the editor.
 
 #### Opening Specials
 
-The homepage requests the public offer and flyer at low priority unless
+The homepage requests the public row and first image at low priority unless
 the browser reports Save Data. Only the public row and fetch time go in
-`sessionStorage`. The browser caches the image normally. The next Specials
+`sessionStorage`. Later images load lazily. The next Specials
 visit in that tab consumes the row if it is under 60 seconds old and
 checks Supabase for a new revision immediately. A staff publish clears
 any pending preview in that tab. The editor always reads from Supabase.
@@ -677,6 +700,7 @@ Earlier entries describe the site at the time. See the [current decisions](PROJE
 
 | Date | Change |
 | --- | --- |
+| 2026-12-30 | Enlarged Specials images and added up to five independently formatted offers, one shared preview and publication, optional editor tips, password visibility and browser password saving. Applied the additive Supabase migration. |
 | 2026-12-21 | **Product carousel control.** Aligned the play/pause button to the right, 28 px from the edge like the hero video control. |
 | 2026-12-21 | **Shorter gift section.** About 30% less tall at every width (1440 px: 516 → 353; 1024: 477 → 321; 768: 530 → 361; 390: 732 → 529): less padding, the heading on one line from 641 px up, a wider text column and smaller gift cards. |
 | 2026-12-21 | **Light gift section above the footer.** "Give the Gift of Self Care" is now one light, edge-to-edge section (no khaki box inside a cream band) with two cream and olive gift certificates, an occasions line and a "Last-minute? Send it by email" link. The Gift Certificates page banner is unchanged. |

@@ -476,13 +476,15 @@
     viewer.innerHTML = '<button type="button" aria-label="Close image">×</button><img alt="">';
     document.body.append(viewer);
     const image = viewer.querySelector("img");
-    each("[data-enlarge]", link => link.addEventListener("click", event => {
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    document.addEventListener("click", event => {
+      const link = event.target.closest("[data-enlarge]");
+      if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       image.src = link.href;
-      image.alt = link.querySelector("img").alt;
+      image.alt = link.querySelector("img:not(.art-backdrop)").alt;
+      viewer.dataset.turn = link.dataset.turn || "0";
       viewer.showModal();
-    }));
+    });
     viewer.addEventListener("click", () => viewer.close());
   }
 
