@@ -62,6 +62,15 @@ the order they happened.
 
 “Dev” means the developer and “owner” means the salon owner.
 
+### 2026-12-31 — Prepare automatic replies for later (update 4)
+
+- The dev reports about 15–20 emails per day. The number originating
+  from website forms is unknown. DNS access is pending. Prepare automatic
+  receipts for all three forms and keep them off on the review site.
+- Send staff notifications first. Stop customer receipts at 80 counted
+  website emails per UTC day, leaving headroom for staff. Separate spam
+  limits still apply. See README §5 for activation and quota accounting.
+
 ### 2026-12-31 — Submit directly from the site (update 3)
 
 - The dev asked to stop opening a mail app and approved the same salon
@@ -1065,7 +1074,7 @@ Waiting on the dev or the owner:
 | **Careers wording**: which roles, how to apply | `careers.html` |
 | **Gift certificates** | Confirm a working checkout before switching domains or disabling the old site. Test the navigation, gift band and Gift Certificates page. |
 | **Staff publishing check** | Have the editor sign in, check the seasonal wording and dates, check the draft on a second device, preview the active offers in order and verify the next approved publication on the public page. Local and review pages use the same live Supabase data. |
-| **Verify the Resend sending domain and confirm final production addresses.** Replace review-only routing and test real customer confirmations before launch. | Booking, contact and careers forms |
+| **Verify the Resend sending domain and confirm final production addresses.** Apply the pending reply budget migration, deploy the updated function and test both deliveries before enabling customer replies (README §5). | Booking, contact and careers forms |
 | **Confirm the threading FAQ claims** about discomfort and how long results last. They are not identified as owner-supplied or old-site facts | `contact.html` |
 | ~~Strengthen the keyboard focus indicator~~ | ✅ Replaced with a dual light/dark focus ring on 2026-11-11 |
 | **Launch SEO:** remove `noindex`, add canonical URLs, absolute Open Graph image URLs, a sitemap, LocalBusiness structured data and old-URL redirects | Launch |

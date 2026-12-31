@@ -104,6 +104,7 @@ supabase/functions/website-requests/index.ts   Public review form handler
 supabase/functions/_shared/forms.ts   Validation and branded email templates
 supabase/functions/booking-test/index.ts   Private dashboard test
 supabase/form-limits.sql   Service-only review form throttling (installed)
+supabase/form-replies.sql  Optional confirmation budget (pending, see §5)
 supabase/specials-presentation.sql   Rotation, image fit and text formatting
 supabase/specials-multiple.sql       Additional offers in the same publication
 supabase/specials-drafts.sql         Editor-only draft records and private photos
@@ -388,7 +389,7 @@ contact (`contact.html`) and careers (`careers.html`). Any
   name, email, contact topic and presence of a booking service. Browser
   origin checks alone cannot block scripts. A service-only RPC limits valid
   attempts to 5 per submitted address in 10 minutes, 20 total per hour and
-  80 total per day. `supabase/form-limits.sql` stores only timestamps and
+  80 total per rolling 24 hours. `supabase/form-limits.sql` stores only timestamps and
   keyed email fingerprints under RLS. The next attempt removes records over
   24 hours old. No message bodies are saved in the database.
 - Never expose credentials or use the dashboard test as the form endpoint.
@@ -400,13 +401,48 @@ contact (`contact.html`) and careers (`careers.html`). Any
   of `_shared/forms.ts` before deploying the single file. Public submissions
   need no login. Keep the private function's internal secret check intact.
 - **Before production** verify a sending domain in Resend, set the approved
-  production sender and staff inbox, update the origin, remove test wording,
-  review abuse protection and enable customer confirmations only after
-  testing the two separate recipients. The Resend sandbox is for review only.
+  production sender and staff inbox, update the origin and review abuse
+  protection. The Resend sandbox is for review only.
 
 `booking.html?service=<slug>` ticks that service, and `&pro=<slug>` selects
 that specialist in the dropdown. Service and specialist pages link to
 it that way.
+
+### Automatic replies (prepared, disabled)
+
+The current review deployment remains staff-only. For launch, once the
+salon has DNS access and approves the addresses:
+
+1. Verify the sending domain in Resend. Confirm the sending key can use
+   that domain. Apply `supabase/form-replies.sql` once after the existing
+   `form-limits.sql`. Deploy the updated `website-requests` function and its
+   shared templates. Keep `booking-test` separate.
+2. Set server-side `FORM_INBOX` to the staff destination and `FORM_SENDER`
+   to a plain address on the verified domain. Setting the sender switches
+   staff delivery out of test mode, removing [TEST]. Update any Gmail
+   forwarding filter that matched the old sender. Without a sender, only
+   `BOOKING_TEST_TO` is used, regardless of the reply flag.
+3. Test staff delivery first. Set `FORM_AUTO_REPLY=true` in a controlled
+   test with approved addresses before enabling it for visitors. Remove
+   that flag to stop customer replies without changing staff delivery.
+   The optional second send uses fixed copy and a separate idempotency
+   key. It runs only after Resend accepts the staff message. Failure or
+   suppression leaves the on-page confirmation intact. The booking email
+   acknowledges a request and does not reserve a time.
+
+The database serializes reply reservations. It counts one possible staff
+send per allowed website attempt plus one per reserved reply since midnight
+UTC. At 80, no more replies are reserved that UTC day. This includes failed
+attempts conservatively. The separate rolling spam limits still apply.
+Only staff message IDs and timestamps are added for deduplication. Old slots
+are removed on the next reservation after 24 hours.
+
+This counter excludes dashboard tests, other senders and inbound Resend
+traffic. Monitor [Resend usage](https://resend.com/usage) for actual team
+usage. At a hard quota rejection Resend does not queue the message. If
+the staff send fails, the visitor keeps their input and gets a retry notice.
+Test the SQL only in an empty local database with both migrations installed
+using `psql -v ON_ERROR_STOP=1 -f tests/form-replies.sql`.
 
 ### Private form email tests
 
@@ -832,6 +868,7 @@ Earlier entries describe the site at the time. See the [current decisions](PROJE
 
 | Date | Change |
 | --- | --- |
+| 2026-12-31 | Prepared optional staff-first customer receipts and an 80-email UTC daily website budget. Tested locally. Activation and SQL deployment await DNS access. |
 | 2026-12-31 | Connected Booking, Contact Us and Careers to the review inbox with on-page confirmation, retained input on failures and server-side submission limits. Customer email awaits domain verification. |
 | 2026-12-31 | Extended the private test to Booking, Contact Us and Careers. Each produces a branded staff notification with Reply-To and a separate acknowledgment sent to the test inbox. |
 | 2026-12-31 | Verified a private dashboard booking test through Supabase and Resend. Public form delivery remains unchanged. See §5. |

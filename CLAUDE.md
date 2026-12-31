@@ -21,7 +21,10 @@ versions too. Keep later decisions when an older entry differs.
 
 - The static review site and local preview share the **live Supabase project**.
   Publish changes only when requested. A test publish would reach visitors.
-  The four Specials SQL files and `form-limits.sql` are installed. Keep `specials_drafts` and
+  The four Specials SQL files and `form-limits.sql` are installed. The reply
+  budget in `form-replies.sql` and the updated function are prepared only.
+  Keep `FORM_AUTO_REPLY` off until DNS and sender verification (README §5).
+  Keep `specials_drafts` and
   photos in `specials-drafts` private to the signed-in editor. Expiration uses
   `presentation.expiresOn` through the end of the selected Eastern day.
   Keep one to five specials in a single revision. The original columns hold

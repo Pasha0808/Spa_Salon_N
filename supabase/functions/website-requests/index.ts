@@ -1,4 +1,4 @@
-import { email, parse, staffMail } from "../_shared/forms.ts";
+import { confirmation, email, parse, staffMail } from "../_shared/forms.ts";
 
 const origin = "https://pasha0808.github.io";
 const cors = {
@@ -9,23 +9,59 @@ const cors = {
   "Vary": "Origin",
 };
 
-async function allowAttempt(address: string) {
+async function checkLimit(name: "allow_form_attempt" | "reserve_form_reply", data: Record<string, string>) {
   const url = Deno.env.get("SUPABASE_URL");
   const secret = JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") || "{}").default;
   if (!url || !secret) throw new Error("Missing throttle configuration");
+  const result = await fetch(url + "/rest/v1/rpc/" + name, {
+    method: "POST",
+    headers: { apikey: secret, "Content-Type": "application/json" },
+    body: JSON.stringify(data),
+    signal: AbortSignal.timeout(5000),
+  });
+  if (!result.ok) throw new Error("Throttle unavailable");
+  return await result.json() === true;
+}
+
+async function allowAttempt(address: string) {
+  const secret = JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") || "{}").default;
+  if (!secret) throw new Error("Missing throttle configuration");
   // Only a keyed fingerprint reaches the counter. No addresses or form contents.
   const encode = (value: string) => new TextEncoder().encode(value);
   const hmac = await crypto.subtle.importKey("raw", encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
   const bytes = await crypto.subtle.sign("HMAC", hmac, encode("form-limit:" + address.toLowerCase()));
   const fingerprint = Array.from(new Uint8Array(bytes), n => n.toString(16).padStart(2, "0")).join("");
-  const result = await fetch(url + "/rest/v1/rpc/allow_form_attempt", {
+  return checkLimit("allow_form_attempt", { fingerprint });
+}
+
+async function deliver(key: string, id: string, message: ReturnType<typeof staffMail>) {
+  const result = await fetch("https://api.resend.com/emails", {
     method: "POST",
-    headers: { apikey: secret, "Content-Type": "application/json" },
-    body: JSON.stringify({ fingerprint }),
-    signal: AbortSignal.timeout(5000),
+    headers: {
+      Authorization: "Bearer " + key,
+      "Content-Type": "application/json",
+      "Idempotency-Key": id,
+    },
+    body: JSON.stringify(message),
+    signal: AbortSignal.timeout(10000),
   });
-  if (!result.ok) throw new Error("Throttle unavailable");
-  return await result.json() === true;
+  if (!result.ok) return;
+  const data = await result.json();
+  return typeof data?.id === "string" ? data.id : undefined;
+}
+
+// Supabase can finish the optional reply after returning the staff result.
+declare const EdgeRuntime: { waitUntil(promise: Promise<void>): void };
+
+async function sendReply(staffId: string, key: string, message: ReturnType<typeof confirmation>) {
+  try {
+    if (!await checkLimit("reserve_form_reply", { staff_id: staffId })) return;
+    if (!await deliver(key, "website-reply/" + staffId, message)) {
+      console.warn("Resend declined a form confirmation");
+    }
+  } catch {
+    console.warn("Form confirmation unavailable");
+  }
 }
 
 export async function handle(req: Request) {
@@ -53,23 +89,23 @@ export async function handle(req: Request) {
   const submission = parse(input);
   if (!submission) return reply(400);
 
-  // The review site can only notify the salon's Resend account inbox.
   const key = Deno.env.get("RESEND_API_KEY")?.trim();
-  const inbox = Deno.env.get("BOOKING_TEST_TO")?.trim();
+  const sender = Deno.env.get("FORM_SENDER")?.trim() || undefined;
+  const inbox = Deno.env.get(sender ? "FORM_INBOX" : "BOOKING_TEST_TO")?.trim();
   if (!key || !inbox || !email.test(inbox)) return reply(503);
+  if (sender && (!email.test(sender) || /@resend\.dev$/i.test(sender))) return reply(503);
+
   try {
     if (!await allowAttempt(submission.fields.Email)) return reply(429);
-    const result = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        Authorization: "Bearer " + key,
-        "Content-Type": "application/json",
-        "Idempotency-Key": "website-request/" + input.requestId,
-      },
-      body: JSON.stringify(staffMail(submission, inbox)),
-      signal: AbortSignal.timeout(10000),
-    });
-    if (!result.ok || !(await result.json())?.id) return reply(502);
+    const staffId = await deliver(key, "website-request/" + input.requestId, staffMail(submission, inbox, sender));
+    if (!staffId) return reply(502);
+
+    if (sender && Deno.env.get("FORM_AUTO_REPLY") === "true" &&
+        submission.fields.Email.toLowerCase() !== inbox.toLowerCase()) {
+      const task = sendReply(staffId, key, confirmation(submission, inbox, sender));
+      if (typeof EdgeRuntime !== "undefined") EdgeRuntime.waitUntil(task);
+      else await task;
+    }
     return reply(200);
   } catch {
     return reply(503);

@@ -52,7 +52,7 @@ function escapeHtml(value: string) {
 
 // The logo is an email-compatible export of assets/img/neha-mark.svg.
 const logo = "https://pasha0808.github.io/Spa_Salon_N/assets/img/neha-mark-email.png";
-function layout(audience: string, title: string, content: string) {
+function layout(audience: string, title: string, content: string, preview: boolean) {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
@@ -73,38 +73,47 @@ p{margin:12px 0}.item{padding:11px 0;border-top:1px solid #e4e5d9}
 <td><img src="${logo}" width="50" height="55" alt=""></td>
 <td class="wordmark">NEHA<br><span class="small">Salon &amp; Spa</span></td>
 </tr></table></td></tr>
-<tr><td class="main"><div class="small">Test · ${audience}</div><h1>${title}</h1>${content}</td></tr>
-<tr><td class="note">Sent from the Neha Salon &amp; Spa review site.</td></tr>
+<tr><td class="main"><div class="small">${preview ? "Test · " : ""}${audience}</div><h1>${title}</h1>${content}</td></tr>
+<tr><td class="note">${preview ? "Sent from the Neha Salon &amp; Spa review site." : "Neha Salon &amp; Spa"}</td></tr>
 </table></body></html>`;
 }
 
-export function staffMail(request: NonNullable<ReturnType<typeof parse>>, inbox: string) {
+type Submission = NonNullable<ReturnType<typeof parse>>;
+const testSender = "onboarding@resend.dev";
+
+export function staffMail(request: Submission, inbox: string, sender?: string) {
   const { form, fields, labels } = request;
-  const envelope = { from: "Neha Salon & Spa <onboarding@resend.dev>", to: [inbox] };
   const subject = [form.staff, fields.Topic, fields.Name].filter(Boolean).join(" — ");
   const rows = labels.map(k => `<div class="item"><strong>${k}</strong>${escapeHtml(fields[k])}</div>`).join("");
   return {
-    ...envelope,
-    subject: "[TEST] " + subject,
+    from: `Neha Salon & Spa <${sender || testSender}>`,
+    to: [inbox],
+    subject: (sender ? "" : "[TEST] ") + subject,
     reply_to: fields.Email,
-    text: ["Neha Salon & Spa website test.", form.title, "", ...labels.map(k => k + ": " + fields[k])].join("\n"),
-    html: layout("Staff notification", form.title, rows),
+    text: [sender ? "Neha Salon & Spa" : "Neha Salon & Spa website test.", form.title, "",
+      ...labels.map(k => k + ": " + fields[k])].join("\n"),
+    html: layout("Staff notification", form.title, rows, !sender),
   };
 }
 
-// Only the authenticated dashboard test can generate a second email.
-export function messages(request: NonNullable<ReturnType<typeof parse>>, inbox: string) {
-  const staff = staffMail(request, inbox);
+export function confirmation(request: Submission, inbox: string, sender?: string) {
   const { form, fields } = request;
-  const greeting = "Hi " + fields.Name + ",";
-  return [
-    staff,
-    {
-      from: staff.from, to: [inbox],
-      subject: "[TEST] " + form.receipt + " — Neha Salon & Spa",
-      reply_to: inbox,
-      text: ["Neha Salon & Spa website test.", form.receipt, "", greeting, form.copy, "Neha Salon & Spa"].join("\n"),
-      html: layout("Confirmation", form.receipt, `<p>${escapeHtml(greeting)}</p><p>${escapeHtml(form.copy)}</p><p>Neha Salon &amp; Spa</p>`),
-    },
-  ];
+  // Public replies use fixed copy only. Never echo visitor-supplied content
+  // to an address that someone else could have typed into the form.
+  const greeting = sender ? "Hello," : "Hi " + fields.Name + ",";
+  return {
+    from: `Neha Salon & Spa <${sender || testSender}>`,
+    to: [sender ? fields.Email : inbox],
+    subject: (sender ? "" : "[TEST] ") + form.receipt + " — Neha Salon & Spa",
+    reply_to: inbox,
+    headers: { "Auto-Submitted": "auto-replied" },
+    text: [sender ? "" : "Neha Salon & Spa website test.", form.receipt, "", greeting,
+      form.copy, "Neha Salon & Spa"].join("\n").trim(),
+    html: layout("Confirmation", form.receipt, `<p>${escapeHtml(greeting)}</p><p>${escapeHtml(form.copy)}</p>`, !sender),
+  };
+}
+
+// The dashboard always uses the sandbox sender and the fixed test inbox.
+export function messages(request: Submission, inbox: string) {
+  return [staffMail(request, inbox), confirmation(request, inbox)];
 }
