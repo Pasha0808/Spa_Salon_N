@@ -14,7 +14,7 @@ versions too. Keep later decisions when an older entry differs.
 | Change navigation, footer, announcement or shared markup | `js/site.js` uses settings from `js/config.js`. The 15% offer is below the hero buttons in `index.html`. |
 | Update a service or policy | `js/config.js` and the matching service HTML. Services and Booking share `cancellationPolicy`. |
 | Update prices, portraits, Instagram or portfolios | `js/specialists.js` feeds `specialist.html?p=<slug>`. Follow the `alinah` example and [team asset notes](assets/img/team/README.md). |
-| Change booking, contact or careers requests | `js/main.js` and `formEndpoint` in `js/config.js`. These open the visitor’s email app today. The private Supabase `booking-test` function is for dashboard tests only (README §5). |
+| Change booking, contact or careers requests | `js/main.js` and `formEndpoint` in `js/config.js`. Public forms open the visitor’s email app. Staff and confirmation templates for all three forms live in `supabase/functions/booking-test/index.ts`. Dashboard tests only, both copies go to the test inbox (README §5). |
 | Change gift checkout | `giftCardUrl` in `js/config.js`. The existing shop must be replaced or kept reachable before the old site closes. No payment processing is installed here. |
 
 ## Working safely

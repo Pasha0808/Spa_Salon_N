@@ -5,7 +5,7 @@ built the same way as the earlier
 [Elite Dental Lab](https://github.com/Pasha0808/EliteDentalLab) site: static
 HTML, CSS and vanilla JavaScript with no build step or npm dependencies.
 Supabase provides authentication, database and image storage for specials.
-Its private booking email test uses Resend. Public forms still open the visitor's email app.
+Its private form email tests use Resend. Public forms still open the visitor's email app.
 
 > **Under client review.** The site has 23 pages, 12 service categories
 > and 11 real specialist profiles. The specials editor is live.
@@ -384,18 +384,33 @@ contact (`contact.html`) and careers (`careers.html`). Any
 that specialist in the dropdown. Service and specialist pages link to
 it that way.
 
-### Private booking email test
+### Private form email tests
 
-On 2026-12-31 a local preview captured a fictional booking POST. We replayed
-it in the Supabase dashboard and Resend reported delivery. An unauthenticated
-POST returned 403. **Never use `booking-test` as the public `formEndpoint`.**
+The existing `booking-test` function accepts the JSON sent by Booking,
+Contact Us and Careers. **Never use it as the public `formEndpoint`.**
+Each POST creates two emails in one Resend batch. Both go to the same
+private test inbox. Neither goes to the email address entered on the form.
+
+| Form | Staff subject after [TEST] | Confirmation |
+| --- | --- | --- |
+| Booking | Booking Request — Name | Receipt only. The salon must still confirm a time. |
+| Contact Us | Website Inquiry — Topic — Name | Message received |
+| Careers | Job Application — Name | Application received |
+
+The staff copy includes all supplied fields. Reply is addressed to the
+submitter. Confirmation replies go to the test inbox. Confirmations omit
+free-text submissions and contact details. Both copies include a plain-text
+alternative and a branded HTML version. The email PNG is a 200 × 220
+export of `assets/img/neha-mark.svg` served from GitHub Pages. Keep it
+available there for old emails when changing hosts.
 
 1. In Supabase → Edge Functions → Secrets, keep `RESEND_API_KEY` and
    `BOOKING_TEST_TO` private. The latter must match the Resend account
    inbox while using `onboarding@resend.dev`.
 2. Open Edge Functions → **booking-test** → **Test**. Choose POST and
    use the menu beside **Add header** → **Add secret key**. Use fictitious
-   booking details only. The following sample sends a real test email.
+   details only. Paste **one** of these examples per request. Each sends two
+   real test emails.
 
    ```json
    {
@@ -411,10 +426,19 @@ POST returned 403. **Never use `booking-test` as the public `formEndpoint`.**
    }
    ```
 
-3. Click **Send Request** once. A 200 response means Resend accepted the
-   message. Check the matching ID in Resend → Emails for delivery. Identical
-   requests reuse a Resend idempotency key for 24 hours. Change the message
-   for a deliberately separate test. No booking record is written.
+   ```json
+   {"subject":"Website message — Test Visitor","fields":{"Name":"Test Visitor","Email":"visitor@example.com","Topic":"Products","Message":"Can I buy shampoo without an appointment?"}}
+   ```
+
+   ```json
+   {"subject":"Careers enquiry — Test Applicant","fields":{"Name":"Test Applicant","Email":"applicant@example.com","Role":"Hair stylist","About me":"I specialize in color and cuts."}}
+   ```
+
+3. Click **Send Request** once. A 200 response means Resend accepted both
+   emails. Check the returned `staff` and `confirmation` IDs in Resend →
+   Emails for delivery. Identical batches reuse an idempotency key for 24
+   hours. Change the sample for a deliberately separate test. No form
+   data is stored in a Supabase table.
 
 Deploy `supabase/functions/booking-test/index.ts` separately in Supabase.
 GitHub Pages only hosts the frontend. For this function only, legacy gateway
@@ -784,6 +808,7 @@ Earlier entries describe the site at the time. See the [current decisions](PROJE
 
 | Date | Change |
 | --- | --- |
+| 2026-12-31 | Extended the private test to Booking, Contact Us and Careers. Each produces a branded staff notification with Reply-To and a separate acknowledgment sent to the test inbox. |
 | 2026-12-31 | Verified a private dashboard booking test through Supabase and Resend. Public form delivery remains unchanged. See §5. |
 | 2026-12-30 | Added per-offer Eastern expiration dates, drag handles and arrow controls, private draft saving and recovery across devices. Applied the draft table and private Storage policies. |
 | 2026-12-30 | Enlarged Specials images and added up to five independently formatted offers, one shared preview and publication, optional editor tips, password visibility and browser password saving. Applied the additive Supabase migration. |

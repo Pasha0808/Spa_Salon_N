@@ -51,7 +51,7 @@ agents are in [AGENTS.md](AGENTS.md).
 | New-client offer | The 15% first-visit offer and Book today appear below the home hero buttons. The specials bar at the top of every page opens Specials. |
 | Specials | The top specials bar ("This season’s spa specials are here" and a bold white, khaki-underlined "See the offers") links here on every page. Its wording stays evergreen. Staff login is beside Cancellation Policy in the bottom footer on every page. One to five specials appear in order with space between them. Each has a larger image panel on the left and its heading and offer text on the right. Phones stack the image above the text. The designated editor can change the image, rotation, fit, description, copy and text formatting, then preview and publish all specials together. Show tips starts on. Staff can reorder offers, set optional inclusive Eastern expiration dates and save one private draft per login across devices. Expired offers stay editable. If none are active, show a contact link. Contact us links to Contact. |
 | Gift cards | The navigation and gift band open the old checkout. The facts strip and footer open Gift Certificates. The launch checkout destination remains open. |
-| Tech | Static HTML/CSS/JS on GitHub Pages with Supabase for specials and a private Resend booking test. Public forms still use the visitor's email app. |
+| Tech | Static HTML/CSS/JS on GitHub Pages with Supabase for specials and private Resend tests of all three forms. Public forms still use the visitor's email app. |
 
 ---
 
@@ -61,6 +61,15 @@ Newest first. Several rounds on one day are numbered "update 1, 2, …" in
 the order they happened.
 
 “Dev” means the developer and “owner” means the salon owner.
+
+### 2026-12-31 — Staff emails and customer confirmations (update 2)
+
+- The dev approved one staff inbox, distinct subjects, direct replies to
+  submitters, the salon logo and green branding, and separate confirmations
+  for Booking, Contact Us and Careers. A booking request never reserves a time.
+- Test six fictional emails in the existing test inbox first. The private
+  function keeps its original name, `booking-test`. Public delivery remains
+  pending. See README §5 for test instructions.
 
 ### 2026-12-31 — Booking email test
 
@@ -1048,7 +1057,7 @@ Waiting on the dev or the owner:
 | **Careers wording**: which roles, how to apply | `careers.html` |
 | **Gift certificates** | Confirm a working checkout before switching domains or disabling the old site. Test the navigation, gift band and Gift Certificates page. |
 | **Staff publishing check** | Have the editor sign in, check the seasonal wording and dates, check the draft on a second device, preview the active offers in order and verify the next approved publication on the public page. Local and review pages use the same live Supabase data. |
-| **Confirm form inboxes and verify the sender domain.** Connect and test a protected public endpoint for all three forms. The private booking test only sends to the Resend test inbox. | Booking, contact and careers forms |
+| **Confirm the shared staff inbox and verify the sender domain.** Connect and test a protected public endpoint for all three forms. Private tests only send to the Resend test inbox. | Booking, contact and careers forms |
 | **Confirm the threading FAQ claims** about discomfort and how long results last. They are not identified as owner-supplied or old-site facts | `contact.html` |
 | ~~Strengthen the keyboard focus indicator~~ | ✅ Replaced with a dual light/dark focus ring on 2026-11-11 |
 | **Launch SEO:** remove `noindex`, add canonical URLs, absolute Open Graph image URLs, a sitemap, LocalBusiness structured data and old-URL redirects | Launch |
