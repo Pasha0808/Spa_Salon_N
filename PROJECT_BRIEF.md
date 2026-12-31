@@ -51,7 +51,7 @@ agents are in [AGENTS.md](AGENTS.md).
 | New-client offer | The 15% first-visit offer and Book today appear below the home hero buttons. The specials bar at the top of every page opens Specials. |
 | Specials | The top specials bar ("This season’s spa specials are here" and a bold white, khaki-underlined "See the offers") links here on every page. Its wording stays evergreen. Staff login is beside Cancellation Policy in the bottom footer on every page. One to five specials appear in order with space between them. Each has a larger image panel on the left and its heading and offer text on the right. Phones stack the image above the text. The designated editor can change the image, rotation, fit, description, copy and text formatting, then preview and publish all specials together. Show tips starts on. Staff can reorder offers, set optional inclusive Eastern expiration dates and save one private draft per login across devices. Expired offers stay editable. If none are active, show a contact link. Contact us links to Contact. |
 | Gift cards | The navigation and gift band open the old checkout. The facts strip and footer open Gift Certificates. The launch checkout destination remains open. |
-| Tech | Static HTML/CSS/JS on GitHub Pages with Supabase for specials |
+| Tech | Static HTML/CSS/JS on GitHub Pages with Supabase for specials and a private Resend booking test. Public forms still use the visitor's email app. |
 
 ---
 
@@ -61,6 +61,13 @@ Newest first. Several rounds on one day are numbered "update 1, 2, …" in
 the order they happened.
 
 “Dev” means the developer and “owner” means the salon owner.
+
+### 2026-12-31 — Booking email test
+
+- The dev confirmed GitHub Pages hosting and requested one test email.
+  A local booking form submission with fictional data was replayed through
+  the private Supabase `booking-test` function. Resend reported delivery.
+  See README §5. No Cloudflare deployment or public form changes.
 
 ### 2026-12-30 — Expiration, ordering and private drafts
 
@@ -897,9 +904,9 @@ selected, and the service ticked when the visitor came through a service.
 The booking, contact and careers forms all work the same way. With no email
 endpoint configured, pressing Send opens the visitor's own email app
 with the request already written and addressed to neha@nehathreading.com;
-the visitor presses Send there. Before launch, set `formEndpoint` in
-`js/config.js` to a small server (the Elite Dental Lab Cloudflare Worker can
-be ported) and requests arrive by email without that extra step.
+the visitor presses Send there. The private Supabase and Resend delivery
+test is separate. Before launch, connect `formEndpoint` in `js/config.js`
+to an endpoint designed for public requests with spam protection.
 
 ---
 
@@ -1041,7 +1048,7 @@ Waiting on the dev or the owner:
 | **Careers wording**: which roles, how to apply | `careers.html` |
 | **Gift certificates** | Confirm a working checkout before switching domains or disabling the old site. Test the navigation, gift band and Gift Certificates page. |
 | **Staff publishing check** | Have the editor sign in, check the seasonal wording and dates, check the draft on a second device, preview the active offers in order and verify the next approved publication on the public page. Local and review pages use the same live Supabase data. |
-| **Where form emails should go** and a server to send them (`formEndpoint`). The prototype opens the visitor's email app, which is unreliable for visitors without one configured | Booking, contact and careers forms |
+| **Confirm form inboxes and verify the sender domain.** Connect and test a protected public endpoint for all three forms. The private booking test only sends to the Resend test inbox. | Booking, contact and careers forms |
 | **Confirm the threading FAQ claims** about discomfort and how long results last. They are not identified as owner-supplied or old-site facts | `contact.html` |
 | ~~Strengthen the keyboard focus indicator~~ | ✅ Replaced with a dual light/dark focus ring on 2026-11-11 |
 | **Launch SEO:** remove `noindex`, add canonical URLs, absolute Open Graph image URLs, a sitemap, LocalBusiness structured data and old-URL redirects | Launch |

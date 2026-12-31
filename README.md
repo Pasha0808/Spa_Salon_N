@@ -5,6 +5,7 @@ built the same way as the earlier
 [Elite Dental Lab](https://github.com/Pasha0808/EliteDentalLab) site: static
 HTML, CSS and vanilla JavaScript with no build step or npm dependencies.
 Supabase provides authentication, database and image storage for specials.
+Its private booking email test uses Resend. Public forms still open the visitor's email app.
 
 > **Under client review.** The site has 23 pages, 12 service categories
 > and 11 real specialist profiles. The specials editor is live.
@@ -98,6 +99,7 @@ login.html                Staff sign-in and specials editor
 js/specials.js            Homepage prefetch, public display, sign-in, upload and publishing
 js/specials-editor.js     Staff-only order list and private draft storage
 supabase/specials.sql     Initial database and Storage policies
+supabase/functions/booking-test/index.ts   Private Resend test (see §5)
 supabase/specials-presentation.sql   Rotation, image fit and text formatting
 supabase/specials-multiple.sql       Additional offers in the same publication
 supabase/specials-drafts.sql         Editor-only draft records and private photos
@@ -373,14 +375,53 @@ contact (`contact.html`) and careers (`careers.html`). Any
     request written and addressed to `email`. The visitor presses Send.
   - `formEndpoint` set: the form POSTs
     `{ "subject": "…", "fields": { "Name": "…", … } }` as JSON and shows a
-    thank-you message. The server must send the email. Elite's Cloudflare
-    Worker (`src/worker.js`, Turnstile + Resend) is the model; when it is
-    ported, add its origin to `connect-src` in every page's security policy
-    and add spam protection.
+    thank-you message. The server must send the email. Before enabling
+    this for visitors, confirm the destination, verify the sender domain,
+    validate all three forms server-side and add spam protection, rate
+    limits and CORS for the site. Keep dashboard credentials off the site.
 
 `booking.html?service=<slug>` ticks that service, and `&pro=<slug>` selects
 that specialist in the dropdown. Service and specialist pages link to
 it that way.
+
+### Private booking email test
+
+On 2026-12-31 a local preview captured a fictional booking POST. We replayed
+it in the Supabase dashboard and Resend reported delivery. An unauthenticated
+POST returned 403. **Never use `booking-test` as the public `formEndpoint`.**
+
+1. In Supabase → Edge Functions → Secrets, keep `RESEND_API_KEY` and
+   `BOOKING_TEST_TO` private. The latter must match the Resend account
+   inbox while using `onboarding@resend.dev`.
+2. Open Edge Functions → **booking-test** → **Test**. Choose POST and
+   use the menu beside **Add header** → **Add secret key**. Use fictitious
+   booking details only. The following sample sends a real test email.
+
+   ```json
+   {
+     "subject": "Booking request — Test Booking",
+     "fields": {
+       "Name": "Test Booking",
+       "Email": "booking-test@example.com",
+       "Services": "Threading",
+       "Preferred day and time": "Saturday morning",
+       "Specialist": "No preference",
+       "Message": "Email delivery test only. Please do not book an appointment."
+     }
+   }
+   ```
+
+3. Click **Send Request** once. A 200 response means Resend accepted the
+   message. Check the matching ID in Resend → Emails for delivery. Identical
+   requests reuse a Resend idempotency key for 24 hours. Change the message
+   for a deliberately separate test. No booking record is written.
+
+Deploy `supabase/functions/booking-test/index.ts` separately in Supabase.
+GitHub Pages only hosts the frontend. For this function only, legacy gateway
+JWT verification is off so the dashboard's modern key works. The function
+itself requires the project's default secret key or legacy service role bearer
+and fixes the recipient server-side. Test locally without network access with
+`deno test --no-config --node-modules-dir=none --no-lock --allow-env tests/booking-test.ts`.
 
 ---
 
@@ -743,6 +784,7 @@ Earlier entries describe the site at the time. See the [current decisions](PROJE
 
 | Date | Change |
 | --- | --- |
+| 2026-12-31 | Verified a private dashboard booking test through Supabase and Resend. Public form delivery remains unchanged. See §5. |
 | 2026-12-30 | Added per-offer Eastern expiration dates, drag handles and arrow controls, private draft saving and recovery across devices. Applied the draft table and private Storage policies. |
 | 2026-12-30 | Enlarged Specials images and added up to five independently formatted offers, one shared preview and publication, optional editor tips, password visibility and browser password saving. Applied the additive Supabase migration. |
 | 2026-12-21 | **Product carousel control.** Aligned the play/pause button to the right, 28 px from the edge like the hero video control. |
