@@ -42,12 +42,8 @@ window.NEHA_CONFIG = {
     }
   ],
 
-  // Booking, contact and careers forms. The salon wants requests by email,
-  // not a booking system. While formEndpoint is empty, the forms open the
-  // visitor's email app with the request ready to send to `email` above.
-  // Set formEndpoint to a server URL (e.g. the Elite Dental Lab Cloudflare
-  // Worker, ported) to deliver requests without the visitor's email app.
-  formEndpoint: "",                   // TODO before launch
+  // Sends one staff notification to the salon review inbox. No browser credentials.
+  formEndpoint: "https://gysbbwvhwmvbunimumij.supabase.co/functions/v1/website-requests",
 
   // Their existing online gift card shop (design, preview, send or print).
   giftCardUrl: "https://www.nehathreading.com/gift-cards", // TODO: this address changes when the new site replaces the old one

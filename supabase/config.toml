@@ -1,0 +1,7 @@
+# Public submissions use form validation and service-only throttling.
+[functions.website-requests]
+verify_jwt = false
+
+# Dashboard-only test validates the secret key internally.
+[functions.booking-test]
+verify_jwt = false

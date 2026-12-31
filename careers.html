@@ -46,7 +46,7 @@
         <p><a data-phone href="contact.html"></a></p>
       </div>
     </div>
-    <form class="request-form" data-request-form="Careers enquiry" novalidate>
+    <form class="request-form" method="post" data-request-form="Careers enquiry" novalidate>
       <h2>Tell us about you</h2>
       <div class="form-row">
         <label>Name
@@ -69,8 +69,12 @@
       <label>About you
         <textarea name="message" data-label="About me" rows="5" maxlength="1000"></textarea>
       </label>
-      <p class="form-notice" role="status" tabindex="-1" hidden>Almost done: your email app should now open with your request ready to go. Press <strong>Send</strong> there to deliver it. If nothing opened, email <a data-email href="contact.html"></a> or call <a data-phone href="contact.html"></a>.</p>
-      <p class="form-failure" role="alert" tabindex="-1" hidden>Sorry, your request could not be sent. Please email <a data-email href="contact.html"></a> or call <a data-phone href="contact.html"></a>.</p>
+      <label class="sr-only" aria-hidden="true">Leave this field empty
+        <input type="text" name="website" tabindex="-1" autocomplete="off">
+      </label>
+      <p class="form-notice" role="status" tabindex="-1" hidden>Thank you! Your application has been sent to our team.</p>
+      <p class="form-rate-error form-failure" role="alert" tabindex="-1" hidden>Too many requests. Please try again later or call <a data-phone href="contact.html"></a>.</p>
+      <p class="form-failure" role="alert" tabindex="-1" hidden>We couldn’t confirm delivery. Please try again or call <a data-phone href="contact.html"></a>.</p>
       <button type="submit" class="btn btn-ink">Send</button>
     </form>
   </div>
@@ -80,10 +84,10 @@
 
 <div id="neha-footer"></div>
 
-<script src="js/config.js?v=23"></script>
+<script src="js/config.js?v=24"></script>
 <script src="js/specialists.js?v=12"></script>
 <script src="js/i18n.js?v=8"></script>
 <script src="js/site.js?v=32"></script>
-<script src="js/main.js?v=6"></script>
+<script src="js/main.js?v=7"></script>
 </body>
 </html>

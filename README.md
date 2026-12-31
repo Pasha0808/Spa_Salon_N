@@ -5,7 +5,8 @@ built the same way as the earlier
 [Elite Dental Lab](https://github.com/Pasha0808/EliteDentalLab) site: static
 HTML, CSS and vanilla JavaScript with no build step or npm dependencies.
 Supabase provides authentication, database and image storage for specials.
-Its private form email tests use Resend. Public forms still open the visitor's email app.
+The review site sends requests through a Supabase Edge Function and Resend.
+The visitor sees a confirmation on the page. See §5 for launch requirements.
 
 > **Under client review.** The site has 23 pages, 12 service categories
 > and 11 real specialist profiles. The specials editor is live.
@@ -99,7 +100,10 @@ login.html                Staff sign-in and specials editor
 js/specials.js            Homepage prefetch, public display, sign-in, upload and publishing
 js/specials-editor.js     Staff-only order list and private draft storage
 supabase/specials.sql     Initial database and Storage policies
-supabase/functions/booking-test/index.ts   Private Resend test (see §5)
+supabase/functions/website-requests/index.ts   Public review form handler
+supabase/functions/_shared/forms.ts   Validation and branded email templates
+supabase/functions/booking-test/index.ts   Private dashboard test
+supabase/form-limits.sql   Service-only review form throttling (installed)
 supabase/specials-presentation.sql   Rotation, image fit and text formatting
 supabase/specials-multiple.sql       Additional offers in the same publication
 supabase/specials-drafts.sql         Editor-only draft records and private photos
@@ -346,7 +350,7 @@ an `img` shows the picture; without one it shows the brand name.
 | `name`, `tagline`, `email` | Used in the header, footer and forms |
 | `locations` | One entry (Pikesville): address, phone, map address, hours. The first entry is used everywhere |
 | `locations[0].spaHours` | Spa-only hours shown on Contact; every entry is by appointment only |
-| `formEndpoint` | Where forms are sent. Empty = open the visitor's email app (see §5) |
+| `formEndpoint` | Public website-requests endpoint for all three forms (see §5) |
 | `giftCardUrl` | Gift banner, menu and gift certificates shop links |
 | `cancellationPolicy` | Shared policy headings and terms rendered on Services and Booking |
 | `specialsUrl` | Supabase project origin for homepage prefetch, Specials and staff login. See [editor setup](#staff-specials-editor). |
@@ -370,15 +374,35 @@ contact (`contact.html`) and careers (`careers.html`). Any
 - Name and email are always validated (the checks come from Elite).
 - `data-require-services` on the form means at least one service must be ticked.
 - Each field's `data-label` is the label used in the email.
-- **Delivery:**
-  - `formEndpoint` empty (now): the visitor's email app opens with the
-    request written and addressed to `email`. The visitor presses Send.
-  - `formEndpoint` set: the form POSTs
-    `{ "subject": "…", "fields": { "Name": "…", … } }` as JSON and shows a
-    thank-you message. The server must send the email. Before enabling
-    this for visitors, confirm the destination, verify the sender domain,
-    validate all three forms server-side and add spam protection, rate
-    limits and CORS for the site. Keep dashboard credentials off the site.
+- **Delivery on GitHub Pages.** The three forms send JSON to the public
+  `website-requests` function. Only the salon’s approved Resend review
+  inbox (`BOOKING_TEST_TO`) receives the staff copy, labeled [TEST].
+  Reply-To is the submitted email. No customer email goes out. An accepted
+  request displays a form-specific confirmation. Booking still needs staff
+  confirmation. Only an explicit email link opens a mail app.
+- The POST body contains `subject`, `fields`, an empty `website` honeypot and
+  a random `requestId` reused on an unchanged retry. On timeout, throttling
+  or provider failure the visitor can retry or call without losing input.
+- The function restricts the browser origin to `https://pasha0808.github.io`,
+  bounds the request size and checks the form type, labels, field lengths,
+  name, email, contact topic and presence of a booking service. Browser
+  origin checks alone cannot block scripts. A service-only RPC limits valid
+  attempts to 5 per submitted address in 10 minutes, 20 total per hour and
+  80 total per day. `supabase/form-limits.sql` stores only timestamps and
+  keyed email fingerprints under RLS. The next attempt removes records over
+  24 hours old. No message bodies are saved in the database.
+- Never expose credentials or use the dashboard test as the form endpoint.
+  Run local tests with a mocked endpoint. Localhost is excluded from the
+  live function. The two functions use different access checks and share
+  `_shared/forms.ts`. Git pushes do not deploy Edge Functions. For CLI
+  deployment use `supabase functions deploy website-requests` in the linked
+  project. For the dashboard, replace the shared import with the contents
+  of `_shared/forms.ts` before deploying the single file. Public submissions
+  need no login. Keep the private function's internal secret check intact.
+- **Before production** verify a sending domain in Resend, set the approved
+  production sender and staff inbox, update the origin, remove test wording,
+  review abuse protection and enable customer confirmations only after
+  testing the two separate recipients. The Resend sandbox is for review only.
 
 `booking.html?service=<slug>` ticks that service, and `&pro=<slug>` selects
 that specialist in the dropdown. Service and specialist pages link to
@@ -440,12 +464,12 @@ available there for old emails when changing hosts.
    hours. Change the sample for a deliberately separate test. No form
    data is stored in a Supabase table.
 
-Deploy `supabase/functions/booking-test/index.ts` separately in Supabase.
-GitHub Pages only hosts the frontend. For this function only, legacy gateway
+Deploy `supabase/functions/booking-test/index.ts` with its shared import separately in Supabase.
+GitHub Pages only hosts the frontend. For both functions, legacy gateway
 JWT verification is off so the dashboard's modern key works. The function
-itself requires the project's default secret key or legacy service role bearer
+for the private test requires the project's default secret key or legacy service role bearer
 and fixes the recipient server-side. Test locally without network access with
-`deno test --no-config --node-modules-dir=none --no-lock --allow-env tests/booking-test.ts`.
+`deno test --no-config --node-modules-dir=none --no-lock --allow-env tests/*.ts`.
 
 ---
 
@@ -808,6 +832,7 @@ Earlier entries describe the site at the time. See the [current decisions](PROJE
 
 | Date | Change |
 | --- | --- |
+| 2026-12-31 | Connected Booking, Contact Us and Careers to the review inbox with on-page confirmation, retained input on failures and server-side submission limits. Customer email awaits domain verification. |
 | 2026-12-31 | Extended the private test to Booking, Contact Us and Careers. Each produces a branded staff notification with Reply-To and a separate acknowledgment sent to the test inbox. |
 | 2026-12-31 | Verified a private dashboard booking test through Supabase and Resend. Public form delivery remains unchanged. See §5. |
 | 2026-12-30 | Added per-offer Eastern expiration dates, drag handles and arrow controls, private draft saving and recovery across devices. Applied the draft table and private Storage policies. |

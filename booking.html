@@ -36,7 +36,7 @@
 
 <section class="section">
   <div class="container service-layout">
-    <form class="request-form" data-request-form="Booking request" data-require-services novalidate>
+    <form class="request-form" method="post" data-request-form="Booking request" data-require-services novalidate>
       <h2>Your booking request</h2>
       <div class="form-row">
         <label>Name
@@ -70,8 +70,12 @@
       <label>Short message <span class="optional">(optional)</span>
         <textarea name="message" data-label="Message" rows="4" maxlength="500"></textarea>
       </label>
-      <p class="form-notice" role="status" tabindex="-1" hidden>Almost done: your email app should now open with your request ready to go. Press <strong>Send</strong> there to deliver it. If nothing opened, email <a data-email href="contact.html"></a> or call <a data-phone href="contact.html"></a>.</p>
-      <p class="form-failure" role="alert" tabindex="-1" hidden>Sorry, your request could not be sent. Please email <a data-email href="contact.html"></a> or call <a data-phone href="contact.html"></a>.</p>
+      <label class="sr-only" aria-hidden="true">Leave this field empty
+        <input type="text" name="website" tabindex="-1" autocomplete="off">
+      </label>
+      <p class="form-notice" role="status" tabindex="-1" hidden>Thank you! Your booking request has been sent. We’ll contact you to confirm a time. Your appointment isn’t booked yet.</p>
+      <p class="form-rate-error form-failure" role="alert" tabindex="-1" hidden>Too many requests. Please try again later or call <a data-phone href="contact.html"></a>.</p>
+      <p class="form-failure" role="alert" tabindex="-1" hidden>We couldn’t confirm delivery. Please try again or call <a data-phone href="contact.html"></a>.</p>
       <button type="submit" class="btn btn-ink">Send Booking Request</button>
       <p class="form-small">This sends a request, not a confirmed appointment. We will confirm by email or phone.</p>
     </form>
@@ -101,10 +105,10 @@
 
 <div id="neha-footer"></div>
 
-<script src="js/config.js?v=23"></script>
+<script src="js/config.js?v=24"></script>
 <script src="js/specialists.js?v=12"></script>
 <script src="js/i18n.js?v=8"></script>
 <script src="js/site.js?v=32"></script>
-<script src="js/main.js?v=6"></script>
+<script src="js/main.js?v=7"></script>
 </body>
 </html>

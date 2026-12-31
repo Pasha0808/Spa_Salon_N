@@ -65,10 +65,8 @@ document.addEventListener("DOMContentLoaded", () => {
      Any <form data-request-form="Subject"> is handled here: booking,
      contact and careers. The salon wants each request as an email.
 
-     - With formEndpoint set in js/config.js, the request is POSTed there
-       as JSON and the server sends the email.
-     - Without it, the visitor's own email app opens with the request
-       already written and addressed to the salon; they press Send.
+     The public Edge Function accepts JSON. Only its server-side configuration
+     controls where email goes. Preserve the form on errors and timeouts.
 
      Field rules: name and email are always checked (validation from the
      Elite site). A form with data-require-services needs at least one
@@ -100,7 +98,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const nameInput = form.elements.name;
     const emailInput = form.elements.email;
     const notice = form.querySelector(".form-notice");
-    const failure = form.querySelector(".form-failure");
+    const failure = form.querySelector(".form-failure:not(.form-rate-error)");
     const servicesError = form.querySelector(".services-error");
     const submitButton = form.querySelector('button[type="submit"]');
     const errorFor = input => form.querySelector(`#${input.getAttribute("aria-describedby")}`);
@@ -147,7 +145,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const fields = [];
       const services = chosenServices();
       form.querySelectorAll("input, select, textarea").forEach(field => {
-        if (!field.name || field.name === "services" || field.type === "hidden") return;
+        if (!field.name || field.name === "website" || field.name === "services" || field.type === "hidden") return;
         const value = field.value.trim();
         if (!value) return;
         const label = field.dataset.label || field.closest("label")?.firstChild?.textContent?.trim() || field.name;
@@ -157,41 +155,54 @@ document.addEventListener("DOMContentLoaded", () => {
       return fields;
     }
 
+    // Keep the same ID when retrying an unchanged request after a timeout.
+    let pending;
+    const buttonLabel = submitButton.textContent;
+    const rateError = form.querySelector(".form-rate-error");
     form.addEventListener("submit", async event => {
       event.preventDefault();
+      if (submitButton.disabled) return;
       notice.hidden = true;
-      if (failure) failure.hidden = true;
+      failure.hidden = true;
+      rateError.hidden = true;
       if (!validate(true) || !form.reportValidity()) return;
 
-      const fields = collect();
-      const subject = `${subjectBase} — ${nameInput.value.trim()}`;
-
-      if (C.formEndpoint) {
-        submitButton.disabled = true;
-        try {
-          const response = await fetch(C.formEndpoint, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ subject, fields: Object.fromEntries(fields) })
-          });
-          if (!response.ok) throw new Error("delivery");
-          form.reset();
-          notice.textContent = t("Thank you! Your request is on its way. We'll be in touch soon.");
-          notice.hidden = false;
-          notice.focus();
-        } catch {
-          if (failure) { failure.hidden = false; failure.focus(); }
-        } finally {
-          submitButton.disabled = false;
+      const fields = Object.fromEntries(collect());
+      const signature = JSON.stringify(fields);
+      let error = failure;
+      submitButton.disabled = true;
+      submitButton.textContent = "Sending…";
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 22000);
+      try {
+        if (!pending || pending.signature !== signature) {
+          pending = { signature, id: crypto.randomUUID() };
         }
-        return;
+        const response = await fetch(C.formEndpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            subject: subjectBase + " — " + fields.Name,
+            fields,
+            website: form.elements.website.value,
+            requestId: pending.id
+          }),
+          signal: controller.signal
+        });
+        if (response.status === 429) error = rateError;
+        if (!response.ok || (await response.json()).accepted !== true) throw new Error("delivery");
+        pending = null;
+        if (signature === JSON.stringify(Object.fromEntries(collect()))) form.reset();
+        notice.hidden = false;
+        notice.focus();
+      } catch {
+        error.hidden = false;
+        error.focus();
+      } finally {
+        clearTimeout(timer);
+        submitButton.disabled = false;
+        submitButton.textContent = buttonLabel;
       }
-
-      const body = fields.map(([label, value]) => `${label}: ${value}`).join("\n") +
-        `\n\n${t("Sent from the website.")}`;
-      window.location.href = `mailto:${C.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      notice.hidden = false;
-      notice.focus();
     });
   });
 });

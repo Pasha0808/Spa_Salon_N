@@ -51,7 +51,7 @@ agents are in [AGENTS.md](AGENTS.md).
 | New-client offer | The 15% first-visit offer and Book today appear below the home hero buttons. The specials bar at the top of every page opens Specials. |
 | Specials | The top specials bar ("This season’s spa specials are here" and a bold white, khaki-underlined "See the offers") links here on every page. Its wording stays evergreen. Staff login is beside Cancellation Policy in the bottom footer on every page. One to five specials appear in order with space between them. Each has a larger image panel on the left and its heading and offer text on the right. Phones stack the image above the text. The designated editor can change the image, rotation, fit, description, copy and text formatting, then preview and publish all specials together. Show tips starts on. Staff can reorder offers, set optional inclusive Eastern expiration dates and save one private draft per login across devices. Expired offers stay editable. If none are active, show a contact link. Contact us links to Contact. |
 | Gift cards | The navigation and gift band open the old checkout. The facts strip and footer open Gift Certificates. The launch checkout destination remains open. |
-| Tech | Static HTML/CSS/JS on GitHub Pages with Supabase for specials and private Resend tests of all three forms. Public forms still use the visitor's email app. |
+| Tech | GitHub Pages with Supabase for specials and Resend form delivery. All three forms send one staff email to the review inbox and confirm on the page. Customer emails await domain verification. |
 
 ---
 
@@ -61,6 +61,15 @@ Newest first. Several rounds on one day are numbered "update 1, 2, …" in
 the order they happened.
 
 “Dev” means the developer and “owner” means the salon owner.
+
+### 2026-12-31 — Submit directly from the site (update 3)
+
+- The dev asked to stop opening a mail app and approved the same salon
+  test inbox for Booking, Contact Us and Careers during review, plus one
+  fictional live check per form. Show confirmation on the page. Leave
+  automatic customer emails off pending Resend domain verification.
+- Keep the dashboard test private. Public submissions use a separate
+  rate-limited function. No changes to booking policy or staff permissions.
 
 ### 2026-12-31 — Staff emails and customer confirmations (update 2)
 
@@ -910,12 +919,11 @@ selected, and the service ticked when the visitor came through a service.
 
 ### How the forms deliver
 
-The booking, contact and careers forms all work the same way. With no email
-endpoint configured, pressing Send opens the visitor's own email app
-with the request already written and addressed to neha@nehathreading.com;
-the visitor presses Send there. The private Supabase and Resend delivery
-test is separate. Before launch, connect `formEndpoint` in `js/config.js`
-to an endpoint designed for public requests with spam protection.
+Booking, Contact Us and Careers submit to the public `website-requests`
+Supabase function, which uses Resend to notify the shared review inbox.
+Visitors stay on the website. They can retry errors without losing input.
+The salon still confirms appointment times. The private `booking-test`
+function remains separate. See README §5.
 
 ---
 
@@ -1057,7 +1065,7 @@ Waiting on the dev or the owner:
 | **Careers wording**: which roles, how to apply | `careers.html` |
 | **Gift certificates** | Confirm a working checkout before switching domains or disabling the old site. Test the navigation, gift band and Gift Certificates page. |
 | **Staff publishing check** | Have the editor sign in, check the seasonal wording and dates, check the draft on a second device, preview the active offers in order and verify the next approved publication on the public page. Local and review pages use the same live Supabase data. |
-| **Confirm the shared staff inbox and verify the sender domain.** Connect and test a protected public endpoint for all three forms. Private tests only send to the Resend test inbox. | Booking, contact and careers forms |
+| **Verify the Resend sending domain and confirm final production addresses.** Replace review-only routing and test real customer confirmations before launch. | Booking, contact and careers forms |
 | **Confirm the threading FAQ claims** about discomfort and how long results last. They are not identified as owner-supplied or old-site facts | `contact.html` |
 | ~~Strengthen the keyboard focus indicator~~ | ✅ Replaced with a dual light/dark focus ring on 2026-11-11 |
 | **Launch SEO:** remove `noindex`, add canonical URLs, absolute Open Graph image URLs, a sitemap, LocalBusiness structured data and old-URL redirects | Launch |

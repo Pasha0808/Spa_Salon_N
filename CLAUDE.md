@@ -14,14 +14,14 @@ versions too. Keep later decisions when an older entry differs.
 | Change navigation, footer, announcement or shared markup | `js/site.js` uses settings from `js/config.js`. The 15% offer is below the hero buttons in `index.html`. |
 | Update a service or policy | `js/config.js` and the matching service HTML. Services and Booking share `cancellationPolicy`. |
 | Update prices, portraits, Instagram or portfolios | `js/specialists.js` feeds `specialist.html?p=<slug>`. Follow the `alinah` example and [team asset notes](assets/img/team/README.md). |
-| Change booking, contact or careers requests | `js/main.js` and `formEndpoint` in `js/config.js`. Public forms open the visitor’s email app. Staff and confirmation templates for all three forms live in `supabase/functions/booking-test/index.ts`. Dashboard tests only, both copies go to the test inbox (README §5). |
+| Change booking, contact or careers requests | `js/main.js` and `formEndpoint` in `js/config.js`. Public forms use `website-requests` for a staff email to the review inbox and confirm on the page. Shared templates are in `supabase/functions/_shared/forms.ts`. Keep `booking-test` private. Customer emails await a verified domain (README §5). |
 | Change gift checkout | `giftCardUrl` in `js/config.js`. The existing shop must be replaced or kept reachable before the old site closes. No payment processing is installed here. |
 
 ## Working safely
 
 - The static review site and local preview share the **live Supabase project**.
   Publish changes only when requested. A test publish would reach visitors.
-  All four SQL files in `supabase/` are installed. Keep `specials_drafts` and
+  The four Specials SQL files and `form-limits.sql` are installed. Keep `specials_drafts` and
   photos in `specials-drafts` private to the signed-in editor. Expiration uses
   `presentation.expiresOn` through the end of the selected Eastern day.
   Keep one to five specials in a single revision. The original columns hold
